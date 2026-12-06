@@ -1,0 +1,332 @@
+{
+ "tr-bosphorus-haze": {
+  "slug": "turkey",
+  "width": 3919,
+  "height": 4899,
+  "landscape": [
+   960,
+   1600,
+   2400
+  ],
+  "portrait": [
+   720,
+   1080
+  ],
+  "tone": "rgb(200,168,152)"
+ },
+ "ch-grindelwald-film": {
+  "slug": "switzerland",
+  "width": 3840,
+  "height": 2546,
+  "landscape": [
+   960,
+   1600,
+   2400
+  ],
+  "portrait": [
+   720,
+   1080
+  ],
+  "tone": "rgb(184,216,216)"
+ },
+ "jp-kiyomizu-dusk": {
+  "slug": "japan",
+  "width": 3840,
+  "height": 2560,
+  "landscape": [
+   960,
+   1600,
+   2400
+  ],
+  "portrait": [
+   720,
+   1080
+  ],
+  "tone": "rgb(40,24,40)"
+ },
+ "ae-dunes-dusk": {
+  "slug": "dubai",
+  "width": 3404,
+  "height": 5106,
+  "landscape": [
+   960,
+   1600,
+   2400
+  ],
+  "portrait": [
+   720,
+   1080
+  ],
+  "tone": "rgb(136,88,40)"
+ },
+ "vn-halong-dusk": {
+  "slug": "vietnam",
+  "width": 3840,
+  "height": 5759,
+  "landscape": [
+   960,
+   1600,
+   2400
+  ],
+  "portrait": [
+   720,
+   1080
+  ],
+  "tone": "rgb(152,184,200)"
+ },
+ "id-tegalalang-overcast": {
+  "slug": "bali",
+  "width": 3840,
+  "height": 2560,
+  "landscape": [
+   960,
+   1600,
+   2400
+  ],
+  "portrait": [
+   720,
+   1080
+  ],
+  "tone": "rgb(8,24,24)"
+ },
+ "eg-giza-sunset": {
+  "slug": "egypt",
+  "width": 3840,
+  "height": 2560,
+  "landscape": [
+   960,
+   1600,
+   2400
+  ],
+  "portrait": [
+   720,
+   1080
+  ],
+  "tone": "rgb(8,8,8)"
+ },
+ "jo-petra-siq": {
+  "slug": "jordan",
+  "width": 3840,
+  "height": 5120,
+  "landscape": [
+   960,
+   1600,
+   2400
+  ],
+  "portrait": [
+   720,
+   1080
+  ],
+  "tone": "rgb(24,8,8)"
+ },
+ "th-phangnga-dusk": {
+  "slug": "thailand",
+  "width": 6720,
+  "height": 4480,
+  "landscape": [
+   960,
+   1600,
+   2400
+  ],
+  "portrait": [
+   720,
+   1080
+  ],
+  "tone": "rgb(8,8,8)"
+ },
+ "sg-marinabay-bluehour": {
+  "slug": "singapore",
+  "width": 3840,
+  "height": 2560,
+  "landscape": [
+   960,
+   1600,
+   2400
+  ],
+  "portrait": [
+   720,
+   1080
+  ],
+  "tone": "rgb(40,40,40)"
+ },
+ "ca-moraine-sunrise": {
+  "slug": "canada",
+  "width": 3840,
+  "height": 2563,
+  "landscape": [
+   960,
+   1600,
+   2400
+  ],
+  "portrait": [
+   720,
+   1080
+  ],
+  "tone": "rgb(8,8,8)"
+ },
+ "gr-meteora-dusk": {
+  "slug": "greece",
+  "width": 3840,
+  "height": 5376,
+  "landscape": [
+   960,
+   1600,
+   2400
+  ],
+  "portrait": [
+   720,
+   1080
+  ],
+  "tone": "rgb(248,232,232)"
+ },
+ "ma-ergchebbi-dawn": {
+  "slug": "morocco",
+  "width": 3840,
+  "height": 2562,
+  "landscape": [
+   960,
+   1600,
+   2400
+  ],
+  "portrait": [
+   720,
+   1080
+  ],
+  "tone": "rgb(88,56,56)"
+ },
+ "it-venice-fog": {
+  "slug": "italy",
+  "width": 3840,
+  "height": 2560,
+  "landscape": [
+   960,
+   1600,
+   2400
+  ],
+  "portrait": [
+   720,
+   1080
+  ],
+  "tone": "rgb(152,152,152)"
+ },
+ "no-hamnoy-overcast": {
+  "slug": "norway",
+  "width": 3840,
+  "height": 2561,
+  "landscape": [
+   960,
+   1600,
+   2400
+  ],
+  "portrait": [
+   720,
+   1080
+  ],
+  "tone": "rgb(8,8,8)"
+ },
+ "in-varanasi-haze": {
+  "slug": "india",
+  "width": 3840,
+  "height": 2560,
+  "landscape": [
+   960,
+   1600,
+   2400
+  ],
+  "portrait": [
+   720,
+   1080
+  ],
+  "tone": "rgb(184,184,200)"
+ },
+ "nz-milford-overcast": {
+  "slug": "new-zealand",
+  "width": 3840,
+  "height": 2122,
+  "landscape": [
+   960,
+   1600,
+   2400
+  ],
+  "portrait": [
+   720,
+   1080
+  ],
+  "tone": "rgb(200,200,200)"
+ },
+ "za-tablebay-sunset": {
+  "slug": "south-africa",
+  "width": 3840,
+  "height": 2160,
+  "landscape": [
+   960,
+   1600,
+   2400
+  ],
+  "portrait": [
+   720,
+   1080
+  ],
+  "tone": "rgb(136,184,200)"
+ },
+ "hr-dubrovnik-evening": {
+  "slug": "croatia",
+  "width": 3840,
+  "height": 2560,
+  "landscape": [
+   960,
+   1600,
+   2400
+  ],
+  "portrait": [
+   720,
+   1080
+  ],
+  "tone": "rgb(216,216,200)"
+ },
+ "pt-lisbon-dusk": {
+  "slug": "portugal",
+  "width": 3840,
+  "height": 2560,
+  "landscape": [
+   960,
+   1600,
+   2400
+  ],
+  "portrait": [
+   720,
+   1080
+  ],
+  "tone": "rgb(24,8,8)"
+ },
+ "es-alhambra-latesun": {
+  "slug": "spain",
+  "width": 3840,
+  "height": 2560,
+  "landscape": [
+   960,
+   1600,
+   2400
+  ],
+  "portrait": [
+   720,
+   1080
+  ],
+  "tone": "rgb(168,200,216)"
+ },
+ "cn-guilin-haze": {
+  "slug": "china",
+  "width": 3840,
+  "height": 2560,
+  "landscape": [
+   960,
+   1600,
+   2400
+  ],
+  "portrait": [
+   720,
+   1080
+  ],
+  "tone": "rgb(248,248,232)"
+ }
+}

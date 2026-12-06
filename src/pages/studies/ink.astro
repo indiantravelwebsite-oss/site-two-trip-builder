@@ -1,0 +1,103 @@
+---
+/**
+ * Renderer study for the destination reveal. Same photograph, same paper, same title for both:
+ *   ?r=a  Study A: SVG mask (feTurbulence + feDisplacementMap on blurred blobs), GSAP-driven
+ *   ?r=b  Study B: WebGL noise field shader (src/journey/ink-gl.ts), GSAP-driven, renders only while moving
+ * window.__ink.seek(p) draws a deterministic frame; window.__ink.play() runs the 1.9 s reveal.
+ */
+import Base from '../../layouts/Base.astro';
+import { getPlace } from '../../lib/catalogue';
+const r = Astro.url.searchParams.get('r') === 'a' ? 'a' : 'b';
+const place = (await getPlace(Astro.url.searchParams.get('slug') ?? 'japan'))!;
+const img = place.image!;
+---
+<Base title={`Ink study ${r.toUpperCase()}`} noindex>
+  <main id="main" class="study" data-r={r} data-image={JSON.stringify(img)}>
+    {r === 'a' && (
+      <svg class="study-svg" aria-hidden="true" preserveAspectRatio="none">
+        <defs>
+          <filter id="inkf" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB">
+            <feTurbulence type="fractalNoise" baseFrequency="0.006" numOctaves="4" seed="7" result="noise" />
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="220" xChannelSelector="R" yChannelSelector="G" result="d" />
+            <feGaussianBlur in="d" stdDeviation="22" />
+          </filter>
+          <mask id="inkm" maskUnits="userSpaceOnUse">
+            <g filter="url(#inkf)" fill="white" id="blobs">
+              <ellipse class="b0" />
+              <ellipse class="b1" />
+              <ellipse class="b2" />
+            </g>
+          </mask>
+        </defs>
+        <g mask="url(#inkm)" style="opacity:.42">
+          <image id="ph" preserveAspectRatio="xMidYMid slice" style="filter: grayscale(.8) sepia(.35) contrast(1.05)" />
+        </g>
+      </svg>
+    )}
+    {r === 'b' && <canvas class="study-canvas" aria-hidden="true"></canvas>}
+    <h1 class="serif study-title">{place.name}</h1>
+    <p class="study-note">Study {r.toUpperCase()} · {place.image?.place}</p>
+  </main>
+</Base>
+
+<style>
+  .study { position: fixed; inset: 0; overflow: hidden; background-color: var(--paper); background-image: var(--grain), var(--fibre); }
+  .study-svg, .study-canvas { position: absolute; inset: 0; width: 100%; height: 100%; mix-blend-mode: multiply; }
+  .study-title { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-size: var(--t-place); font-weight: 330; letter-spacing: -0.02em; line-height: 0.9; font-variation-settings: 'opsz' 72; }
+  .study-note { position: absolute; left: 1.5rem; bottom: 1.25rem; font-size: 0.8rem; color: var(--ink-3); }
+</style>
+
+<script>
+  import gsap from 'gsap';
+  import { InkRenderer } from '../../journey/ink-gl';
+  import { loadImage, placeTextureUrl, placeTextureSize, placeTextureFocal } from '../../journey/media';
+
+  const root = document.querySelector<HTMLElement>('.study')!;
+  const img = JSON.parse(root.dataset.image!);
+  const url = placeTextureUrl(img, innerWidth, innerHeight);
+  const api: any = (window as any).__ink = { ready: false, frames: 0 };
+
+  if (root.dataset.r === 'b') {
+    const canvas = root.querySelector('canvas')!;
+    const ink = new InkRenderer(canvas);
+    ink.init();
+    const el = await loadImage(url);
+    const i = ink.setPlace(el, { src: url, width: placeTextureSize(img, url)[0], height: placeTextureSize(img, url)[1], focal: placeTextureFocal(img, url) });
+    ink.state.str[i] = 0.4;
+    const origDraw = ink.drawNow.bind(ink);
+    ink.drawNow = () => { api.frames++; origDraw(); };
+    api.ink = ink;
+    api.seek = (p: number) => { ink.state.prog[i] = p; ink.state.scale = 1.07 - 0.07 * Math.min(1, Math.max(0, (p - 0.55) / 0.45)); ink.drawNow(); };
+    api.play = () => {
+      const st = { p: 0 };
+      return gsap.to(st, { p: 1, duration: 1.9, ease: 'power2.out', onUpdate: () => api.seek(st.p) }).then(() => true);
+    };
+    addEventListener('resize', () => { ink.resize(); ink.drawNow(); });
+    api.seek(0);
+  } else {
+    const svg = root.querySelector('svg')!;
+    const ph = svg.querySelector('#ph')!;
+    const W = innerWidth, H = innerHeight;
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    ph.setAttribute('href', url); ph.setAttribute('width', String(W)); ph.setAttribute('height', String(H));
+    await loadImage(url);
+    const blobs = [...svg.querySelectorAll<SVGEllipseElement>('#blobs ellipse')];
+    const spec = [[0, 0, 1, 0.82], [-0.3, 0.18, 0.55, 0.5], [0.32, -0.16, 0.6, 0.48]];
+    api.seek = (p: number) => {
+      api.frames++;
+      const R = Math.min(W, H) * 0.95;
+      blobs.forEach((b, k) => {
+        const [dx, dy, sx, sy] = spec[k];
+        const q = Math.max(0, Math.min(1, (p - k * 0.08) / (1 - k * 0.08)));
+        b.setAttribute('cx', String(W / 2 + dx * W * q)); b.setAttribute('cy', String(H / 2 + dy * H * q));
+        b.setAttribute('rx', String(R * sx * q * 1.15)); b.setAttribute('ry', String(R * sy * q * 0.8));
+      });
+    };
+    api.play = () => {
+      const st = { p: 0 };
+      return gsap.to(st, { p: 1, duration: 1.9, ease: 'power2.out', onUpdate: () => api.seek(st.p) }).then(() => true);
+    };
+    api.seek(0);
+  }
+  api.ready = true;
+</script>

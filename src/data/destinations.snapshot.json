@@ -1,0 +1,3978 @@
+[
+ {
+  "id": "argentina",
+  "slug": "argentina",
+  "name": "Argentina",
+  "country": "Argentina",
+  "tag": "Tango & Patagonia",
+  "tagline": "Tango & Patagonia",
+  "description": "Argentina mixes Buenos Aires culture, Patagonian landscapes and wine regions.",
+  "image_url": "https://atlasdore.com/countries/argentina.webp",
+  "highlights": [
+   "Buenos Aires tango culture",
+   "Patagonia glaciers and mountains",
+   "Mendoza wine region",
+   "Iguazu Falls Argentine side",
+   "Ushuaia end of the world",
+   "Argentinian steak and asado"
+  ],
+  "best_time": "Oct to Apr",
+  "currency": "ARS (Argentine Peso)",
+  "language": "Spanish",
+  "categories": [
+   "Architecture",
+   "Shopping",
+   "Entertainment",
+   "Culture"
+  ],
+  "category_blocks": [
+   {
+    "name": "Architecture",
+    "items": [
+     "European Style",
+     "Colonial Buildings",
+     "Modern Buenos Aires"
+    ]
+   },
+   {
+    "name": "Shopping",
+    "items": [
+     "Leather Goods",
+     "Wine",
+     "Crafts"
+    ]
+   },
+   {
+    "name": "Entertainment",
+    "items": [
+     "Tango Shows",
+     "Wine Tours",
+     "Glacier Cruises"
+    ]
+   },
+   {
+    "name": "Culture",
+    "items": [
+     "Museums",
+     "Tango Heritage",
+     "Gaucho Culture"
+    ]
+   }
+  ],
+  "personas": [
+   {
+    "blurb": "Glaciers and mountains",
+    "title": "Nature Lovers"
+   },
+   {
+    "blurb": "Steak and wine",
+    "title": "Wine Enthusiasts"
+   },
+   {
+    "blurb": "Dance and culture",
+    "title": "Tango Fans"
+   },
+   {
+    "blurb": "Patagonian trails",
+    "title": "Hikers"
+   }
+  ],
+  "is_active": true
+ },
+ {
+  "id": "australia",
+  "slug": "australia",
+  "name": "Australia",
+  "country": "Australia",
+  "tag": "Reefs & Outback",
+  "tagline": "Reefs & Outback",
+  "description": "Australia features reefs, coasts, Outback and cosmopolitan cities.",
+  "image_url": "https://atlasdore.com/countries/australia.webp",
+  "highlights": [
+   "Great Barrier Reef diving",
+   "Sydney Opera House and Harbour",
+   "Uluru (Ayers Rock) in Outback",
+   "Melbourne cultural scene",
+   "Coastal drives and beaches",
+   "Unique wildlife encounters"
+  ],
+  "best_time": "Sep to Nov, Mar to May",
+  "currency": "AUD (Australian Dollar)",
+  "language": "English",
+  "categories": [
+   "Architecture",
+   "Shopping",
+   "Entertainment",
+   "Culture"
+  ],
+  "category_blocks": [
+   {
+    "name": "Architecture",
+    "items": [
+     "Sydney Opera House",
+     "Modern Cities",
+     "Historic Sites"
+    ]
+   },
+   {
+    "name": "Shopping",
+    "items": [
+     "Markets",
+     "Designer Stores",
+     "Aboriginal Art"
+    ]
+   },
+   {
+    "name": "Entertainment",
+    "items": [
+     "Wildlife Parks",
+     "Surfing",
+     "Wine Tours"
+    ]
+   },
+   {
+    "name": "Culture",
+    "items": [
+     "Aboriginal Culture",
+     "Museums",
+     "Art Galleries"
+    ]
+   }
+  ],
+  "personas": [
+   {
+    "blurb": "Surfing and coastal escapes",
+    "title": "Beach Lovers"
+   },
+   {
+    "blurb": "Diving and outback trips",
+    "title": "Adventure Seekers"
+   },
+   {
+    "blurb": "Unique fauna",
+    "title": "Wildlife Enthusiasts"
+   },
+   {
+    "blurb": "Sydney and Melbourne",
+    "title": "City Explorers"
+   }
+  ],
+  "is_active": true
+ },
+ {
+  "id": "austria",
+  "slug": "austria",
+  "name": "Austria",
+  "country": "Austria",
+  "tag": "Music & Mountains",
+  "tagline": "Music & Mountains",
+  "description": "Austria offers Alpine scenery, classical music heritage and charming cities.",
+  "image_url": "https://atlasdore.com/countries/austria.jpg",
+  "highlights": [
+   "Vienna imperial palaces and opera",
+   "Salzburg Mozart's birthplace",
+   "Hallstatt picturesque village",
+   "Alpine skiing and hiking",
+   "Schönbrunn Palace gardens",
+   "Classical music concerts"
+  ],
+  "best_time": "May to Sep",
+  "currency": "EUR (Euro)",
+  "language": "German",
+  "categories": [
+   "Architecture",
+   "Shopping",
+   "Entertainment",
+   "Culture"
+  ],
+  "category_blocks": [
+   {
+    "name": "Architecture",
+    "items": [
+     "Palaces",
+     "Churches",
+     "Alpine Villages"
+    ]
+   },
+   {
+    "name": "Shopping",
+    "items": [
+     "Swarovski Crystal",
+     "Markets",
+     "Traditional Crafts"
+    ]
+   },
+   {
+    "name": "Entertainment",
+    "items": [
+     "Classical Concerts",
+     "Skiing",
+     "Opera"
+    ]
+   },
+   {
+    "name": "Culture",
+    "items": [
+     "Museums",
+     "Music Heritage",
+     "Imperial History"
+    ]
+   }
+  ],
+  "personas": [
+   {
+    "blurb": "Classical music and palaces",
+    "title": "Music Lovers"
+   },
+   {
+    "blurb": "Outdoor and skiing",
+    "title": "Skiers"
+   },
+   {
+    "blurb": "Imperial heritage",
+    "title": "Culture Enthusiasts"
+   },
+   {
+    "blurb": "Alpine trails",
+    "title": "Hikers"
+   }
+  ],
+  "is_active": true
+ },
+ {
+  "id": "bali",
+  "slug": "bali",
+  "name": "Bali",
+  "country": "Indonesia",
+  "tag": "Tropical Paradise",
+  "tagline": "Tropical Paradise",
+  "description": "Bali is an Indonesian island paradise known for its forested volcanic mountains, iconic rice paddies, beaches, and coral reefs—famous for wellness retreats and vibrant culture.",
+  "image_url": "https://atlasdore.com/countries/bali.jpg",
+  "highlights": [
+   "Rice terraces of Tegallalang",
+   "Sacred temples and traditional ceremonies",
+   "World-class beaches and surf spots",
+   "Ubud arts and cultural center",
+   "Mount Batur sunrise trekking",
+   "Yoga and wellness retreats"
+  ],
+  "best_time": "April to October",
+  "currency": "IDR (Indonesian Rupiah)",
+  "language": "Indonesian, Balinese",
+  "categories": [
+   "Architecture",
+   "Shopping",
+   "Entertainment",
+   "Culture"
+  ],
+  "category_blocks": [
+   {
+    "name": "Architecture",
+    "items": [
+     "Tanah Lot Temple",
+     "Uluwatu Temple",
+     "Besakih Temple"
+    ]
+   },
+   {
+    "name": "Shopping",
+    "items": [
+     "Ubud Art Market",
+     "Seminyak Boutiques",
+     "Traditional Crafts"
+    ]
+   },
+   {
+    "name": "Entertainment",
+    "items": [
+     "Kecak Dance Shows",
+     "Beach Clubs",
+     "Water Sports"
+    ]
+   },
+   {
+    "name": "Culture",
+    "items": [
+     "Temple Ceremonies",
+     "Traditional Dance",
+     "Batik Workshops"
+    ]
+   }
+  ],
+  "personas": [
+   {
+    "blurb": "Yoga and spa retreats",
+    "title": "Wellness Seekers"
+   },
+   {
+    "blurb": "Surfing and sun",
+    "title": "Beach Lovers"
+   },
+   {
+    "blurb": "Temples and traditions",
+    "title": "Culture Explorers"
+   },
+   {
+    "blurb": "Rice terraces and beaches",
+    "title": "Nature Enthusiasts"
+   }
+  ],
+  "is_active": true
+ },
+ {
+  "id": "belgium",
+  "slug": "belgium",
+  "name": "Belgium",
+  "country": "Belgium",
+  "tag": "Chocolate & Beer",
+  "tagline": "Chocolate & Beer",
+  "description": "Belgium offers historic cities, chocolate, beer culture and UNESCO towns.",
+  "image_url": "https://atlasdore.com/countries/belgium.jpg",
+  "highlights": [
+   "Brussels Grand Place and Manneken Pis",
+   "Bruges medieval canals",
+   "Belgian chocolate and waffles",
+   "Beer culture and breweries",
+   "Ghent historic center",
+   "Antwerp diamond district"
+  ],
+  "best_time": "Apr to Oct",
+  "currency": "EUR (Euro)",
+  "language": "Dutch, French, German",
+  "categories": [
+   "Architecture",
+   "Shopping",
+   "Entertainment",
+   "Culture"
+  ],
+  "category_blocks": [
+   {
+    "name": "Architecture",
+    "items": [
+     "Grand Place",
+     "Belfries",
+     "Art Nouveau"
+    ]
+   },
+   {
+    "name": "Shopping",
+    "items": [
+     "Chocolate Shops",
+     "Markets",
+     "Diamonds"
+    ]
+   },
+   {
+    "name": "Entertainment",
+    "items": [
+     "Beer Tours",
+     "Canal Cruises",
+     "Museums"
+    ]
+   },
+   {
+    "name": "Culture",
+    "items": [
+     "Art Museums",
+     "Historic Centers",
+     "Festivals"
+    ]
+   }
+  ],
+  "personas": [
+   {
+    "blurb": "Chocolate and beer",
+    "title": "Foodies"
+   },
+   {
+    "blurb": "Compact historic cities",
+    "title": "City Breakers"
+   },
+   {
+    "blurb": "Art and history",
+    "title": "Culture Seekers"
+   },
+   {
+    "blurb": "Medieval charm",
+    "title": "Architecture Fans"
+   }
+  ],
+  "is_active": true
+ },
+ {
+  "id": "belize",
+  "slug": "belize",
+  "name": "Belize",
+  "country": "Belize",
+  "tag": null,
+  "tagline": "Reefs, rainforest, and Maya sites",
+  "description": "Reefs, rainforest, and Maya sites. Explore curated activities and build a custom trip with Travel Dreams.",
+  "image_url": "https://res.cloudinary.com/dv12k1zg9/image/upload/v1768470382/wonderful-day-with-guests_jjdbxz.jpg",
+  "highlights": [
+   "Barrier Reef",
+   "Jungle lodges",
+   "Caye Caulker"
+  ],
+  "best_time": "Dec–Apr",
+  "currency": "BZD",
+  "language": "English",
+  "categories": [
+   "Beach",
+   "Adventure",
+   "Wildlife"
+  ],
+  "category_blocks": [],
+  "personas": [
+   "Adventurers",
+   "Divers"
+  ],
+  "is_active": true
+ },
+ {
+  "id": "brazil",
+  "slug": "brazil",
+  "name": "Brazil",
+  "country": "Brazil",
+  "tag": "Carnival & Amazon",
+  "tagline": "Carnival & Amazon",
+  "description": "Brazil offers Amazon rainforest, iconic Rio festivals, and long Atlantic beaches.",
+  "image_url": "https://atlasdore.com/countries/brazil.jpg",
+  "highlights": [
+   "Rio de Janeiro and Carnival",
+   "Amazon Rainforest adventures",
+   "Iguazu Falls wonder",
+   "Copacabana and Ipanema beaches",
+   "Salvador Bahia Afro-Brazilian culture",
+   "Samba and bossa nova music"
+  ],
+  "best_time": "May to Sep (varies by region)",
+  "currency": "BRL (Brazilian Real)",
+  "language": "Portuguese",
+  "categories": [
+   "Architecture",
+   "Shopping",
+   "Entertainment",
+   "Culture"
+  ],
+  "category_blocks": [
+   {
+    "name": "Architecture",
+    "items": [
+     "Colonial Towns",
+     "Modern Rio",
+     "Churches"
+    ]
+   },
+   {
+    "name": "Shopping",
+    "items": [
+     "Markets",
+     "Gems",
+     "Handicrafts"
+    ]
+   },
+   {
+    "name": "Entertainment",
+    "items": [
+     "Carnival",
+     "Samba Shows",
+     "Beach Culture"
+    ]
+   },
+   {
+    "name": "Culture",
+    "items": [
+     "Museums",
+     "Music Heritage",
+     "Indigenous Culture"
+    ]
+   }
+  ],
+  "personas": [
+   {
+    "blurb": "Rainforest and waterfalls",
+    "title": "Adventure Seekers"
+   },
+   {
+    "blurb": "Carnival and music",
+    "title": "Festival Lovers"
+   },
+   {
+    "blurb": "Atlantic coast",
+    "title": "Beach Enthusiasts"
+   },
+   {
+    "blurb": "Amazon and wildlife",
+    "title": "Nature Explorers"
+   }
+  ],
+  "is_active": true
+ },
+ {
+  "id": "bulgaria",
+  "slug": "bulgaria",
+  "name": "Bulgaria",
+  "country": "Bulgaria",
+  "tag": "Black Sea & Mountains",
+  "tagline": "Black Sea & Mountains",
+  "description": "Bulgaria features Black Sea beaches, ski resorts and historic towns.",
+  "image_url": "https://atlasdore.com/countries/bulgaria.jpg",
+  "highlights": [
+   "Sunny Beach Black Sea resort",
+   "Bansko ski slopes",
+   "Sofia historic capital",
+   "Plovdiv ancient city",
+   "Rila Monastery UNESCO site",
+   "Rose Valley and products"
+  ],
+  "best_time": "May to Sep",
+  "currency": "BGN (Bulgarian Lev)",
+  "language": "Bulgarian",
+  "categories": [
+   "Architecture",
+   "Shopping",
+   "Entertainment",
+   "Culture"
+  ],
+  "category_blocks": [
+   {
+    "name": "Architecture",
+    "items": [
+     "Monasteries",
+     "Roman Ruins",
+     "Orthodox Churches"
+    ]
+   },
+   {
+    "name": "Shopping",
+    "items": [
+     "Rose Products",
+     "Markets",
+     "Crafts"
+    ]
+   },
+   {
+    "name": "Entertainment",
+    "items": [
+     "Skiing",
+     "Beach Resorts",
+     "Hiking"
+    ]
+   },
+   {
+    "name": "Culture",
+    "items": [
+     "Museums",
+     "Historic Sites",
+     "Traditional Villages"
+    ]
+   }
+  ],
+  "personas": [
+   {
+    "blurb": "Affordable seaside resorts",
+    "title": "Beach Lovers"
+   },
+   {
+    "blurb": "Ski resorts",
+    "title": "Winter Sports"
+   },
+   {
+    "blurb": "Ancient sites",
+    "title": "History Buffs"
+   },
+   {
+    "blurb": "Affordable Europe",
+    "title": "Budget Travelers"
+   }
+  ],
+  "is_active": true
+ },
+ {
+  "id": "canada",
+  "slug": "canada",
+  "name": "Canada",
+  "country": "Canada",
+  "tag": "Wilderness & Cities",
+  "tagline": "Wilderness & Cities",
+  "description": "Canada offers vast wilderness, national parks and diverse cities.",
+  "image_url": "https://atlasdore.com/countries/canada.webp",
+  "highlights": [
+   "Canadian Rockies and Banff",
+   "Niagara Falls wonder",
+   "Vancouver urban nature",
+   "Quebec City European charm",
+   "Northern lights viewing",
+   "Wildlife in natural habitat"
+  ],
+  "best_time": "Jun to Sep",
+  "currency": "CAD (Canadian Dollar)",
+  "language": "English, French",
+  "categories": [
+   "Architecture",
+   "Shopping",
+   "Entertainment",
+   "Culture"
+  ],
+  "category_blocks": [
+   {
+    "name": "Architecture",
+    "items": [
+     "Historic Quebec",
+     "Modern Vancouver",
+     "Parliament Hill"
+    ]
+   },
+   {
+    "name": "Shopping",
+    "items": [
+     "Markets",
+     "Malls",
+     "Indigenous Crafts"
+    ]
+   },
+   {
+    "name": "Entertainment",
+    "items": [
+     "Skiing",
+     "Hiking",
+     "Wildlife Tours"
+    ]
+   },
+   {
+    "name": "Culture",
+    "items": [
+     "Museums",
+     "Historic Sites",
+     "Festivals"
+    ]
+   }
+  ],
+  "personas": [
+   {
+    "blurb": "Hiking and skiing",
+    "title": "Outdoor Enthusiasts"
+   },
+   {
+    "blurb": "Scenic drives",
+    "title": "Road Trippers"
+   },
+   {
+    "blurb": "Mountains and wildlife",
+    "title": "Nature Photographers"
+   },
+   {
+    "blurb": "Vancouver and Toronto",
+    "title": "City Lovers"
+   }
+  ],
+  "is_active": true
+ },
+ {
+  "id": "cayman-islands",
+  "slug": "cayman-islands",
+  "name": "Cayman Islands",
+  "country": "Cayman Islands",
+  "tag": null,
+  "tagline": "Caribbean reefs and clear water",
+  "description": "Caribbean reefs and clear water. Explore curated activities and build a custom trip with Travel Dreams.",
+  "image_url": "https://res.cloudinary.com/dv12k1zg9/image/upload/v1768470350/seven-mile-beach_l6aunm.jpg",
+  "highlights": [
+   "Seven Mile Beach",
+   "Stingray City"
+  ],
+  "best_time": "Dec–Apr",
+  "currency": "KYD",
+  "language": "English",
+  "categories": [
+   "Beach",
+   "Diving"
+  ],
+  "category_blocks": [],
+  "personas": [
+   "Couples",
+   "Divers"
+  ],
+  "is_active": true
+ },
+ {
+  "id": "china",
+  "slug": "china",
+  "name": "China",
+  "country": "China",
+  "tag": "Ancient & Modern",
+  "tagline": "Ancient & Modern",
+  "description": "China is vast, with dynastic history, iconic landmarks and diverse regions.",
+  "image_url": "https://atlasdore.com/countries/china.jpg",
+  "highlights": [
+   "Great Wall of China",
+   "Terracotta Army in Xi'an",
+   "Forbidden City Beijing",
+   "Shanghai modern skyline",
+   "Li River cruises Guilin",
+   "Traditional Chinese gardens"
+  ],
+  "best_time": "Apr-May, Sep-Oct",
+  "currency": "CNY (Renminbi)",
+  "language": "Mandarin",
+  "categories": [
+   "Architecture",
+   "Shopping",
+   "Entertainment",
+   "Culture"
+  ],
+  "category_blocks": [
+   {
+    "name": "Architecture",
+    "items": [
+     "Great Wall",
+     "Forbidden City",
+     "Modern Towers"
+    ]
+   },
+   {
+    "name": "Shopping",
+    "items": [
+     "Silk Markets",
+     "Tea Shops",
+     "Antiques"
+    ]
+   },
+   {
+    "name": "Entertainment",
+    "items": [
+     "Acrobatic Shows",
+     "River Cruises",
+     "Theme Parks"
+    ]
+   },
+   {
+    "name": "Culture",
+    "items": [
+     "Museums",
+     "Temples",
+     "Traditional Shows"
+    ]
+   }
+  ],
+  "personas": [
+   {
+    "blurb": "Ancient sites and culture",
+    "title": "History Lovers"
+   },
+   {
+    "blurb": "Regional cuisines",
+    "title": "Food Enthusiasts"
+   },
+   {
+    "blurb": "Wall hiking",
+    "title": "Adventure Seekers"
+   },
+   {
+    "blurb": "Modern metropolises",
+    "title": "City Explorers"
+   }
+  ],
+  "is_active": true
+ },
+ {
+  "id": "croatia",
+  "slug": "croatia",
+  "name": "Croatia",
+  "country": "Croatia",
+  "tag": "Adriatic Jewel",
+  "tagline": "Adriatic Jewel",
+  "description": "Croatia is famed for Adriatic coastlines, medieval towns and island hopping.",
+  "image_url": "https://res.cloudinary.com/dv12k1zg9/image/upload/v1768391492/dubrovnik-cable-car_mofez6.jpg",
+  "highlights": [
+   "Dubrovnik Old Town walls",
+   "Plitvice Lakes National Park",
+   "Hvar island beaches and nightlife",
+   "Split and Diocletian's Palace",
+   "Istrian peninsula and truffle region",
+   "Dalmatian Coast sailing"
+  ],
+  "best_time": "May to Sep",
+  "currency": "EUR (Euro)",
+  "language": "Croatian",
+  "categories": [
+   "Architecture",
+   "Shopping",
+   "Entertainment",
+   "Culture"
+  ],
+  "category_blocks": [
+   {
+    "name": "Architecture",
+    "items": [
+     "Medieval Towns",
+     "Roman Ruins",
+     "Churches"
+    ]
+   },
+   {
+    "name": "Shopping",
+    "items": [
+     "Local Markets",
+     "Olive Oil",
+     "Wine"
+    ]
+   },
+   {
+    "name": "Entertainment",
+    "items": [
+     "Sailing",
+     "Beach Clubs",
+     "Island Hopping"
+    ]
+   },
+   {
+    "name": "Culture",
+    "items": [
+     "Historic Sites",
+     "Museums",
+     "Traditional Villages"
+    ]
+   }
+  ],
+  "personas": [
+   {
+    "blurb": "Beaches and sailing",
+    "title": "Island Hoppers"
+   },
+   {
+    "blurb": "Medieval towns",
+    "title": "History Lovers"
+   },
+   {
+    "blurb": "Adriatic coast",
+    "title": "Beach Seekers"
+   },
+   {
+    "blurb": "National parks",
+    "title": "Nature Enthusiasts"
+   }
+  ],
+  "is_active": true
+ },
+ {
+  "id": "cuba",
+  "slug": "cuba",
+  "name": "Cuba",
+  "country": "Cuba",
+  "tag": "Vintage Charm",
+  "tagline": "Vintage Charm",
+  "description": "Cuba is known for vintage cars, vibrant music, historic Havana and Caribbean beaches.",
+  "image_url": "https://atlasdore.com/countries/cuba.jpg",
+  "highlights": [
+   "Havana colonial architecture",
+   "Vintage car tours",
+   "Varadero white sand beaches",
+   "Trinidad colonial town",
+   "Cuban cigars and rum",
+   "Salsa music and dance"
+  ],
+  "best_time": "Nov to Apr",
+  "currency": "CUP/CUC",
+  "language": "Spanish",
+  "categories": [
+   "Architecture",
+   "Shopping",
+   "Entertainment",
+   "Culture"
+  ],
+  "category_blocks": [
+   {
+    "name": "Architecture",
+    "items": [
+     "Colonial Buildings",
+     "Art Deco",
+     "Colorful Streets"
+    ]
+   },
+   {
+    "name": "Shopping",
+    "items": [
+     "Cigars",
+     "Rum",
+     "Local Art"
+    ]
+   },
+   {
+    "name": "Entertainment",
+    "items": [
+     "Live Music",
+     "Dance Shows",
+     "Beach Clubs"
+    ]
+   },
+   {
+    "name": "Culture",
+    "items": [
+     "Museums",
+     "Music Heritage",
+     "Revolutionary Sites"
+    ]
+   }
+  ],
+  "personas": [
+   {
+    "blurb": "Music and colonial architecture",
+    "title": "Culture Seekers"
+   },
+   {
+    "blurb": "Caribbean coast",
+    "title": "Beach Lovers"
+   },
+   {
+    "blurb": "Salsa and culture",
+    "title": "Music Fans"
+   },
+   {
+    "blurb": "Colonial heritage",
+    "title": "History Enthusiasts"
+   }
+  ],
+  "is_active": true
+ },
+ {
+  "id": "czechia",
+  "slug": "czechia",
+  "name": "Czechia",
+  "country": "Czechia",
+  "tag": "Medieval Charm",
+  "tagline": "Medieval Charm",
+  "description": "Czechia (Prague) offers medieval architecture, castles and a rich cultural scene.",
+  "image_url": "https://res.cloudinary.com/dv12k1zg9/image/upload/v1768381619/charles-bridge-karluv_roavfe.jpg",
+  "highlights": [
+   "Prague Castle and Charles Bridge",
+   "Old Town Square and Astronomical Clock",
+   "Český Krumlov fairy tale town",
+   "Czech beer culture and breweries",
+   "Bohemian Forest nature",
+   "Gothic and Baroque architecture"
+  ],
+  "best_time": "Apr to Oct",
+  "currency": "CZK (Czech Koruna)",
+  "language": "Czech",
+  "categories": [
+   "Architecture",
+   "Shopping",
+   "Entertainment",
+   "Culture"
+  ],
+  "category_blocks": [
+   {
+    "name": "Architecture",
+    "items": [
+     "Castles",
+     "Gothic Churches",
+     "Historic Squares"
+    ]
+   },
+   {
+    "name": "Shopping",
+    "items": [
+     "Bohemian Crystal",
+     "Markets",
+     "Antiques"
+    ]
+   },
+   {
+    "name": "Entertainment",
+    "items": [
+     "Classical Music",
+     "Beer Tours",
+     "River Cruises"
+    ]
+   },
+   {
+    "name": "Culture",
+    "items": [
+     "Museums",
+     "Galleries",
+     "Historic Sites"
+    ]
+   }
+  ],
+  "personas": [
+   {
+    "blurb": "Castles and old towns",
+    "title": "History Lovers"
+   },
+   {
+    "blurb": "Brewery tours",
+    "title": "Beer Enthusiasts"
+   },
+   {
+    "blurb": "Music and museums",
+    "title": "Culture Seekers"
+   },
+   {
+    "blurb": "Medieval buildings",
+    "title": "Architecture Fans"
+   }
+  ],
+  "is_active": true
+ },
+ {
+  "id": "denmark",
+  "slug": "denmark",
+  "name": "Denmark",
+  "country": "Denmark",
+  "tag": "Hygge & Design",
+  "tagline": "Hygge & Design",
+  "description": "Denmark mixes hygge culture, coastal islands and modern Copenhagen design.",
+  "image_url": "https://atlasdore.com/countries/denmark.jpg",
+  "highlights": [
+   "Copenhagen Nyhavn and Tivoli",
+   "Little Mermaid statue",
+   "Danish design and architecture",
+   "Legoland family fun",
+   "Hygge lifestyle experiences",
+   "Coastal islands and beaches"
+  ],
+  "best_time": "May to Sep",
+  "currency": "DKK (Danish Krone)",
+  "language": "Danish",
+  "categories": [
+   "Architecture",
+   "Shopping",
+   "Entertainment",
+   "Culture"
+  ],
+  "category_blocks": [
+   {
+    "name": "Architecture",
+    "items": [
+     "Modern Design",
+     "Palaces",
+     "Colorful Houses"
+    ]
+   },
+   {
+    "name": "Shopping",
+    "items": [
+     "Design Stores",
+     "Markets",
+     "Danish Products"
+    ]
+   },
+   {
+    "name": "Entertainment",
+    "items": [
+     "Tivoli Gardens",
+     "Museums",
+     "Cycling Tours"
+    ]
+   },
+   {
+    "name": "Culture",
+    "items": [
+     "Design Museums",
+     "Historic Sites",
+     "Art Galleries"
+    ]
+   }
+  ],
+  "personas": [
+   {
+    "blurb": "Architecture and culinary scene",
+    "title": "Design Lovers"
+   },
+   {
+    "blurb": "Legoland and Tivoli",
+    "title": "Families"
+   },
+   {
+    "blurb": "Bike-friendly cities",
+    "title": "Cyclists"
+   },
+   {
+    "blurb": "New Nordic cuisine",
+    "title": "Foodies"
+   }
+  ],
+  "is_active": true
+ },
+ {
+  "id": "dominican-republic",
+  "slug": "dominican-republic",
+  "name": "Dominican Republic",
+  "country": "Dominican Republic",
+  "tag": "Caribbean Paradise",
+  "tagline": "Caribbean Paradise",
+  "description": "Caribbean beaches, all-inclusive resorts and vibrant culture define the Dominican Republic.",
+  "image_url": "https://res.cloudinary.com/dv12k1zg9/image/upload/v1768464512/plaza-chavon_rpzquh.jpg",
+  "highlights": [
+   "Punta Cana pristine beaches",
+   "Santo Domingo colonial zone",
+   "Samaná Peninsula whale watching",
+   "All-inclusive beach resorts",
+   "Merengue and bachata music",
+   "Water sports and diving"
+  ],
+  "best_time": "Dec to Apr",
+  "currency": "DOP (Dominican Peso)",
+  "language": "Spanish",
+  "categories": [
+   "Architecture",
+   "Shopping",
+   "Entertainment",
+   "Culture"
+  ],
+  "category_blocks": [
+   {
+    "name": "Architecture",
+    "items": [
+     "Colonial Buildings",
+     "Churches",
+     "Historic Zones"
+    ]
+   },
+   {
+    "name": "Shopping",
+    "items": [
+     "Markets",
+     "Rum",
+     "Cigars"
+    ]
+   },
+   {
+    "name": "Entertainment",
+    "items": [
+     "Water Sports",
+     "Golf",
+     "Beach Clubs"
+    ]
+   },
+   {
+    "name": "Culture",
+    "items": [
+     "Music and Dance",
+     "Museums",
+     "Local Culture"
+    ]
+   }
+  ],
+  "personas": [
+   {
+    "blurb": "Resorts and water sports",
+    "title": "Beach Lovers"
+   },
+   {
+    "blurb": "All-inclusive resorts",
+    "title": "Families"
+   },
+   {
+    "blurb": "Diving and surfing",
+    "title": "Water Sports"
+   },
+   {
+    "blurb": "Beach paradise",
+    "title": "Relaxation Seekers"
+   }
+  ],
+  "is_active": true
+ },
+ {
+  "id": "dubai",
+  "slug": "dubai",
+  "name": "Dubai",
+  "country": "United Arab Emirates",
+  "tag": "Luxury & Architecture",
+  "tagline": "Luxury & Architecture",
+  "description": "Dubai is a modern metropolis with iconic skyscrapers, luxury shopping, desert adventures and vibrant cultural offerings.",
+  "image_url": "https://atlasdore.com/countries/dubai.jpg",
+  "highlights": [
+   "World's tallest building - Burj Khalifa",
+   "Luxury shopping at Dubai Mall",
+   "Palm Jumeirah artificial island",
+   "Traditional gold and spice souks",
+   "Desert safaris and dune bashing",
+   "World-class dining experiences"
+  ],
+  "best_time": "November to March",
+  "currency": "AED (Dirham)",
+  "language": "Arabic (English widely spoken)",
+  "categories": [
+   "Architecture",
+   "Shopping",
+   "Entertainment",
+   "Culture"
+  ],
+  "category_blocks": [
+   {
+    "name": "Architecture",
+    "items": [
+     "Burj Khalifa",
+     "Burj Al Arab",
+     "Museum of the Future"
+    ]
+   },
+   {
+    "name": "Shopping",
+    "items": [
+     "Dubai Mall",
+     "Mall of the Emirates",
+     "Gold Souk"
+    ]
+   },
+   {
+    "name": "Entertainment",
+    "items": [
+     "Dubai Fountain",
+     "IMG Worlds",
+     "Ski Dubai"
+    ]
+   },
+   {
+    "name": "Culture",
+    "items": [
+     "Dubai Museum",
+     "Al Fahidi District",
+     "Jumeirah Mosque"
+    ]
+   }
+  ],
+  "personas": [
+   {
+    "blurb": "World-class hotels, fine dining, and exclusive shopping experiences",
+    "title": "Luxury Travelers"
+   },
+   {
+    "blurb": "Theme parks, beaches, and family-friendly attractions throughout",
+    "title": "Families"
+   },
+   {
+    "blurb": "Desert safaris, skydiving, and water sports activities",
+    "title": "Adventure Seekers"
+   },
+   {
+    "blurb": "From traditional souks to ultra-modern malls with global brands",
+    "title": "Shopping Enthusiasts"
+   }
+  ],
+  "is_active": true
+ },
+ {
+  "id": "egypt",
+  "slug": "egypt",
+  "name": "Egypt",
+  "country": "Egypt",
+  "tag": "Ancient Wonders",
+  "tagline": "Ancient Wonders",
+  "description": "Egypt is home to millennia-old monuments, Nile cruises and Red Sea diving.",
+  "image_url": "https://res.cloudinary.com/dv12k1zg9/image/upload/v1767725792/temple-of-queen-nefertari_dwi5vj.jpg",
+  "highlights": [
+   "Pyramids of Giza and Sphinx",
+   "Luxor temples and Valley of the Kings",
+   "Nile River cruises",
+   "Cairo Egyptian Museum",
+   "Red Sea diving and resorts",
+   "Abu Simbel temples"
+  ],
+  "best_time": "Oct to Apr",
+  "currency": "EGP (Egyptian Pound)",
+  "language": "Arabic",
+  "categories": [
+   "Architecture",
+   "Shopping",
+   "Entertainment",
+   "Culture"
+  ],
+  "category_blocks": [
+   {
+    "name": "Architecture",
+    "items": [
+     "Pyramids",
+     "Temples",
+     "Mosques"
+    ]
+   },
+   {
+    "name": "Shopping",
+    "items": [
+     "Khan el-Khalili",
+     "Bazaars",
+     "Papyrus Shops"
+    ]
+   },
+   {
+    "name": "Entertainment",
+    "items": [
+     "Nile Cruises",
+     "Sound & Light Shows",
+     "Diving"
+    ]
+   },
+   {
+    "name": "Culture",
+    "items": [
+     "Museums",
+     "Archaeological Sites",
+     "Historic Landmarks"
+    ]
+   }
+  ],
+  "personas": [
+   {
+    "blurb": "Archaeological exploration",
+    "title": "History Lovers"
+   },
+   {
+    "blurb": "Desert and diving",
+    "title": "Adventure Seekers"
+   },
+   {
+    "blurb": "Ancient civilization",
+    "title": "Culture Enthusiasts"
+   },
+   {
+    "blurb": "Nile journeys",
+    "title": "Cruise Travelers"
+   }
+  ],
+  "is_active": true
+ },
+ {
+  "id": "france",
+  "slug": "france",
+  "name": "France",
+  "country": "France",
+  "tag": "Art, Cuisine & Wine",
+  "tagline": "Art, Cuisine & Wine",
+  "description": "France offers world-class art, cuisine, vineyards, coastal regions and historic towns.",
+  "image_url": "https://atlasdore.com/countries/france.jpg",
+  "highlights": [
+   "Eiffel Tower and Paris landmarks",
+   "Louvre Museum and art galleries",
+   "Bordeaux and Burgundy wine regions",
+   "French Riviera coastline",
+   "Provence lavender fields",
+   "Versailles Palace gardens"
+  ],
+  "best_time": "April to June, Sep to Oct",
+  "currency": "EUR (Euro)",
+  "language": "French",
+  "categories": [
+   "Architecture",
+   "Shopping",
+   "Entertainment",
+   "Culture"
+  ],
+  "category_blocks": [
+   {
+    "name": "Architecture",
+    "items": [
+     "Eiffel Tower",
+     "Louvre",
+     "Notre-Dame"
+    ]
+   },
+   {
+    "name": "Shopping",
+    "items": [
+     "Champs-Élysées",
+     "Le Marais",
+     "Local Markets"
+    ]
+   },
+   {
+    "name": "Entertainment",
+    "items": [
+     "Seine Cruises",
+     "Cabaret Shows",
+     "Wine Tours"
+    ]
+   },
+   {
+    "name": "Culture",
+    "items": [
+     "Museums",
+     "Art Galleries",
+     "Historic Sites"
+    ]
+   }
+  ],
+  "personas": [
+   {
+    "blurb": "Cuisine and wine",
+    "title": "Foodies"
+   },
+   {
+    "blurb": "Museums and history",
+    "title": "Art Lovers"
+   },
+   {
+    "blurb": "Paris and countryside",
+    "title": "Romance Seekers"
+   },
+   {
+    "blurb": "Vineyard tours",
+    "title": "Wine Enthusiasts"
+   }
+  ],
+  "is_active": true
+ },
+ {
+  "id": "germany",
+  "slug": "germany",
+  "name": "Germany",
+  "country": "Germany",
+  "tag": "Culture & Castles",
+  "tagline": "Culture & Castles",
+  "description": "Germany offers historic cities, alpine scenery and strong cultural traditions.",
+  "image_url": "https://atlasdore.com/countries/germany.webp",
+  "highlights": [
+   "Berlin Wall and Brandenburg Gate",
+   "Bavarian Alps and Neuschwanstein",
+   "Munich beer gardens",
+   "Rhine Valley castles",
+   "Black Forest scenic drives",
+   "Christmas markets"
+  ],
+  "best_time": "May to Sep",
+  "currency": "EUR (Euro)",
+  "language": "German",
+  "categories": [
+   "Architecture",
+   "Shopping",
+   "Entertainment",
+   "Culture"
+  ],
+  "category_blocks": [
+   {
+    "name": "Architecture",
+    "items": [
+     "Castles",
+     "Cathedrals",
+     "Modern Berlin"
+    ]
+   },
+   {
+    "name": "Shopping",
+    "items": [
+     "Christmas Markets",
+     "Designer Stores",
+     "Local Crafts"
+    ]
+   },
+   {
+    "name": "Entertainment",
+    "items": [
+     "Oktoberfest",
+     "Beer Gardens",
+     "Classical Music"
+    ]
+   },
+   {
+    "name": "Culture",
+    "items": [
+     "Museums",
+     "Historic Sites",
+     "Art Galleries"
+    ]
+   }
+  ],
+  "personas": [
+   {
+    "blurb": "Castles and museums",
+    "title": "History Buffs"
+   },
+   {
+    "blurb": "Oktoberfest and markets",
+    "title": "Festival Lovers"
+   },
+   {
+    "blurb": "Alps and forests",
+    "title": "Nature Enthusiasts"
+   },
+   {
+    "blurb": "Art and music",
+    "title": "Culture Seekers"
+   }
+  ],
+  "is_active": true
+ },
+ {
+  "id": "greece",
+  "slug": "greece",
+  "name": "Greece",
+  "country": "Greece",
+  "tag": "Islands & History",
+  "tagline": "Islands & History",
+  "description": "Greece combines ancient ruins, islands and Mediterranean cuisine.",
+  "image_url": "https://atlasdore.com/countries/greece.jpg",
+  "highlights": [
+   "Acropolis and Parthenon",
+   "Santorini sunsets and white villages",
+   "Mykonos beaches and nightlife",
+   "Delphi ancient ruins",
+   "Greek island hopping",
+   "Traditional Greek tavernas"
+  ],
+  "best_time": "May to Oct",
+  "currency": "EUR (Euro)",
+  "language": "Greek",
+  "categories": [
+   "Architecture",
+   "Shopping",
+   "Entertainment",
+   "Culture"
+  ],
+  "category_blocks": [
+   {
+    "name": "Architecture",
+    "items": [
+     "Acropolis",
+     "Ancient Theaters",
+     "Byzantine Churches"
+    ]
+   },
+   {
+    "name": "Shopping",
+    "items": [
+     "Local Markets",
+     "Olive Oil",
+     "Handmade Crafts"
+    ]
+   },
+   {
+    "name": "Entertainment",
+    "items": [
+     "Island Cruises",
+     "Beach Clubs",
+     "Traditional Dance"
+    ]
+   },
+   {
+    "name": "Culture",
+    "items": [
+     "Archaeological Sites",
+     "Museums",
+     "Monasteries"
+    ]
+   }
+  ],
+  "personas": [
+   {
+    "blurb": "Classical ruins",
+    "title": "History Enthusiasts"
+   },
+   {
+    "blurb": "Island hopping",
+    "title": "Beach Lovers"
+   },
+   {
+    "blurb": "Mediterranean cuisine",
+    "title": "Food Lovers"
+   },
+   {
+    "blurb": "Santorini sunsets",
+    "title": "Romantics"
+   }
+  ],
+  "is_active": true
+ },
+ {
+  "id": "hungary",
+  "slug": "hungary",
+  "name": "Hungary",
+  "country": "Hungary",
+  "tag": "Thermal Baths",
+  "tagline": "Thermal Baths",
+  "description": "Hungary centers on Budapest's thermal baths, Danube views and historic architecture.",
+  "image_url": "https://atlasdore.com/countries/hungary.jpg",
+  "highlights": [
+   "Budapest thermal baths",
+   "Parliament Building on Danube",
+   "Buda Castle and Fisherman's Bastion",
+   "Ruin bars nightlife",
+   "Lake Balaton resorts",
+   "Hungarian wine regions"
+  ],
+  "best_time": "Apr to Oct",
+  "currency": "HUF (Hungarian Forint)",
+  "language": "Hungarian",
+  "categories": [
+   "Architecture",
+   "Shopping",
+   "Entertainment",
+   "Culture"
+  ],
+  "category_blocks": [
+   {
+    "name": "Architecture",
+    "items": [
+     "Parliament",
+     "Castles",
+     "Basilicas"
+    ]
+   },
+   {
+    "name": "Shopping",
+    "items": [
+     "Markets",
+     "Porcelain",
+     "Wine"
+    ]
+   },
+   {
+    "name": "Entertainment",
+    "items": [
+     "Thermal Baths",
+     "River Cruises",
+     "Ruin Bars"
+    ]
+   },
+   {
+    "name": "Culture",
+    "items": [
+     "Museums",
+     "Opera Houses",
+     "Historic Sites"
+    ]
+   }
+  ],
+  "personas": [
+   {
+    "blurb": "Spa and thermal experiences",
+    "title": "Wellness Seekers"
+   },
+   {
+    "blurb": "Architecture and cuisine",
+    "title": "Culture Lovers"
+   },
+   {
+    "blurb": "Ruin bars",
+    "title": "Nightlife Fans"
+   },
+   {
+    "blurb": "Budapest charm",
+    "title": "City Visitors"
+   }
+  ],
+  "is_active": true
+ },
+ {
+  "id": "india",
+  "slug": "india",
+  "name": "India",
+  "country": "India",
+  "tag": "Diversity & Heritage",
+  "tagline": "Diversity & Heritage",
+  "description": "India offers vast cultural diversity, historic sites and varied landscapes.",
+  "image_url": "https://atlasdore.com/countries/india.jpg",
+  "highlights": [
+   "Taj Mahal wonder of the world",
+   "Rajasthan forts and palaces",
+   "Kerala backwaters and houseboats",
+   "Varanasi spiritual experiences",
+   "Goa beaches and Portuguese heritage",
+   "Himalayan mountain treks"
+  ],
+  "best_time": "Oct to Mar",
+  "currency": "INR (Indian Rupee)",
+  "language": "Hindi, English",
+  "categories": [
+   "Architecture",
+   "Shopping",
+   "Entertainment",
+   "Culture"
+  ],
+  "category_blocks": [
+   {
+    "name": "Architecture",
+    "items": [
+     "Taj Mahal",
+     "Amber Fort",
+     "Temples"
+    ]
+   },
+   {
+    "name": "Shopping",
+    "items": [
+     "Bazaars",
+     "Textiles",
+     "Handicrafts"
+    ]
+   },
+   {
+    "name": "Entertainment",
+    "items": [
+     "Cultural Shows",
+     "Festivals",
+     "Bollywood"
+    ]
+   },
+   {
+    "name": "Culture",
+    "items": [
+     "Temples",
+     "Palaces",
+     "Historic Sites"
+    ]
+   }
+  ],
+  "personas": [
+   {
+    "blurb": "Temples, palaces and festivals",
+    "title": "Culture Seekers"
+   },
+   {
+    "blurb": "Regional cuisines",
+    "title": "Food Lovers"
+   },
+   {
+    "blurb": "Yoga and meditation",
+    "title": "Spiritual Travelers"
+   },
+   {
+    "blurb": "Historic monuments",
+    "title": "Heritage Enthusiasts"
+   }
+  ],
+  "is_active": true
+ },
+ {
+  "id": "ireland",
+  "slug": "ireland",
+  "name": "Ireland",
+  "country": "Ireland",
+  "tag": "Emerald Isle",
+  "tagline": "Emerald Isle",
+  "description": "Ireland features green landscapes, dramatic coasts and lively cultural pubs.",
+  "image_url": "https://atlasdore.com/countries/ireland.webp",
+  "highlights": [
+   "Cliffs of Moher dramatic views",
+   "Dublin pubs and Temple Bar",
+   "Ring of Kerry scenic drive",
+   "Galway cultural vibrancy",
+   "Giant's Causeway formations",
+   "Traditional Irish music sessions"
+  ],
+  "best_time": "May to Sep",
+  "currency": "EUR (Euro)",
+  "language": "English, Irish",
+  "categories": [
+   "Architecture",
+   "Shopping",
+   "Entertainment",
+   "Culture"
+  ],
+  "category_blocks": [
+   {
+    "name": "Architecture",
+    "items": [
+     "Castles",
+     "Abbeys",
+     "Georgian Dublin"
+    ]
+   },
+   {
+    "name": "Shopping",
+    "items": [
+     "Woolen Goods",
+     "Whiskey",
+     "Crafts"
+    ]
+   },
+   {
+    "name": "Entertainment",
+    "items": [
+     "Traditional Music",
+     "Pub Culture",
+     "Coastal Drives"
+    ]
+   },
+   {
+    "name": "Culture",
+    "items": [
+     "Museums",
+     "Literary Sites",
+     "Historic Landmarks"
+    ]
+   }
+  ],
+  "personas": [
+   {
+    "blurb": "Coastal drives and cliffs",
+    "title": "Scenery Lovers"
+   },
+   {
+    "blurb": "Pub and music scene",
+    "title": "Culture Enthusiasts"
+   },
+   {
+    "blurb": "Scenic routes",
+    "title": "Road Trippers"
+   },
+   {
+    "blurb": "Dublin heritage",
+    "title": "Literary Fans"
+   }
+  ],
+  "is_active": true
+ },
+ {
+  "id": "italy",
+  "slug": "italy",
+  "name": "Italy",
+  "country": "Italy",
+  "tag": "Art, Food & Historic Cities",
+  "tagline": "Art, Food & Historic Cities",
+  "description": "Italy is famed for its art, food, historic cities and coastal regions. From the ancient ruins of Rome to the romantic canals of Venice and the rolling hills of Tuscany, Italy offers timeless beauty.",
+  "image_url": "https://atlasdore.com/countries/italy.jpg",
+  "highlights": [
+   "Colosseum and Roman Forum",
+   "Venice canals and gondola rides",
+   "Tuscany wine country and rolling hills",
+   "Vatican Museums and Sistine Chapel",
+   "Florence Renaissance art and architecture",
+   "Amalfi Coast scenic drives"
+  ],
+  "best_time": "April to June, September to October",
+  "currency": "EUR (Euro)",
+  "language": "Italian",
+  "categories": [
+   "Architecture",
+   "Shopping",
+   "Entertainment",
+   "Culture"
+  ],
+  "category_blocks": [
+   {
+    "name": "Architecture",
+    "items": [
+     "Colosseum",
+     "St. Peter's Basilica",
+     "Duomo Florence"
+    ]
+   },
+   {
+    "name": "Shopping",
+    "items": [
+     "Fashion Boutiques",
+     "Italian Markets",
+     "Artisan Crafts"
+    ]
+   },
+   {
+    "name": "Entertainment",
+    "items": [
+     "Opera Houses",
+     "Wine Tours",
+     "Coastal Cruises"
+    ]
+   },
+   {
+    "name": "Culture",
+    "items": [
+     "Vatican Museums",
+     "Uffizi Gallery",
+     "Historic Centers"
+    ]
+   }
+  ],
+  "personas": [
+   {
+    "blurb": "Renaissance masterpieces, ancient ruins, and world-class museums",
+    "title": "Art & History Lovers"
+   },
+   {
+    "blurb": "Authentic Italian cuisine, wine regions, and culinary traditions",
+    "title": "Food & Wine Enthusiasts"
+   },
+   {
+    "blurb": "Enchanting cities, scenic coastlines, and charming villages",
+    "title": "Romantic Couples"
+   },
+   {
+    "blurb": "Historic architecture, local traditions, and vibrant city life",
+    "title": "Culture Seekers"
+   }
+  ],
+  "is_active": true
+ },
+ {
+  "id": "jamaica",
+  "slug": "jamaica",
+  "name": "Jamaica",
+  "country": "Jamaica",
+  "tag": "Reggae, Beaches & Culture",
+  "tagline": "Reggae, Beaches & Culture",
+  "description": "Jamaica offers reggae culture, mountain scenery and Caribbean beaches. Experience the vibrant spirit of the island through its music, cuisine, and warm hospitality.",
+  "image_url": "https://res.cloudinary.com/dv12k1zg9/image/upload/v1768471740/bloody-bay_lmawzo.jpg",
+  "highlights": [
+   "Negril's Seven Mile Beach",
+   "Dunn's River Falls climbing experience",
+   "Bob Marley Museum and reggae heritage",
+   "Blue Mountains coffee plantations",
+   "Montego Bay marine park snorkeling",
+   "Jerk cuisine and local rum tastings"
+  ],
+  "best_time": "November to April",
+  "currency": "JMD (Jamaican Dollar)",
+  "language": "English",
+  "categories": [
+   "Architecture",
+   "Shopping",
+   "Entertainment",
+   "Culture"
+  ],
+  "category_blocks": [
+   {
+    "name": "Architecture",
+    "items": [
+     "Rose Hall Great House",
+     "Devon House",
+     "Historic Plantations"
+    ]
+   },
+   {
+    "name": "Shopping",
+    "items": [
+     "Craft Markets",
+     "Rum Distilleries",
+     "Local Art"
+    ]
+   },
+   {
+    "name": "Entertainment",
+    "items": [
+     "Water Sports",
+     "Reggae Shows",
+     "Beach Clubs"
+    ]
+   },
+   {
+    "name": "Culture",
+    "items": [
+     "Bob Marley Museum",
+     "Music Festivals",
+     "Local Cuisine"
+    ]
+   }
+  ],
+  "personas": [
+   {
+    "blurb": "Pristine beaches, crystal-clear waters, and water sports",
+    "title": "Beach Lovers"
+   },
+   {
+    "blurb": "Reggae culture, live performances, and musical heritage",
+    "title": "Music Enthusiasts"
+   },
+   {
+    "blurb": "Waterfalls, river rafting, and mountain exploration",
+    "title": "Adventure Seekers"
+   },
+   {
+    "blurb": "Jerk cuisine, coffee tours, and vibrant local traditions",
+    "title": "Food & Culture Lovers"
+   }
+  ],
+  "is_active": true
+ },
+ {
+  "id": "japan",
+  "slug": "japan",
+  "name": "Japan",
+  "country": "Japan",
+  "tag": "Tradition & Technology",
+  "tagline": "Tradition & Technology",
+  "description": "Japan mixes ancient traditions and cutting-edge modern culture from Tokyo to Kyoto.",
+  "image_url": "https://atlasdore.com/countries/japan.jpg",
+  "highlights": [
+   "Tokyo's vibrant districts and tech",
+   "Kyoto temples and gardens",
+   "Mount Fuji iconic views",
+   "Osaka street food culture",
+   "Traditional hot spring resorts",
+   "Cherry blossom season"
+  ],
+  "best_time": "March to May, Sep to Nov",
+  "currency": "JPY (Japanese Yen)",
+  "language": "Japanese",
+  "categories": [
+   "Architecture",
+   "Shopping",
+   "Entertainment",
+   "Culture"
+  ],
+  "category_blocks": [
+   {
+    "name": "Architecture",
+    "items": [
+     "Temples",
+     "Shrines",
+     "Modern Tokyo"
+    ]
+   },
+   {
+    "name": "Shopping",
+    "items": [
+     "Shibuya",
+     "Akihabara",
+     "Traditional Markets"
+    ]
+   },
+   {
+    "name": "Entertainment",
+    "items": [
+     "Sumo Wrestling",
+     "Karaoke",
+     "Theme Parks"
+    ]
+   },
+   {
+    "name": "Culture",
+    "items": [
+     "Tea Ceremonies",
+     "Temples",
+     "Museums"
+    ]
+   }
+  ],
+  "personas": [
+   {
+    "blurb": "Temples and heritage",
+    "title": "Culture Seekers"
+   },
+   {
+    "blurb": "Sushi and regional cuisine",
+    "title": "Foodies"
+   },
+   {
+    "blurb": "Modern Tokyo experiences",
+    "title": "Tech Enthusiasts"
+   },
+   {
+    "blurb": "Hot springs and relaxation",
+    "title": "Wellness Travelers"
+   }
+  ],
+  "is_active": true
+ },
+ {
+  "id": "jordan",
+  "slug": "jordan",
+  "name": "Jordan",
+  "country": "Jordan",
+  "tag": "Ancient Petra",
+  "tagline": "Ancient Petra",
+  "description": "Jordan is famed for Petra, Wadi Rum and the Dead Sea's unique experiences.",
+  "image_url": "https://atlasdore.com/countries/jordan.webp",
+  "highlights": [
+   "Petra ancient city",
+   "Wadi Rum desert landscapes",
+   "Dead Sea floating experience",
+   "Jerash Roman ruins",
+   "Aqaba Red Sea diving",
+   "Amman citadel and culture"
+  ],
+  "best_time": "Mar to May, Sep to Nov",
+  "currency": "JOD (Jordanian Dinar)",
+  "language": "Arabic, English",
+  "categories": [
+   "Architecture",
+   "Shopping",
+   "Entertainment",
+   "Culture"
+  ],
+  "category_blocks": [
+   {
+    "name": "Architecture",
+    "items": [
+     "Petra",
+     "Roman Ruins",
+     "Castles"
+    ]
+   },
+   {
+    "name": "Shopping",
+    "items": [
+     "Souqs",
+     "Handicrafts",
+     "Dead Sea Products"
+    ]
+   },
+   {
+    "name": "Entertainment",
+    "items": [
+     "Desert Tours",
+     "Diving",
+     "Hot Air Balloons"
+    ]
+   },
+   {
+    "name": "Culture",
+    "items": [
+     "Archaeological Sites",
+     "Museums",
+     "Bedouin Culture"
+    ]
+   }
+  ],
+  "personas": [
+   {
+    "blurb": "Archaeological sites",
+    "title": "History Enthusiasts"
+   },
+   {
+    "blurb": "Desert tours",
+    "title": "Desert Explorers"
+   },
+   {
+    "blurb": "Petra and hiking",
+    "title": "Adventure Seekers"
+   },
+   {
+    "blurb": "Dead Sea resorts",
+    "title": "Wellness Travelers"
+   }
+  ],
+  "is_active": true
+ },
+ {
+  "id": "london",
+  "slug": "london",
+  "name": "London",
+  "country": "United Kingdom",
+  "tag": "History & Charm",
+  "tagline": "History & Charm",
+  "description": "Walk through centuries of history in one of the world's most iconic cities. From royal palaces to modern art, London seamlessly blends tradition with innovation.",
+  "image_url": "https://atlasdore.com/countries/london.jpg",
+  "highlights": [
+   "Buckingham Palace and Changing of the Guard",
+   "Tower of London and Crown Jewels",
+   "British Museum and world-class galleries",
+   "Thames River cruises",
+   "West End theatre district",
+   "Traditional afternoon tea experience"
+  ],
+  "best_time": "May to September",
+  "currency": "GBP (British Pound)",
+  "language": "English",
+  "categories": [
+   "Architecture",
+   "Shopping",
+   "Entertainment",
+   "Culture"
+  ],
+  "category_blocks": [
+   {
+    "name": "Architecture",
+    "items": [
+     "Big Ben & Parliament",
+     "Tower Bridge",
+     "St Paul's Cathedral"
+    ]
+   },
+   {
+    "name": "Shopping",
+    "items": [
+     "Oxford Street",
+     "Harrods",
+     "Camden Market"
+    ]
+   },
+   {
+    "name": "Entertainment",
+    "items": [
+     "West End Shows",
+     "London Eye",
+     "Madame Tussauds"
+    ]
+   },
+   {
+    "name": "Culture",
+    "items": [
+     "British Museum",
+     "National Gallery",
+     "Shakespeare's Globe"
+    ]
+   }
+  ],
+  "personas": [
+   {
+    "blurb": "Rich heritage, royal palaces, and museums spanning centuries",
+    "title": "History Buffs"
+   },
+   {
+    "blurb": "World-renowned theatres, art galleries, and cultural institutions",
+    "title": "Culture Enthusiasts"
+   },
+   {
+    "blurb": "Diverse neighborhoods, from historic Westminster to trendy Shoreditch",
+    "title": "Urban Explorers"
+   },
+   {
+    "blurb": "Michelin-starred restaurants and multicultural culinary scene",
+    "title": "Food Lovers"
+   }
+  ],
+  "is_active": true
+ },
+ {
+  "id": "malaysia",
+  "slug": "malaysia",
+  "name": "Malaysia",
+  "country": "Malaysia",
+  "tag": "Diversity & Nature",
+  "tagline": "Diversity & Nature",
+  "description": "Malaysia combines cities, islands and rainforest biodiversity.",
+  "image_url": "https://atlasdore.com/countries/malaysia.webp",
+  "highlights": [
+   "Kuala Lumpur Petronas Towers",
+   "Penang street food capital",
+   "Borneo rainforests and wildlife",
+   "Langkawi island beaches",
+   "Cameron Highlands tea plantations",
+   "Multi-cultural heritage sites"
+  ],
+  "best_time": "Mar to Oct",
+  "currency": "MYR (Malaysian Ringgit)",
+  "language": "Malay, English",
+  "categories": [
+   "Architecture",
+   "Shopping",
+   "Entertainment",
+   "Culture"
+  ],
+  "category_blocks": [
+   {
+    "name": "Architecture",
+    "items": [
+     "Petronas Towers",
+     "Colonial Buildings",
+     "Temples"
+    ]
+   },
+   {
+    "name": "Shopping",
+    "items": [
+     "Night Markets",
+     "Malls",
+     "Local Crafts"
+    ]
+   },
+   {
+    "name": "Entertainment",
+    "items": [
+     "Island Hopping",
+     "Jungle Treks",
+     "Cultural Shows"
+    ]
+   },
+   {
+    "name": "Culture",
+    "items": [
+     "Multi-cultural Sites",
+     "Museums",
+     "Festivals"
+    ]
+   }
+  ],
+  "personas": [
+   {
+    "blurb": "Culinary variety",
+    "title": "Food Explorers"
+   },
+   {
+    "blurb": "Rainforest and wildlife",
+    "title": "Nature Lovers"
+   },
+   {
+    "blurb": "Tropical islands",
+    "title": "Beach Seekers"
+   },
+   {
+    "blurb": "Modern Kuala Lumpur",
+    "title": "City Visitors"
+   }
+  ],
+  "is_active": true
+ },
+ {
+  "id": "mexico",
+  "slug": "mexico",
+  "name": "Mexico",
+  "country": "Mexico",
+  "tag": "Culture & Beaches",
+  "tagline": "Culture & Beaches",
+  "description": "Mexico has rich heritage, beaches, and vibrant culinary and arts scenes.",
+  "image_url": "https://res.cloudinary.com/dv12k1zg9/image/upload/v1768476576/photo0jpg_7_seyefp.jpg",
+  "highlights": [
+   "Cancún Caribbean beaches",
+   "Mexico City museums and culture",
+   "Mayan ruins Chichen Itza",
+   "Playa del Carmen diving",
+   "Oaxaca culinary traditions",
+   "Day of the Dead celebrations"
+  ],
+  "best_time": "Nov to Apr",
+  "currency": "MXN (Mexican Peso)",
+  "language": "Spanish",
+  "categories": [
+   "Architecture",
+   "Shopping",
+   "Entertainment",
+   "Culture"
+  ],
+  "category_blocks": [
+   {
+    "name": "Architecture",
+    "items": [
+     "Mayan Ruins",
+     "Colonial Cities",
+     "Modern Mexico City"
+    ]
+   },
+   {
+    "name": "Shopping",
+    "items": [
+     "Crafts",
+     "Textiles",
+     "Silver"
+    ]
+   },
+   {
+    "name": "Entertainment",
+    "items": [
+     "Beach Resorts",
+     "Cenote Swimming",
+     "Cultural Shows"
+    ]
+   },
+   {
+    "name": "Culture",
+    "items": [
+     "Archaeological Sites",
+     "Museums",
+     "Traditional Festivals"
+    ]
+   }
+  ],
+  "personas": [
+   {
+    "blurb": "Archaeology and cities",
+    "title": "Culture Lovers"
+   },
+   {
+    "blurb": "Caribbean coast",
+    "title": "Beach Seekers"
+   },
+   {
+    "blurb": "Authentic Mexican cuisine",
+    "title": "Foodies"
+   },
+   {
+    "blurb": "Mayan heritage",
+    "title": "History Buffs"
+   }
+  ],
+  "is_active": true
+ },
+ {
+  "id": "morocco",
+  "slug": "morocco",
+  "name": "Morocco",
+  "country": "Morocco",
+  "tag": "Medinas & Desert",
+  "tagline": "Medinas & Desert",
+  "description": "Morocco is known for medinas, desert landscapes and Atlas mountain scenery.",
+  "image_url": "https://res.cloudinary.com/dv12k1zg9/image/upload/v1767685839/palais-bahia_uj8zyk.jpg",
+  "highlights": [
+   "Marrakech souks and Jemaa el-Fnaa",
+   "Sahara Desert camel treks",
+   "Fes medieval medina",
+   "Atlas Mountains hiking",
+   "Chefchaouen blue city",
+   "Traditional riads and hammams"
+  ],
+  "best_time": "Mar to May, Sep to Nov",
+  "currency": "MAD (Moroccan Dirham)",
+  "language": "Arabic, French",
+  "categories": [
+   "Architecture",
+   "Shopping",
+   "Entertainment",
+   "Culture"
+  ],
+  "category_blocks": [
+   {
+    "name": "Architecture",
+    "items": [
+     "Medinas",
+     "Mosques",
+     "Kasbahs"
+    ]
+   },
+   {
+    "name": "Shopping",
+    "items": [
+     "Souks",
+     "Carpets",
+     "Leather Goods"
+    ]
+   },
+   {
+    "name": "Entertainment",
+    "items": [
+     "Desert Tours",
+     "Cooking Classes",
+     "Traditional Music"
+    ]
+   },
+   {
+    "name": "Culture",
+    "items": [
+     "Medinas",
+     "Museums",
+     "Traditional Crafts"
+    ]
+   }
+  ],
+  "personas": [
+   {
+    "blurb": "Medinas and markets",
+    "title": "Culture Seekers"
+   },
+   {
+    "blurb": "Desert treks",
+    "title": "Desert Explorers"
+   },
+   {
+    "blurb": "Souks and handicrafts",
+    "title": "Shoppers"
+   },
+   {
+    "blurb": "Moroccan cuisine",
+    "title": "Food Lovers"
+   }
+  ],
+  "is_active": true
+ },
+ {
+  "id": "netherlands",
+  "slug": "netherlands",
+  "name": "Netherlands",
+  "country": "Netherlands",
+  "tag": "Canals & Culture",
+  "tagline": "Canals & Culture",
+  "description": "The Netherlands is known for canals, cycling, tulips and compact, walkable cities.",
+  "image_url": "https://res.cloudinary.com/dv12k1zg9/image/upload/v1764959100/a-dam-lookout-360-amsterdam_knax4w.jpg",
+  "highlights": [
+   "Amsterdam canal cruises",
+   "Keukenhof tulip gardens",
+   "Windmills of Kinderdijk",
+   "Anne Frank House",
+   "Van Gogh Museum",
+   "Cycling through countryside"
+  ],
+  "best_time": "April to May, Sep to Oct",
+  "currency": "EUR (Euro)",
+  "language": "Dutch",
+  "categories": [
+   "Architecture",
+   "Shopping",
+   "Entertainment",
+   "Culture"
+  ],
+  "category_blocks": [
+   {
+    "name": "Architecture",
+    "items": [
+     "Canal Houses",
+     "Windmills",
+     "Modern Design"
+    ]
+   },
+   {
+    "name": "Shopping",
+    "items": [
+     "Flower Markets",
+     "Cheese Shops",
+     "Boutiques"
+    ]
+   },
+   {
+    "name": "Entertainment",
+    "items": [
+     "Canal Cruises",
+     "Museums",
+     "Cycling Tours"
+    ]
+   },
+   {
+    "name": "Culture",
+    "items": [
+     "Art Museums",
+     "Historic Sites",
+     "Festivals"
+    ]
+   }
+  ],
+  "personas": [
+   {
+    "blurb": "Museums and galleries",
+    "title": "Art Lovers"
+   },
+   {
+    "blurb": "Bike-friendly routes",
+    "title": "Cyclists"
+   },
+   {
+    "blurb": "Tulips and windmills",
+    "title": "Photographers"
+   },
+   {
+    "blurb": "Amsterdam charm",
+    "title": "City Explorers"
+   }
+  ],
+  "is_active": true
+ },
+ {
+  "id": "new-zealand",
+  "slug": "new-zealand",
+  "name": "New Zealand",
+  "country": "New Zealand",
+  "tag": "Adventure Paradise",
+  "tagline": "Adventure Paradise",
+  "description": "New Zealand is famed for fjords, mountains and compact, dramatic scenery.",
+  "image_url": "https://res.cloudinary.com/dv12k1zg9/image/upload/v1765286610/maori-court-houses-one_vthfcm.jpg",
+  "highlights": [
+   "Milford Sound fjord cruises",
+   "Queenstown adventure sports",
+   "Hobbiton movie set tours",
+   "Tongariro Alpine Crossing",
+   "Rotorua geothermal wonders",
+   "Maori cultural experiences"
+  ],
+  "best_time": "Oct to Apr",
+  "currency": "NZD (New Zealand Dollar)",
+  "language": "English, Māori",
+  "categories": [
+   "Architecture",
+   "Shopping",
+   "Entertainment",
+   "Culture"
+  ],
+  "category_blocks": [
+   {
+    "name": "Architecture",
+    "items": [
+     "Historic Buildings",
+     "Maori Meeting Houses",
+     "Modern Design"
+    ]
+   },
+   {
+    "name": "Shopping",
+    "items": [
+     "Wool Products",
+     "Jade",
+     "Local Crafts"
+    ]
+   },
+   {
+    "name": "Entertainment",
+    "items": [
+     "Bungee Jumping",
+     "Rafting",
+     "Hiking"
+    ]
+   },
+   {
+    "name": "Culture",
+    "items": [
+     "Maori Culture",
+     "Museums",
+     "Film Locations"
+    ]
+   }
+  ],
+  "personas": [
+   {
+    "blurb": "Multi-activity trips",
+    "title": "Thrill Seekers"
+   },
+   {
+    "blurb": "Photography and road trips",
+    "title": "Nature Lovers"
+   },
+   {
+    "blurb": "Lord of the Rings tours",
+    "title": "Film Fans"
+   },
+   {
+    "blurb": "Scenic trails",
+    "title": "Hikers"
+   }
+  ],
+  "is_active": true
+ },
+ {
+  "id": "norway",
+  "slug": "norway",
+  "name": "Norway",
+  "country": "Norway",
+  "tag": "Fjords & Northern Lights",
+  "tagline": "Fjords & Northern Lights",
+  "description": "Norway is known for fjords, northern lights and dramatic coastal scenery.",
+  "image_url": "https://res.cloudinary.com/dv12k1zg9/image/upload/v1768406242/bryggen_e9cmoj.jpg",
+  "highlights": [
+   "Fjord cruises and Geirangerfjord",
+   "Northern lights viewing",
+   "Bergen colorful Bryggen wharf",
+   "Lofoten Islands scenery",
+   "Oslo modern and historic blend",
+   "Midnight sun experiences"
+  ],
+  "best_time": "Jun to Aug (summer), Sep to Mar (aurora)",
+  "currency": "NOK (Norwegian Krone)",
+  "language": "Norwegian",
+  "categories": [
+   "Architecture",
+   "Shopping",
+   "Entertainment",
+   "Culture"
+  ],
+  "category_blocks": [
+   {
+    "name": "Architecture",
+    "items": [
+     "Stave Churches",
+     "Modern Oslo",
+     "Colorful Towns"
+    ]
+   },
+   {
+    "name": "Shopping",
+    "items": [
+     "Wool Products",
+     "Crafts",
+     "Norwegian Design"
+    ]
+   },
+   {
+    "name": "Entertainment",
+    "items": [
+     "Fjord Cruises",
+     "Hiking",
+     "Northern Lights"
+    ]
+   },
+   {
+    "name": "Culture",
+    "items": [
+     "Viking Museums",
+     "Art Galleries",
+     "Historic Sites"
+    ]
+   }
+  ],
+  "personas": [
+   {
+    "blurb": "Fjords and northern lights",
+    "title": "Scenery Enthusiasts"
+   },
+   {
+    "blurb": "Mountains and coast",
+    "title": "Nature Lovers"
+   },
+   {
+    "blurb": "Dramatic landscapes",
+    "title": "Photographers"
+   },
+   {
+    "blurb": "Fjord journeys",
+    "title": "Cruise Travelers"
+   }
+  ],
+  "is_active": true
+ },
+ {
+  "id": "poland",
+  "slug": "poland",
+  "name": "Poland",
+  "country": "Poland",
+  "tag": "History & Nature",
+  "tagline": "History & Nature",
+  "description": "Poland features historic cities, mountain ranges and Baltic coastlines.",
+  "image_url": "https://res.cloudinary.com/dv12k1zg9/image/upload/v1768384148/energylandia-zator_qxshm6.jpg",
+  "highlights": [
+   "Kraków Old Town and Wawel Castle",
+   "Warsaw rebuilt city center",
+   "Auschwitz-Birkenau memorial",
+   "Tatra Mountains hiking",
+   "Wieliczka Salt Mine",
+   "Baltic Sea beaches"
+  ],
+  "best_time": "May to Sep",
+  "currency": "PLN (Polish Zloty)",
+  "language": "Polish",
+  "categories": [
+   "Architecture",
+   "Shopping",
+   "Entertainment",
+   "Culture"
+  ],
+  "category_blocks": [
+   {
+    "name": "Architecture",
+    "items": [
+     "Castles",
+     "Old Towns",
+     "Churches"
+    ]
+   },
+   {
+    "name": "Shopping",
+    "items": [
+     "Markets",
+     "Amber Jewelry",
+     "Crafts"
+    ]
+   },
+   {
+    "name": "Entertainment",
+    "items": [
+     "Mountain Hiking",
+     "City Tours",
+     "Cultural Events"
+    ]
+   },
+   {
+    "name": "Culture",
+    "items": [
+     "Museums",
+     "Historic Sites",
+     "Memorial Sites"
+    ]
+   }
+  ],
+  "personas": [
+   {
+    "blurb": "Medieval towns and heritage",
+    "title": "History Enthusiasts"
+   },
+   {
+    "blurb": "Hiking and lakes",
+    "title": "Outdoor Lovers"
+   },
+   {
+    "blurb": "Museums and sites",
+    "title": "Culture Seekers"
+   },
+   {
+    "blurb": "Kraków and Warsaw",
+    "title": "City Explorers"
+   }
+  ],
+  "is_active": true
+ },
+ {
+  "id": "portugal",
+  "slug": "portugal",
+  "name": "Portugal",
+  "country": "Portugal",
+  "tag": "Coast & Culture",
+  "tagline": "Coast & Culture",
+  "description": "Portugal features coastal towns, historic Lisbon and Douro wine country.",
+  "image_url": "https://atlasdore.com/countries/portugal.jpg",
+  "highlights": [
+   "Lisbon's hills and trams",
+   "Porto wine cellars and river",
+   "Algarve golden beaches",
+   "Douro Valley wine tours",
+   "Sintra palaces and castles",
+   "Azores volcanic islands"
+  ],
+  "best_time": "Apr to Oct",
+  "currency": "EUR (Euro)",
+  "language": "Portuguese",
+  "categories": [
+   "Architecture",
+   "Shopping",
+   "Entertainment",
+   "Culture"
+  ],
+  "category_blocks": [
+   {
+    "name": "Architecture",
+    "items": [
+     "Azulejos Tiles",
+     "Castles",
+     "Monasteries"
+    ]
+   },
+   {
+    "name": "Shopping",
+    "items": [
+     "Cork Products",
+     "Wine",
+     "Ceramics"
+    ]
+   },
+   {
+    "name": "Entertainment",
+    "items": [
+     "Fado Music",
+     "Wine Tours",
+     "Beach Activities"
+    ]
+   },
+   {
+    "name": "Culture",
+    "items": [
+     "Museums",
+     "Historic Sites",
+     "Maritime Heritage"
+    ]
+   }
+  ],
+  "personas": [
+   {
+    "blurb": "Coastal escapes",
+    "title": "Beach Lovers"
+   },
+   {
+    "blurb": "Douro and vineyards",
+    "title": "Wine Enthusiasts"
+   },
+   {
+    "blurb": "Historic sites",
+    "title": "Culture Seekers"
+   },
+   {
+    "blurb": "Atlantic waves",
+    "title": "Surf Fans"
+   }
+  ],
+  "is_active": true
+ },
+ {
+  "id": "qatar",
+  "slug": "qatar",
+  "name": "Qatar",
+  "country": "Qatar",
+  "tag": "Modern Marvel",
+  "tagline": "Modern Marvel",
+  "description": "Qatar mixes modern architecture, museums and desert experiences.",
+  "image_url": "https://atlasdore.com/countries/qatar.jpg",
+  "highlights": [
+   "Museum of Islamic Art",
+   "Souq Waqif traditional market",
+   "Doha Corniche waterfront",
+   "Desert safari adventures",
+   "The Pearl-Qatar luxury island",
+   "Katara Cultural Village"
+  ],
+  "best_time": "Nov to Apr",
+  "currency": "QAR (Qatari Riyal)",
+  "language": "Arabic, English",
+  "categories": [
+   "Architecture",
+   "Shopping",
+   "Entertainment",
+   "Culture"
+  ],
+  "category_blocks": [
+   {
+    "name": "Architecture",
+    "items": [
+     "Modern Towers",
+     "Museums",
+     "Traditional Forts"
+    ]
+   },
+   {
+    "name": "Shopping",
+    "items": [
+     "Souq Waqif",
+     "Malls",
+     "Luxury Boutiques"
+    ]
+   },
+   {
+    "name": "Entertainment",
+    "items": [
+     "Desert Safaris",
+     "Water Sports",
+     "Cultural Shows"
+    ]
+   },
+   {
+    "name": "Culture",
+    "items": [
+     "Museums",
+     "Art Galleries",
+     "Heritage Sites"
+    ]
+   }
+  ],
+  "personas": [
+   {
+    "blurb": "Modern hotels and dining",
+    "title": "Luxury Travelers"
+   },
+   {
+    "blurb": "Museums and galleries",
+    "title": "Culture Enthusiasts"
+   },
+   {
+    "blurb": "Souqs and malls",
+    "title": "Shoppers"
+   },
+   {
+    "blurb": "Safari experiences",
+    "title": "Desert Adventurers"
+   }
+  ],
+  "is_active": true
+ },
+ {
+  "id": "romania",
+  "slug": "romania",
+  "name": "Romania",
+  "country": "Romania",
+  "tag": "Castles & Carpathians",
+  "tagline": "Castles & Carpathians",
+  "description": "Romania offers castles, Transylvanian landscapes and Black Sea coasts.",
+  "image_url": "https://atlasdore.com/countries/romania.jpg",
+  "highlights": [
+   "Bran Castle (Dracula's Castle)",
+   "Carpathian Mountains hiking",
+   "Bucharest Palace of Parliament",
+   "Transylvania medieval towns",
+   "Painted monasteries of Bucovina",
+   "Danube Delta wildlife"
+  ],
+  "best_time": "May to Sep",
+  "currency": "RON (Romanian Leu)",
+  "language": "Romanian",
+  "categories": [
+   "Architecture",
+   "Shopping",
+   "Entertainment",
+   "Culture"
+  ],
+  "category_blocks": [
+   {
+    "name": "Architecture",
+    "items": [
+     "Castles",
+     "Monasteries",
+     "Medieval Towns"
+    ]
+   },
+   {
+    "name": "Shopping",
+    "items": [
+     "Crafts",
+     "Markets",
+     "Traditional Items"
+    ]
+   },
+   {
+    "name": "Entertainment",
+    "items": [
+     "Hiking",
+     "Wine Tours",
+     "Rural Stays"
+    ]
+   },
+   {
+    "name": "Culture",
+    "items": [
+     "Historic Sites",
+     "Museums",
+     "Folklore"
+    ]
+   }
+  ],
+  "personas": [
+   {
+    "blurb": "Medieval heritage",
+    "title": "Castle Enthusiasts"
+   },
+   {
+    "blurb": "Hiking and rural exploration",
+    "title": "Hikers"
+   },
+   {
+    "blurb": "Mountains and forests",
+    "title": "Nature Lovers"
+   },
+   {
+    "blurb": "Historic towns",
+    "title": "Culture Seekers"
+   }
+  ],
+  "is_active": true
+ },
+ {
+  "id": "saudi-arabia",
+  "slug": "saudi-arabia",
+  "name": "Saudi Arabia",
+  "country": "Saudi Arabia",
+  "tag": "Heritage & Modernity",
+  "tagline": "Heritage & Modernity",
+  "description": "Saudi Arabia offers historic sites, Red Sea coastlines and desert landscapes.",
+  "image_url": "https://res.cloudinary.com/dv12k1zg9/image/upload/v1764964177/abraj-al-bait-towers_hmutq5.jpg",
+  "highlights": [
+   "AlUla ancient rock formations",
+   "Red Sea diving and beaches",
+   "Riyadh modern architecture",
+   "Madain Saleh archaeological site",
+   "Edge of the World cliff views",
+   "Traditional Souq experiences"
+  ],
+  "best_time": "Nov to Mar",
+  "currency": "SAR (Saudi Riyal)",
+  "language": "Arabic",
+  "categories": [
+   "Architecture",
+   "Shopping",
+   "Entertainment",
+   "Culture"
+  ],
+  "category_blocks": [
+   {
+    "name": "Architecture",
+    "items": [
+     "Historic AlUla",
+     "Modern Riyadh",
+     "Traditional Forts"
+    ]
+   },
+   {
+    "name": "Shopping",
+    "items": [
+     "Souqs",
+     "Malls",
+     "Traditional Crafts"
+    ]
+   },
+   {
+    "name": "Entertainment",
+    "items": [
+     "Desert Adventures",
+     "Water Sports",
+     "Cultural Shows"
+    ]
+   },
+   {
+    "name": "Culture",
+    "items": [
+     "Archaeological Sites",
+     "Museums",
+     "Heritage Villages"
+    ]
+   }
+  ],
+  "personas": [
+   {
+    "blurb": "Heritage and archaeology",
+    "title": "Culture Seekers"
+   },
+   {
+    "blurb": "Diving and desert",
+    "title": "Adventure Lovers"
+   },
+   {
+    "blurb": "Ancient sites",
+    "title": "History Enthusiasts"
+   },
+   {
+    "blurb": "Red Sea resorts",
+    "title": "Beach Goers"
+   }
+  ],
+  "is_active": true
+ },
+ {
+  "id": "singapore",
+  "slug": "singapore",
+  "name": "Singapore",
+  "country": "Singapore",
+  "tag": "Garden City",
+  "tagline": "Garden City",
+  "description": "City-state with urban nature, world-class dining and family attractions.",
+  "image_url": "https://atlasdore.com/countries/singapore.webp",
+  "highlights": [
+   "Marina Bay Sands and skyline",
+   "Gardens by the Bay Supertrees",
+   "Sentosa Island attractions",
+   "Hawker center food culture",
+   "Universal Studios theme park",
+   "Night Safari wildlife experience"
+  ],
+  "best_time": "Feb to Apr",
+  "currency": "SGD (Singapore Dollar)",
+  "language": "English, Mandarin",
+  "categories": [
+   "Architecture",
+   "Shopping",
+   "Entertainment",
+   "Culture"
+  ],
+  "category_blocks": [
+   {
+    "name": "Architecture",
+    "items": [
+     "Marina Bay",
+     "Gardens by the Bay",
+     "Modern Towers"
+    ]
+   },
+   {
+    "name": "Shopping",
+    "items": [
+     "Orchard Road",
+     "Malls",
+     "Markets"
+    ]
+   },
+   {
+    "name": "Entertainment",
+    "items": [
+     "Universal Studios",
+     "Night Safari",
+     "Sentosa"
+    ]
+   },
+   {
+    "name": "Culture",
+    "items": [
+     "Museums",
+     "Cultural Quarters",
+     "Temples"
+    ]
+   }
+  ],
+  "personas": [
+   {
+    "blurb": "Safe attractions and parks",
+    "title": "Families"
+   },
+   {
+    "blurb": "Hawker cuisine",
+    "title": "Foodies"
+   },
+   {
+    "blurb": "Modern city experiences",
+    "title": "Urban Explorers"
+   },
+   {
+    "blurb": "World-class malls",
+    "title": "Shoppers"
+   }
+  ],
+  "is_active": true
+ },
+ {
+  "id": "south-africa",
+  "slug": "south-africa",
+  "name": "South Africa",
+  "country": "South Africa",
+  "tag": "Safari & Scenery",
+  "tagline": "Safari & Scenery",
+  "description": "South Africa is renowned for safaris, dramatic coastlines and vibrant cities.",
+  "image_url": "https://res.cloudinary.com/dv12k1zg9/image/upload/v1765281664/apartheid-museum_ptnh2l.jpg",
+  "highlights": [
+   "Kruger National Park safaris",
+   "Cape Town and Table Mountain",
+   "Garden Route scenic drive",
+   "Wine lands of Stellenbosch",
+   "Robben Island historic site",
+   "Diverse wildlife viewing"
+  ],
+  "best_time": "Apr to Sep",
+  "currency": "ZAR (South African Rand)",
+  "language": "Multiple (English widely used)",
+  "categories": [
+   "Architecture",
+   "Shopping",
+   "Entertainment",
+   "Culture"
+  ],
+  "category_blocks": [
+   {
+    "name": "Architecture",
+    "items": [
+     "Cape Dutch",
+     "Modern Cape Town",
+     "Historic Sites"
+    ]
+   },
+   {
+    "name": "Shopping",
+    "items": [
+     "Craft Markets",
+     "Wine Estates",
+     "Malls"
+    ]
+   },
+   {
+    "name": "Entertainment",
+    "items": [
+     "Safari Drives",
+     "Wine Tours",
+     "Beach Activities"
+    ]
+   },
+   {
+    "name": "Culture",
+    "items": [
+     "Museums",
+     "Township Tours",
+     "Art Galleries"
+    ]
+   }
+  ],
+  "personas": [
+   {
+    "blurb": "Big Five and private reserves",
+    "title": "Safari Enthusiasts"
+   },
+   {
+    "blurb": "Vineyard tours",
+    "title": "Wine Lovers"
+   },
+   {
+    "blurb": "Hiking and drives",
+    "title": "Outdoor Adventurers"
+   },
+   {
+    "blurb": "Coastal beauty",
+    "title": "Beach Goers"
+   }
+  ],
+  "is_active": true
+ },
+ {
+  "id": "south-korea",
+  "slug": "south-korea",
+  "name": "South Korea",
+  "country": "South Korea",
+  "tag": "K-Culture & Tradition",
+  "tagline": "K-Culture & Tradition",
+  "description": "South Korea offers high-energy cities, coastal islands and mountain trails.",
+  "image_url": "https://res.cloudinary.com/dv12k1zg9/image/upload/v1767555971/photo4jpg_2_eiyivl.jpg",
+  "highlights": [
+   "Seoul modern metropolis",
+   "Jeju Island natural beauty",
+   "Korean BBQ and street food",
+   "Gyeongbokgung Palace",
+   "Busan beaches and markets",
+   "K-pop and entertainment culture"
+  ],
+  "best_time": "Mar to May, Sep to Nov",
+  "currency": "KRW (Korean Won)",
+  "language": "Korean",
+  "categories": [
+   "Architecture",
+   "Shopping",
+   "Entertainment",
+   "Culture"
+  ],
+  "category_blocks": [
+   {
+    "name": "Architecture",
+    "items": [
+     "Palaces",
+     "Modern Seoul",
+     "Temples"
+    ]
+   },
+   {
+    "name": "Shopping",
+    "items": [
+     "Myeongdong",
+     "Markets",
+     "K-beauty Stores"
+    ]
+   },
+   {
+    "name": "Entertainment",
+    "items": [
+     "K-pop Shows",
+     "Theme Parks",
+     "Jjimjilbangs"
+    ]
+   },
+   {
+    "name": "Culture",
+    "items": [
+     "Palaces",
+     "Museums",
+     "Traditional Villages"
+    ]
+   }
+  ],
+  "personas": [
+   {
+    "blurb": "Korean BBQ and markets",
+    "title": "Food Enthusiasts"
+   },
+   {
+    "blurb": "Palaces and temples",
+    "title": "Culture Seekers"
+   },
+   {
+    "blurb": "K-pop and entertainment",
+    "title": "K-Culture Fans"
+   },
+   {
+    "blurb": "Modern Seoul",
+    "title": "City Explorers"
+   }
+  ],
+  "is_active": true
+ },
+ {
+  "id": "spain",
+  "slug": "spain",
+  "name": "Spain",
+  "country": "Spain",
+  "tag": "Tapas & Fiestas",
+  "tagline": "Tapas & Fiestas",
+  "description": "Spain offers diverse regions, tapas culture, historic cities and beaches.",
+  "image_url": "https://atlasdore.com/countries/spain.webp",
+  "highlights": [
+   "Barcelona Gaudí architecture",
+   "Madrid art museums Prado",
+   "Andalusia flamenco and Moorish heritage",
+   "Costa del Sol beaches",
+   "Seville cathedral and culture",
+   "San Sebastián culinary scene"
+  ],
+  "best_time": "May to Oct",
+  "currency": "EUR (Euro)",
+  "language": "Spanish",
+  "categories": [
+   "Architecture",
+   "Shopping",
+   "Entertainment",
+   "Culture"
+  ],
+  "category_blocks": [
+   {
+    "name": "Architecture",
+    "items": [
+     "Sagrada Familia",
+     "Alhambra",
+     "Cathedrals"
+    ]
+   },
+   {
+    "name": "Shopping",
+    "items": [
+     "Markets",
+     "Fashion",
+     "Local Crafts"
+    ]
+   },
+   {
+    "name": "Entertainment",
+    "items": [
+     "Flamenco Shows",
+     "Beach Clubs",
+     "Festivals"
+    ]
+   },
+   {
+    "name": "Culture",
+    "items": [
+     "Art Museums",
+     "Historic Sites",
+     "Bullfighting"
+    ]
+   }
+  ],
+  "personas": [
+   {
+    "blurb": "Tapas and wine",
+    "title": "Food Lovers"
+   },
+   {
+    "blurb": "Historic architecture",
+    "title": "Culture Enthusiasts"
+   },
+   {
+    "blurb": "Mediterranean coast",
+    "title": "Beach Goers"
+   },
+   {
+    "blurb": "Museums and galleries",
+    "title": "Art Fans"
+   }
+  ],
+  "is_active": true
+ },
+ {
+  "id": "sweden",
+  "slug": "sweden",
+  "name": "Sweden",
+  "country": "Sweden",
+  "tag": "Scandinavian Beauty",
+  "tagline": "Scandinavian Beauty",
+  "description": "Sweden has expansive forests, archipelagos and modern Scandinavian cities.",
+  "image_url": "https://atlasdore.com/countries/sweden.webp",
+  "highlights": [
+   "Stockholm archipelago beauty",
+   "Gamla Stan old town",
+   "Icehotel unique experience",
+   "Northern lights in Lapland",
+   "Abba Museum and culture",
+   "Swedish fika tradition"
+  ],
+  "best_time": "May to Sep",
+  "currency": "SEK (Swedish Krona)",
+  "language": "Swedish",
+  "categories": [
+   "Architecture",
+   "Shopping",
+   "Entertainment",
+   "Culture"
+  ],
+  "category_blocks": [
+   {
+    "name": "Architecture",
+    "items": [
+     "Royal Palace",
+     "Modern Design",
+     "Historic Towns"
+    ]
+   },
+   {
+    "name": "Shopping",
+    "items": [
+     "Design Stores",
+     "Markets",
+     "Swedish Brands"
+    ]
+   },
+   {
+    "name": "Entertainment",
+    "items": [
+     "Archipelago Tours",
+     "Northern Lights",
+     "Museums"
+    ]
+   },
+   {
+    "name": "Culture",
+    "items": [
+     "Viking History",
+     "Museums",
+     "Music Heritage"
+    ]
+   }
+  ],
+  "personas": [
+   {
+    "blurb": "Outdoor and archipelago trips",
+    "title": "Nature Lovers"
+   },
+   {
+    "blurb": "Stockholm charm",
+    "title": "City Explorers"
+   },
+   {
+    "blurb": "Scandinavian design",
+    "title": "Design Enthusiasts"
+   },
+   {
+    "blurb": "Northern lights",
+    "title": "Aurora Chasers"
+   }
+  ],
+  "is_active": true
+ },
+ {
+  "id": "switzerland",
+  "slug": "switzerland",
+  "name": "Switzerland",
+  "country": "Switzerland",
+  "tag": "Alpine Paradise",
+  "tagline": "Alpine Paradise",
+  "description": "Switzerland offers pristine Alps, charming villages, world-class skiing, and chocolate-making traditions in a breathtaking mountain setting.",
+  "image_url": "https://atlasdore.com/countries/switzerland.jpg",
+  "highlights": [
+   "Jungfraujoch - Top of Europe",
+   "Matterhorn and Zermatt skiing",
+   "Interlaken adventure sports hub",
+   "Lucerne Chapel Bridge and old town",
+   "Swiss chocolate and cheese tours",
+   "Scenic train journeys through Alps"
+  ],
+  "best_time": "Dec to Mar (skiing), Jun to Sep (hiking)",
+  "currency": "CHF (Swiss Franc)",
+  "language": "German, French, Italian",
+  "categories": [
+   "Architecture",
+   "Shopping",
+   "Entertainment",
+   "Culture"
+  ],
+  "category_blocks": [
+   {
+    "name": "Architecture",
+    "items": [
+     "Medieval Old Towns",
+     "Chapel Bridge Lucerne",
+     "Alpine Chalets"
+    ]
+   },
+   {
+    "name": "Shopping",
+    "items": [
+     "Swiss Watches",
+     "Chocolate Shops",
+     "Luxury Boutiques"
+    ]
+   },
+   {
+    "name": "Entertainment",
+    "items": [
+     "Skiing & Snowboarding",
+     "Scenic Train Rides",
+     "Hiking Trails"
+    ]
+   },
+   {
+    "name": "Culture",
+    "items": [
+     "Museums",
+     "Mountain Villages",
+     "Traditional Festivals"
+    ]
+   }
+  ],
+  "personas": [
+   {
+    "blurb": "World-class slopes and winter sports",
+    "title": "Ski Enthusiasts"
+   },
+   {
+    "blurb": "Pristine alpine landscapes and hiking",
+    "title": "Nature Lovers"
+   },
+   {
+    "blurb": "High-end resorts and fine dining",
+    "title": "Luxury Travelers"
+   },
+   {
+    "blurb": "Scenic railway journeys",
+    "title": "Train Enthusiasts"
+   }
+  ],
+  "is_active": true
+ },
+ {
+  "id": "thailand",
+  "slug": "thailand",
+  "name": "Thailand",
+  "country": "Thailand",
+  "tag": "Beaches & Culture",
+  "tagline": "Beaches & Culture",
+  "description": "Discover the perfect blend of tropical paradise and rich cultural heritage. Thailand captivates with its golden temples, stunning beaches, and warm hospitality.",
+  "image_url": "https://atlasdore.com/countries/thailand.jpg",
+  "highlights": [
+   "Grand Palace and Temple of the Emerald Buddha",
+   "Phi Phi Islands and pristine beaches",
+   "Floating markets of Bangkok",
+   "Ancient city of Ayutthaya",
+   "Street food paradise",
+   "Traditional Thai massage and wellness"
+  ],
+  "best_time": "November to February",
+  "currency": "THB (Thai Baht)",
+  "language": "Thai (English in tourist areas)",
+  "categories": [
+   "Architecture",
+   "Shopping",
+   "Entertainment",
+   "Culture"
+  ],
+  "category_blocks": [
+   {
+    "name": "Architecture",
+    "items": [
+     "Grand Palace",
+     "Wat Arun",
+     "Wat Pho"
+    ]
+   },
+   {
+    "name": "Shopping",
+    "items": [
+     "Chatuchak Market",
+     "MBK Center",
+     "Night Markets"
+    ]
+   },
+   {
+    "name": "Entertainment",
+    "items": [
+     "Thai Boxing Shows",
+     "Floating Markets",
+     "Beach Clubs"
+    ]
+   },
+   {
+    "name": "Culture",
+    "items": [
+     "Buddhist Temples",
+     "Traditional Dance",
+     "Cooking Classes"
+    ]
+   }
+  ],
+  "personas": [
+   {
+    "blurb": "Pristine beaches, crystal-clear waters, and world-class diving spots",
+    "title": "Beach Lovers"
+   },
+   {
+    "blurb": "Ancient temples, traditional ceremonies, and rich Buddhist heritage",
+    "title": "Culture Seekers"
+   },
+   {
+    "blurb": "Street food paradise with authentic Thai cuisine at every corner",
+    "title": "Food Enthusiasts"
+   },
+   {
+    "blurb": "Spa retreats, yoga centers, and traditional healing practices",
+    "title": "Wellness Travelers"
+   }
+  ],
+  "is_active": true
+ },
+ {
+  "id": "tunisia",
+  "slug": "tunisia",
+  "name": "Tunisia",
+  "country": "Tunisia",
+  "tag": "Mediterranean Charm",
+  "tagline": "Mediterranean Charm",
+  "description": "Tunisia mixes Mediterranean beaches, Roman ruins and Sahara oases.",
+  "image_url": "https://atlasdore.com/countries/tunisia.webp",
+  "highlights": [
+   "Carthage ancient ruins",
+   "El Djem Roman amphitheater",
+   "Djerba island beaches",
+   "Sidi Bou Said blue and white town",
+   "Sahara desert experiences",
+   "Medinas of Tunis and Sousse"
+  ],
+  "best_time": "Mar to May, Sep to Oct",
+  "currency": "TND (Tunisian Dinar)",
+  "language": "Arabic, French",
+  "categories": [
+   "Architecture",
+   "Shopping",
+   "Entertainment",
+   "Culture"
+  ],
+  "category_blocks": [
+   {
+    "name": "Architecture",
+    "items": [
+     "Roman Ruins",
+     "Medinas",
+     "Mosques"
+    ]
+   },
+   {
+    "name": "Shopping",
+    "items": [
+     "Markets",
+     "Handicrafts",
+     "Pottery"
+    ]
+   },
+   {
+    "name": "Entertainment",
+    "items": [
+     "Beach Resorts",
+     "Desert Tours",
+     "Cultural Events"
+    ]
+   },
+   {
+    "name": "Culture",
+    "items": [
+     "Archaeological Sites",
+     "Museums",
+     "Traditional Towns"
+    ]
+   }
+  ],
+  "personas": [
+   {
+    "blurb": "Mediterranean coast",
+    "title": "Beach Lovers"
+   },
+   {
+    "blurb": "Roman and ancient sites",
+    "title": "History Buffs"
+   },
+   {
+    "blurb": "Medinas and traditions",
+    "title": "Culture Seekers"
+   },
+   {
+    "blurb": "Sahara adventures",
+    "title": "Desert Explorers"
+   }
+  ],
+  "is_active": true
+ },
+ {
+  "id": "turkey",
+  "slug": "turkey",
+  "name": "Türkiye",
+  "country": "Turkey",
+  "tag": "East Meets West",
+  "tagline": "East Meets West",
+  "description": "Türkiye bridges Europe and Asia with rich history, bazaars and unique landscapes.",
+  "image_url": "https://atlasdore.com/countries/turkey.jpg",
+  "highlights": [
+   "Hagia Sophia and Blue Mosque",
+   "Cappadocia hot air balloons",
+   "Ancient ruins of Ephesus",
+   "Turkish baths and hammams",
+   "Grand Bazaar shopping",
+   "Turquoise Coast beaches"
+  ],
+  "best_time": "April to June, Sep to Oct",
+  "currency": "TRY (Turkish Lira)",
+  "language": "Turkish",
+  "categories": [
+   "Architecture",
+   "Shopping",
+   "Entertainment",
+   "Culture"
+  ],
+  "category_blocks": [
+   {
+    "name": "Architecture",
+    "items": [
+     "Hagia Sophia",
+     "Blue Mosque",
+     "Topkapi Palace"
+    ]
+   },
+   {
+    "name": "Shopping",
+    "items": [
+     "Grand Bazaar",
+     "Spice Market",
+     "Carpet Shops"
+    ]
+   },
+   {
+    "name": "Entertainment",
+    "items": [
+     "Hot Air Balloons",
+     "Boat Cruises",
+     "Turkish Nights"
+    ]
+   },
+   {
+    "name": "Culture",
+    "items": [
+     "Historic Sites",
+     "Museums",
+     "Traditional Baths"
+    ]
+   }
+  ],
+  "personas": [
+   {
+    "blurb": "Ancient sites",
+    "title": "History Buffs"
+   },
+   {
+    "blurb": "Ballooning and trekking",
+    "title": "Adventure Seekers"
+   },
+   {
+    "blurb": "Bazaars and markets",
+    "title": "Shoppers"
+   },
+   {
+    "blurb": "Rich heritage",
+    "title": "Cultural Explorers"
+   }
+  ],
+  "is_active": true
+ },
+ {
+  "id": "united-states",
+  "slug": "united-states",
+  "name": "United States",
+  "country": "United States",
+  "tag": "Diversity & Adventure",
+  "tagline": "Diversity & Adventure",
+  "description": "The United States offers coast-to-coast variety: major cities, national parks, beaches, and cultural hubs—ideal for road trips and immersive city stays.",
+  "image_url": "https://atlasdore.com/countries/united-states.jpg",
+  "highlights": [
+   "Grand Canyon and Yellowstone National Parks",
+   "New York City skyline and culture",
+   "Los Angeles and Hollywood",
+   "San Francisco's Golden Gate Bridge",
+   "Epic road trips across diverse landscapes",
+   "World-class entertainment and dining"
+  ],
+  "best_time": "Varies by region (Spring/Fall generally best)",
+  "currency": "USD (US Dollar)",
+  "language": "English",
+  "categories": [
+   "Architecture",
+   "Shopping",
+   "Entertainment",
+   "Culture"
+  ],
+  "category_blocks": [
+   {
+    "name": "Architecture",
+    "items": [
+     "Empire State Building",
+     "Golden Gate Bridge",
+     "White House"
+    ]
+   },
+   {
+    "name": "Shopping",
+    "items": [
+     "Fifth Avenue NYC",
+     "Rodeo Drive LA",
+     "Outlet Malls"
+    ]
+   },
+   {
+    "name": "Entertainment",
+    "items": [
+     "Broadway Shows",
+     "Universal Studios",
+     "Las Vegas Shows"
+    ]
+   },
+   {
+    "name": "Culture",
+    "items": [
+     "Smithsonian Museums",
+     "Hollywood",
+     "Music Scenes"
+    ]
+   }
+  ],
+  "personas": [
+   {
+    "blurb": "Epic scenic drives",
+    "title": "Road Trippers"
+   },
+   {
+    "blurb": "Cultural and food scenes",
+    "title": "City Lovers"
+   },
+   {
+    "blurb": "National parks and landscapes",
+    "title": "Nature Enthusiasts"
+   },
+   {
+    "blurb": "Theme parks and shows",
+    "title": "Entertainment Seekers"
+   }
+  ],
+  "is_active": true
+ },
+ {
+  "id": "vietnam",
+  "slug": "vietnam",
+  "name": "Vietnam",
+  "country": "Vietnam",
+  "tag": "Culture & Nature",
+  "tagline": "Culture & Nature",
+  "description": "Vietnam stretches from rice terraces to vibrant cities and tropical coasts.",
+  "image_url": "https://atlasdore.com/countries/vietnam.webp",
+  "highlights": [
+   "Ha Long Bay cruises",
+   "Hanoi street food scene",
+   "Hoi An ancient town",
+   "Sapa rice terraces",
+   "Mekong Delta tours",
+   "Ho Chi Minh City energy"
+  ],
+  "best_time": "Feb to Apr, Sep to Nov",
+  "currency": "VND (Vietnamese Dong)",
+  "language": "Vietnamese",
+  "categories": [
+   "Architecture",
+   "Shopping",
+   "Entertainment",
+   "Culture"
+  ],
+  "category_blocks": [
+   {
+    "name": "Architecture",
+    "items": [
+     "Ancient Towns",
+     "Temples",
+     "French Colonial"
+    ]
+   },
+   {
+    "name": "Shopping",
+    "items": [
+     "Night Markets",
+     "Tailor Shops",
+     "Handicrafts"
+    ]
+   },
+   {
+    "name": "Entertainment",
+    "items": [
+     "Water Puppets",
+     "Cooking Classes",
+     "Boat Tours"
+    ]
+   },
+   {
+    "name": "Culture",
+    "items": [
+     "Historic Sites",
+     "Museums",
+     "Local Markets"
+    ]
+   }
+  ],
+  "personas": [
+   {
+    "blurb": "Affordable travel with rich experiences",
+    "title": "Budget Travelers"
+   },
+   {
+    "blurb": "Street food and regional specialties",
+    "title": "Food Lovers"
+   },
+   {
+    "blurb": "Trekking and cruises",
+    "title": "Adventure Seekers"
+   },
+   {
+    "blurb": "Ancient heritage",
+    "title": "Culture Explorers"
+   }
+  ],
+  "is_active": true
+ }
+]

@@ -1,0 +1,4 @@
+# Copy to .dev.vars. Use an isolated branch or test project for development; never the production connection string.
+DATABASE_URL=postgresql://user:password@host/neondb?sslmode=require
+# "test" labels the intake as a test environment in API responses and logs.
+INTAKE_ENV=test

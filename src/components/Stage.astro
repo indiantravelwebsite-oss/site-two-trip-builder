@@ -1,0 +1,44 @@
+---
+/**
+ * The journey stage. Server-renders the hero question so the first screen is usable before any
+ * script runs; src/journey/stage.ts enhances it into the full journey.
+ */
+import { BRAND } from '../config/brand';
+interface Props { count: number }
+const { count } = Astro.props;
+---
+<div class="stage-slot">
+  <section id="journey" class="stage" data-mode="ask" aria-labelledby="ask-q">
+    <div class="stage-ground" aria-hidden="true">
+      <div class="stage-still" hidden></div>
+      <canvas class="stage-ink"></canvas>
+    </div>
+
+    <div class="stage-top">
+      <span class="stage-brand serif">{BRAND.name}</span>
+      <button type="button" class="stage-close btn--text">Close <span aria-hidden="true">×</span></button>
+    </div>
+
+    <div class="stage-ask">
+      <h1 class="ask-q serif" id="ask-q">Where do you want to go?</h1>
+      <div class="ask-field">
+        <div class="combo">
+          <input id="ask-input" class="ask-input serif" type="text" placeholder="Type a country or city" aria-labelledby="ask-q" aria-describedby="ask-help ask-hint" autocomplete="off" enterkeyhint="go" />
+          <span class="ask-rule" aria-hidden="true"></span>
+          <ul id="ask-list" class="combo-list" hidden></ul>
+        </div>
+        <p id="ask-hint" class="field-hint" hidden></p>
+        <p id="ask-status" class="visually-hidden" role="status" aria-live="polite"></p>
+      </div>
+      <p class="ask-support" id="ask-help">Choose one place and see what there is to do there. A few practical questions later, a planner shapes the trip and prices it with you. Nothing is booked or paid for online.</p>
+      <p class="ask-resume" hidden><a href="/?q=place#journey" data-journey="build">Continue your trip brief</a></p>
+      <a class="ask-browse" href="#destinations">Or browse all {count} destinations <span aria-hidden="true">↓</span></a>
+      <noscript><p class="ask-noscript">The trip planner needs JavaScript. You can still browse destinations below.</p></noscript>
+    </div>
+
+    <div class="stage-place"></div>
+    <div class="stage-build"></div>
+    <div class="stage-sheet" hidden></div>
+    <p class="stage-announce visually-hidden" aria-live="polite"></p>
+  </section>
+</div>
