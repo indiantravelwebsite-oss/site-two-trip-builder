@@ -1,0 +1,277 @@
+{
+ "note": "Lab measurements on this workstation (Chromium 159, Playwright). Not field data. Interaction values are medians of three runs; CPU throttling via CDP; the phone profile is an emulation.",
+ "builds": {
+  "before": "main (a2a0aa2) production build",
+  "after": "review/seamless-journey production build"
+ },
+ "interaction": {
+  "desktop-cpu1": {
+   "before": {
+    "p75": 40,
+    "max": 80,
+    "acts": {
+     "type \"Japan\" (per key)": 64,
+     "Enter: destination scene": 80,
+     "add experience": 24,
+     "remove experience": 24,
+     "add experience again": 16,
+     "open detail": 24,
+     "Escape detail": 16,
+     "Build my trip: builder scene": 48,
+     "choose departure city": 24,
+     "Continue (step change)": 40,
+     "Continue (dates)": 32,
+     "stepper +": 32,
+     "Continue (party)": 24,
+     "choose cabin": 16,
+     "Back": 24
+    },
+    "r33": 1,
+    "r50": 0,
+    "revw": 50,
+    "b33": 0,
+    "b50": 0,
+    "bldw": 17
+   },
+   "after": {
+    "p75": 48,
+    "max": 56,
+    "acts": {
+     "type \"Japan\" (per key)": 56,
+     "Enter: destination scene": 16,
+     "add experience": 32,
+     "remove experience": 24,
+     "add experience again": 24,
+     "open detail": 32,
+     "Escape detail": 0,
+     "Build my trip: builder scene": 24,
+     "choose departure city": 40,
+     "Continue (step change)": 16,
+     "Continue (dates)": 48,
+     "stepper +": 48,
+     "Continue (party)": 16,
+     "choose cabin": 32,
+     "Back": 16
+    },
+    "r33": 1,
+    "r50": 0,
+    "revw": 33,
+    "b33": 0,
+    "b50": 0,
+    "bldw": 17
+   }
+  },
+  "desktop-cpu4": {
+   "before": {
+    "p75": 72,
+    "max": 208,
+    "acts": {
+     "type \"Japan\" (per key)": 56,
+     "Enter: destination scene": 208,
+     "add experience": 32,
+     "remove experience": 24,
+     "add experience again": 32,
+     "open detail": 72,
+     "Escape detail": 0,
+     "Build my trip: builder scene": 144,
+     "choose departure city": 24,
+     "Continue (step change)": 128,
+     "Continue (dates)": 64,
+     "stepper +": 24,
+     "Continue (party)": 72,
+     "choose cabin": 32,
+     "Back": 48
+    },
+    "r33": 1,
+    "r50": 1,
+    "revw": 183,
+    "b33": 1,
+    "b50": 1,
+    "bldw": 117
+   },
+   "after": {
+    "p75": 40,
+    "max": 56,
+    "acts": {
+     "type \"Japan\" (per key)": 56,
+     "Enter: destination scene": 16,
+     "add experience": 40,
+     "remove experience": 24,
+     "add experience again": 32,
+     "open detail": 32,
+     "Escape detail": 16,
+     "Build my trip: builder scene": 16,
+     "choose departure city": 56,
+     "Continue (step change)": 16,
+     "Continue (dates)": 32,
+     "stepper +": 32,
+     "Continue (party)": 16,
+     "choose cabin": 48,
+     "Back": 16
+    },
+    "r33": 2,
+    "r50": 2,
+    "revw": 117,
+    "b33": 1,
+    "b50": 1,
+    "bldw": 117
+   }
+  },
+  "phone-cpu4": {
+   "before": {
+    "p75": 72,
+    "max": 224,
+    "acts": {
+     "type \"Japan\" (per key)": 64,
+     "Enter: destination scene": 224,
+     "add experience": 48,
+     "remove experience": 40,
+     "add experience again": 40,
+     "open detail": 80,
+     "Escape detail": 16,
+     "Build my trip: builder scene": 160,
+     "choose departure city": 40,
+     "Continue (step change)": 152,
+     "Continue (dates)": 80,
+     "stepper +": 56,
+     "Continue (party)": 64,
+     "choose cabin": 64,
+     "Back": 64
+    },
+    "r33": 1,
+    "r50": 1,
+    "revw": 183,
+    "b33": 1,
+    "b50": 1,
+    "bldw": 100
+   },
+   "after": {
+    "p75": 40,
+    "max": 64,
+    "acts": {
+     "type \"Japan\" (per key)": 56,
+     "Enter: destination scene": 16,
+     "add experience": 56,
+     "remove experience": 40,
+     "add experience again": 40,
+     "open detail": 32,
+     "Escape detail": 24,
+     "Build my trip: builder scene": 40,
+     "choose departure city": 56,
+     "Continue (step change)": 40,
+     "Continue (dates)": 64,
+     "stepper +": 32,
+     "Continue (party)": 32,
+     "choose cabin": 32,
+     "Back": 32
+    },
+    "r33": 2,
+    "r50": 2,
+    "revw": 117,
+    "b33": 1,
+    "b50": 1,
+    "bldw": 83
+   }
+  }
+ },
+ "load": {
+  "before": [
+   {
+    "profile": "desktop",
+    "ttfb": 272,
+    "fcp": 516,
+    "load": 451,
+    "lcp": 516,
+    "lcpEl": "ask-q serif",
+    "cls": 0,
+    "js": 194552,
+    "transferred": 753658,
+    "transition": {
+     "frames": 209,
+     "p50": 16.7,
+     "p95": 16.8,
+     "over33": 0,
+     "worst": 17
+    }
+   },
+   {
+    "profile": "slow phone (emulated)",
+    "ttfb": 152,
+    "fcp": 1624,
+    "load": 5587,
+    "lcp": 1624,
+    "lcpEl": "ask-support",
+    "cls": 0.002,
+    "js": 194552,
+    "transferred": 1033137,
+    "transition": {
+     "frames": 205,
+     "p50": 16.7,
+     "p95": 16.8,
+     "over33": 0,
+     "worst": 33
+    }
+   }
+  ],
+  "after": [
+   {
+    "profile": "desktop",
+    "ttfb": 274,
+    "fcp": 396,
+    "load": 455,
+    "lcp": 396,
+    "lcpEl": "ask-q serif",
+    "cls": 0,
+    "js": 204540,
+    "transferred": 676729,
+    "transition": {
+     "frames": 207,
+     "p50": 16.7,
+     "p95": 16.8,
+     "over33": 1,
+     "worst": 50
+    }
+   },
+   {
+    "profile": "slow phone (emulated)",
+    "ttfb": 153,
+    "fcp": 1520,
+    "load": 3869,
+    "lcp": 1520,
+    "lcpEl": "ask-support",
+    "cls": 0.002,
+    "js": 204540,
+    "transferred": 696617,
+    "transition": {
+     "frames": 198,
+     "p50": 16.7,
+     "p95": 16.8,
+     "over33": 2,
+     "worst": 150
+    }
+   }
+  ]
+ },
+ "contrastOverPhotographs": {
+  "before-desktop": {
+   "lines": 165,
+   "failing": 83,
+   "minRatio": 1.79
+  },
+  "before-phone": {
+   "lines": 147,
+   "failing": 73,
+   "minRatio": 1.94
+  },
+  "after-desktop": {
+   "lines": 162,
+   "failing": 0,
+   "minRatio": 6.33
+  },
+  "after-phone": {
+   "lines": 135,
+   "failing": 0,
+   "minRatio": 6.4
+  }
+ }
+}

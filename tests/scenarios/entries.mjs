@@ -12,7 +12,11 @@ export default async ({ page, shot, wait, BASE }) => {
   // 1. atlas entry -> dialog with the composition
   await page.evaluate(() => document.getElementById('destinations').scrollIntoView());
   await wait(800);
-  await page.focus('.atlas-row[data-slug="morocco"] .atlas-link');
+  // keyboard only: choose Morocco in the index (Space), then start from the feature's link (Enter)
+  await page.focus('.atlas-pick[data-slug="morocco"]');
+  await page.keyboard.press(' '); await wait(300);
+  console.error('atlas pressed'.padEnd(28), await page.evaluate(() => [document.querySelector('.atlas-pick[aria-pressed="true"]')?.dataset.slug, document.querySelector('.atlas-cap-name')?.textContent]));
+  await page.focus('.atlas-go');
   await page.keyboard.press('Enter');
   await wait(700); await shot('atlas-entry-mid');
   await wait(2900); await shot('atlas-entry-settled');

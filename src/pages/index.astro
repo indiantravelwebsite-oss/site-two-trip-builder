@@ -7,7 +7,8 @@ import { BRAND } from '../config/brand';
 import { listPlaces, experiencesByIds } from '../lib/catalogue';
 import featured from '../data/featured.json';
 import photos from '../data/photos.json';
-import { experienceImage, experienceSrcset, photoSrcset } from '../journey/media';
+import sizes from '../data/activity-image-sizes.json';
+import { experienceImage, photoSrcset, cld } from '../journey/media';
 
 const places = await listPlaces();
 const bySlug = new Map(places.map((p) => [p.slug, p]));
@@ -17,12 +18,24 @@ const client = places.map(({ slug, name, country, label, tag, experienceCount, i
 // cover is index-only; the journey does not need it
 const firstActive = bySlug.get('japan') ?? places.find((p) => p.image) ?? places[0];
 const credits = Object.values(photos as Record<string, { place: string; creator: string }>);
-const firstSentence = (s: string) => (s.match(/^.{40,220}?[.!?](\s|$)/)?.[0] ?? s.slice(0, 200)).trim();
-const indexImg = (p: (typeof places)[number], w: number) => {
+// the atlas: A to Z by the name visitors know, grouped by letter
+const groups = [...places].sort((a, b) => a.name.localeCompare(b.name, 'en')).reduce((m, p) => {
+  const k = p.name.normalize('NFD').replace(/[\u0300-\u036f]/g, '')[0].toUpperCase();
+  (m.get(k) ?? m.set(k, []).get(k)!).push(p); return m;
+}, new Map<string, typeof places>());
+// only the place photograph (licensed, or the business's own catalogue pick); no stand-in for the rest
+const featureImg = (p: (typeof places)[number]) => {
   const img = p.image;
-  if (!img) return p.cover ? { src: experienceImage(p.cover.src, w, Math.round(w * 1.25)), srcset: experienceSrcset(p.cover.src, w, Math.round(w * 1.25)) } : null;
-  if (img.kind === 'catalogue') return { src: experienceImage(img.src, w, Math.round(w * 1.25)), srcset: experienceSrcset(img.src, w, Math.round(w * 1.25)) };
-  return { src: `/img/${img.src}/p720.webp`, srcset: photoSrcset(img, 'portrait', 'webp') };
+  if (!img) return null;
+  if (img.kind === 'catalogue') return { src: cld(img.src, `c_fill,g_auto,w_800,h_600,f_auto,q_auto`), srcset: [480, 800].filter((w) => w <= img.width).map((w) => `${cld(img.src, `c_fill,g_auto,w_${w},h_${Math.round(w * 0.75)},f_auto,q_auto`)} ${w}w`).join(', ') };
+  return { src: `/img/${img.src}/w960.webp`, srcset: photoSrcset(img, 'landscape', 'webp') };
+};
+// a crop the source can actually supply: never ask the CDN to enlarge a catalogue photograph
+const frame = (url: string, native: [number, number], ratio: number) => {
+  const maxW = Math.floor(Math.min(native[0], native[1] * ratio));
+  const ws = [480, 720, 960].filter((w) => w < maxW).concat(maxW);
+  const at = (w: number) => experienceImage(url, w, Math.round(w / ratio));
+  return { src: at(Math.min(720, maxW)), srcset: ws.map((w) => `${at(w)} ${w}w`).join(', '), w: maxW, h: Math.round(maxW / ratio) };
 };
 ---
 <Base>
@@ -39,40 +52,47 @@ const indexImg = (p: (typeof places)[number], w: number) => {
   <main id="main">
     <Stage count={places.length} />
 
-    <!-- 1. Destination index -->
+    <!-- 1. Destination atlas: one place featured, every place one choice away -->
     <section id="destinations" class="atlas" aria-labelledby="atlas-h" data-page-part>
       <div class="atlas-intro">
         <p class="eyebrow">The atlas</p>
         <h2 id="atlas-h" class="serif sec-h">{places.length} places we plan</h2>
-        <p class="sec-lede"><span class="on-pointer">Hover or focus a name to see it. </span>Choose a place to start a trip brief there.</p>
+        <p class="sec-lede">Choose a name to see the place, then start a trip brief there.</p>
       </div>
       <div class="atlas-body">
-        <ol class="atlas-list" role="list">
-          {places.map((p) => {
-            const t = indexImg(p, 96);
-            return (
-              <li class="atlas-row" data-slug={p.slug}>
-                <a class="atlas-link" href={`/?d=${p.slug}#journey`} data-journey="place" data-slug={p.slug} aria-describedby={`atlas-m-${p.slug}`}>
-                  <span class="atlas-thumb" aria-hidden="true">{t ? <img src={t.src} srcset={t.srcset} sizes="72px" alt="" loading="lazy" decoding="async" width="72" height="90" /> : <span class="atlas-thumb-type serif">{p.name.slice(0, 1)}</span>}</span>
-                  <span class="atlas-name serif">{p.name}</span>
-                  <span class="atlas-meta" id={`atlas-m-${p.slug}`}>{[p.country !== p.name ? p.country : null, p.tag].filter(Boolean).join(' · ')}</span>
-                </a>
-              </li>
-            );
-          })}
-        </ol>
-        <aside class="atlas-panel" aria-live="polite" aria-label="Selected destination">
-          <figure class="atlas-fig" data-current={firstActive.slug}>
-            {(() => { const t = indexImg(firstActive, 560); return t ? <img class="atlas-img" src={t.src} srcset={t.srcset} sizes="(max-width: 900px) 0px, 30vw" alt={firstActive.image?.alt ?? ''} width="560" height="700" decoding="async" /> : null; })()}
-            <figcaption class="atlas-cap">
-              <span class="atlas-cap-place">{firstActive.image?.place ?? firstActive.tag}</span>
-              <span class="atlas-cap-name serif">{firstActive.name}</span>
-              <span class="atlas-cap-meta">{firstActive.experienceCount} experiences{firstActive.bestTime ? ` · Best time: ${firstActive.bestTime}` : ''}</span>
-            </figcaption>
-          </figure>
-        </aside>
+        <div class="atlas-stage">
+          <div class="atlas-feature" id="atlas-feature" role="region" aria-live="polite" aria-label="Chosen destination" data-slug={firstActive.slug}>
+            <figure class="atlas-fig" data-kind={firstActive.image ? 'photo' : 'type'}>
+              {(() => { const t = featureImg(firstActive); return t ? <img class="atlas-img" src={t.src} srcset={t.srcset} sizes="(max-width: 900px) 92vw, 40vw" alt={firstActive.image?.alt ?? ''} width="800" height="600" decoding="async" loading="lazy" /> : <div class="atlas-type"><span class="serif">{firstActive.name}</span></div>; })()}
+            </figure>
+            <div class="atlas-cap">
+              <p class="atlas-cap-place">{firstActive.image?.place ?? firstActive.tag ?? firstActive.country}</p>
+              <h3 class="atlas-cap-name serif">{firstActive.name}</h3>
+              <p class="atlas-cap-line">{firstActive.highlights.slice(0, 3).join(' · ')}</p>
+              <p class="atlas-cap-meta">{firstActive.experienceCount} experiences{firstActive.bestTime ? ` · Best time: ${firstActive.bestTime}` : ''}</p>
+              <a class="btn atlas-go" href={`/?d=${firstActive.slug}#journey`} data-journey="place"><span>Plan a trip to <span class="atlas-go-name">{firstActive.name}</span></span> <span class="arrow" aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </div>
+        <nav class="atlas-index" aria-label="All destinations, A to Z">
+          {[...groups].map(([letter, list]) => (
+            <div class="atlas-group">
+              <p class="atlas-letter serif" aria-hidden="true">{letter}</p>
+              <ul class="atlas-list" role="list">
+                {list.map((p) => (
+                  <li class="atlas-row" data-slug={p.slug}>
+                    <a class="atlas-pick" href={`/?d=${p.slug}#journey`} data-slug={p.slug} aria-controls="atlas-feature" aria-current={p.slug === firstActive.slug ? 'true' : undefined}>
+                      <span class="atlas-name serif">{p.name}</span>
+                      <span class="atlas-meta">{p.country !== p.name ? p.country : `${p.experienceCount} experiences`}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </nav>
       </div>
-      <script type="application/json" id="atlas-data" set:html={JSON.stringify(Object.fromEntries(places.map((p) => [p.slug, { name: p.name, place: p.image?.place ?? p.cover?.title ?? null, alt: p.image?.alt ?? p.cover?.title ?? '', tag: p.tag, count: p.experienceCount, best: p.bestTime, img: indexImg(p, 560), credit: p.image?.credit ?? null }])))} />
+      <script type="application/json" id="atlas-data" set:html={JSON.stringify(Object.fromEntries(places.map((p) => [p.slug, { name: p.name, place: p.image?.place ?? p.tag ?? p.country, alt: p.image?.alt ?? '', line: p.highlights.slice(0, 3).join(' · '), count: p.experienceCount, best: p.bestTime, img: featureImg(p) }])))} />
     </section>
 
     <!-- 2. Begin with an experience -->
@@ -80,21 +100,22 @@ const indexImg = (p: (typeof places)[number], w: number) => {
       <div class="begin-intro">
         <p class="eyebrow">Begin with an experience</p>
         <h2 id="begin-h" class="serif sec-h">Or start from one thing you want to do</h2>
-        <p class="sec-lede">Five experiences from the catalogue, in five places. Choose one and your trip brief starts with it.</p>
+        <p class="sec-lede">Five experiences from the catalogue. Choose one and your trip brief begins with it.</p>
       </div>
       <ul class="begin-grid" role="list">
         {feat.map((x, i) => {
           const p = bySlug.get(x.destination)!;
-          const [w, h] = i === 0 ? [880, 1100] : i < 3 ? [640, 480] : [520, 520];
+          const native = (sizes as unknown as Record<string, [number, number]>)[x.id] ?? [800, 600];
+          const ratio = i === 0 ? [3, 2] : [4, 3];
+          const im = frame(x.image, native, ratio[0] / ratio[1]);
           return (
             <li class={`begin-card c${i}`}>
               <a class="begin-link" href={`/?d=${p.slug}&a=${x.id}&q=experiences#journey`} data-journey="experience">
-                <span class="begin-img"><img src={experienceImage(x.image, w, h)} srcset={experienceSrcset(x.image, w, h)} sizes={i === 0 ? '(max-width: 900px) 100vw, 40vw' : '(max-width: 900px) 100vw, 26vw'} alt="" loading="lazy" decoding="async" width={w} height={h} /></span>
+                <span class="begin-img" style={`aspect-ratio:${ratio[0]} / ${ratio[1]}`}><img src={im.src} srcset={im.srcset} sizes={i === 0 ? '(max-width: 900px) 92vw, 46vw' : '(max-width: 900px) 92vw, 30vw'} alt="" loading="lazy" decoding="async" width={im.w} height={im.h} /></span>
                 <span class="begin-text">
                   <span class="eyebrow begin-where">{p.name}{x.location ? ` · ${x.location.split(',')[0]}` : ''}</span>
                   <span class="begin-title serif">{x.title}</span>
-                  <span class="begin-intro-text">{firstSentence(x.intro)}</span>
-                  {x.entry && <span class="begin-entry">{x.entry}</span>}
+                  <span class="begin-teaser">{(featured as { teasers: Record<string, string> }).teasers[x.id] ?? x.subtitle ?? ''}</span>
                   <span class="begin-cta">Start a trip with this <span aria-hidden="true">→</span></span>
                 </span>
               </a>
@@ -110,9 +131,9 @@ const indexImg = (p: (typeof places)[number], w: number) => {
         <p class="eyebrow">How it works</p>
         <h2 id="how-h" class="serif sec-h">A trip brief, then a person</h2>
         <ol class="how-beats">
-          <li data-beat="0"><span class="how-n serif">1</span><div><h3 class="serif">Choose a place and what to do there</h3><p>Pick one destination and add any of the experiences listed for it, or none.</p></div></li>
-          <li data-beat="1"><span class="how-n serif">2</span><div><h3 class="serif">Answer the practical questions</h3><p>Where you’d fly from, your dates, who’s travelling, flight and hotel preferences, passport and visa, and how to reach you. One topic at a time.</p></div></li>
-          <li data-beat="2"><span class="how-n serif">3</span><div><h3 class="serif">Send it, and a planner replies</h3><p>A person reads your brief, shapes the trip and works out the price with you. Nothing is booked or charged when you send it.</p></div></li>
+          <li data-beat="0"><span class="how-n serif">1</span><div><h3 class="serif">Choose a place and what to do there</h3><p>One destination, and any of the experiences listed for it.</p></div></li>
+          <li data-beat="1"><span class="how-n serif">2</span><div><h3 class="serif">Answer a few practical questions</h3><p>Departure city, dates, travellers, flights and hotels, passport and visa, and how to reach you. One at a time.</p></div></li>
+          <li data-beat="2"><span class="how-n serif">3</span><div><h3 class="serif">A planner shapes it and prices it with you</h3><p>A person reads your brief and replies. Sending it books nothing and charges nothing.</p></div></li>
         </ol>
       </div>
       <figure class="how-folio" aria-hidden="true" data-stage="0">
@@ -138,11 +159,11 @@ const indexImg = (p: (typeof places)[number], w: number) => {
       <div class="faq-list">
         <details>
           <summary class="serif">Is sending a trip brief a booking?</summary>
-          <p>No. It asks a planner to put a trip together for you. Nothing is reserved, and nothing is charged, when you send it.</p>
+          <p>No. It asks a planner to put a trip together for you. Nothing is reserved or charged.</p>
         </details>
         <details>
           <summary class="serif">When do I find out the price?</summary>
-          <p>After a planner has read your brief and talked it through with you. The price depends on your dates, flights, hotels and the experiences you choose, so it is worked out for your trip rather than shown on this site.</p>
+          <p>After a planner has read your brief and talked it through with you. It depends on your dates, flights, hotels and experiences, so it is worked out for your trip rather than listed here.</p>
         </details>
         <details>
           <summary class="serif">How would I pay?</summary>
@@ -150,11 +171,11 @@ const indexImg = (p: (typeof places)[number], w: number) => {
         </details>
         <details>
           <summary class="serif">Why do you ask about my passport and visa?</summary>
-          <p>So your planner knows whether a visa needs to be part of the plan. This site does not decide whether you need one: that depends on your passport and the destination’s rules, and your planner will tell you what applies.</p>
+          <p>So your planner knows whether a visa belongs in the plan. This site doesn’t decide whether you need one; your planner tells you what applies to your passport and destination.</p>
         </details>
         <details>
           <summary class="serif">What happens to my answers before I send them?</summary>
-          <p>They stay in this browser. Your destination, experiences and trip details are kept on this device so you can come back to them; your name, email and phone are kept only until you close the tab. Everything is cleared once your brief is sent.</p>
+          <p>They stay in this browser. Trip details are kept on this device so you can come back to them; your name, email and phone only until you close the tab. Everything is cleared once your brief is sent.</p>
         </details>
         <details>
           <summary class="serif">Can one brief cover several countries?</summary>

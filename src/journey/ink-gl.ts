@@ -23,6 +23,9 @@ const FRAG = `
 precision highp float;
 varying vec2 v;
 uniform vec2 uRes; uniform vec2 uOrigin; uniform float uScale; uniform float uReach;
+// text-safe zones (canvas px, y down: x, y, w, h). The wash thins to a trace inside each, with a soft edge,
+// so the photograph never sits darkly under type or controls. uSafeN zones are used.
+uniform vec4 uSafe[8]; uniform float uSafeN; uniform float uSafeFloor; uniform float uFeather;
 uniform sampler2D uA; uniform vec2 uASize; uniform vec2 uAFocal; uniform float uAHas; uniform float uASeed; uniform float uAProg; uniform float uAStr;
 uniform sampler2D uB; uniform vec2 uBSize; uniform vec2 uBFocal; uniform float uBHas; uniform float uBSeed; uniform float uBProg; uniform float uBStr;
 
@@ -32,6 +35,21 @@ uniform sampler2D uB; uniform vec2 uBSize; uniform vec2 uBFocal; uniform float u
 uniform sampler2D uNoise;
 float n(vec2 p){ vec2 i = floor(p); vec2 f = fract(p); f = f*f*f*(f*(f*6.-15.)+10.);
   return texture2D(uNoise, (i + f + .5) / 256.).r; }
+// edges are pushed about by the same noise as the wash, so a clear zone reads as paper the ink did not
+// reach, not as a rectangle cut out of it
+float safe(vec2 frag, float wob){
+  float m = 1.;
+  for (int i = 0; i < 8; i++) {
+    if (float(i) >= uSafeN) break;
+    vec4 r = uSafe[i];
+    vec2 c = r.xy + r.zw*.5;
+    vec2 q = abs(frag - c) - r.zw*.5 + uFeather*.35;
+    float d = length(max(q, 0.)) + min(max(q.x, q.y), 0.) - uFeather*.35;
+    d += (wob - .5) * uFeather * 1.4;
+    m = min(m, smoothstep(-uFeather*.4, uFeather*1.2, d));
+  }
+  return mix(uSafeFloor, 1., m);
+}
 float fbm(vec2 p){ float s=0., a=.5; for(int i=0;i<5;i++){ s+=a*n(p); p=p*2.03+17.1; a*=.5; } return s; }
 
 vec3 tone(sampler2D t, vec2 size, vec2 focal, vec2 frag){
@@ -41,9 +59,10 @@ vec3 tone(sampler2D t, vec2 size, vec2 focal, vec2 frag){
   vec2 uv = c + (frag/uRes - .5) * win / uScale;
   vec3 img = texture2D(t, vec2(uv.x, uv.y)).rgb;
   float l = dot(img, vec3(.299,.587,.114));
-  // duotone: warm ink to paper, keeping a trace of the photograph's own colour
-  vec3 duo = mix(vec3(.17,.135,.11), vec3(.985,.955,.9), smoothstep(.02,.98,l));
-  return mix(duo, img, .22);
+  // duotone with a compressed tonal range: the darkest pixel of any photograph is a mid-tone sepia, never
+  // black, so a dark city or forest reads as a drawing and cannot pool into a heavy blot
+  vec3 duo = mix(vec3(.47,.41,.355), vec3(.985,.955,.9), smoothstep(.0,.92,l));
+  return mix(duo, img, .16);
 }
 
 // returns vec4(colour, alpha) for one ink layer
@@ -72,7 +91,9 @@ vec4 layer(vec2 frag, float prog, float seed, float str, float has, sampler2D tx
   float density = .76 + .36*fbm(q*3.1 + seed*2.7 + 11.3);
   // grain of absorbed pigment, kept low so the wash never reads as smoke
   density *= .95 + .1*n(frag*.35 + seed*7.);
-  float a = wet * str * density * (1. + rim*.55);
+  // the wash blooms under the name first, then thins under type as it settles
+  float sf = mix(1., safe(frag, big*.6 + fine*.4), smoothstep(.3, .85, prog));
+  float a = wet * str * density * (1. + rim*.55) * sf;
   vec3 col = has > .5 ? tone(tx, size, focal, frag) : vec3(.55,.47,.39);
   return vec4(col, clamp(a, 0., 1.));
 }
@@ -94,6 +115,9 @@ export class InkRenderer {
   /** index of the layer currently spreading / settled; the other one is the fading previous place */
   private cur = 0;
   state = { prog: [0, 0], str: [0, 0], scale: 1.06, origin: [0.5, 0.5] as [number, number], reach: 0.54 };
+  /** text-safe rectangles in CSS px relative to the canvas: [x, y, w, h] */
+  safe: [number, number, number, number][] = [];
+  safeFloor = 0.16;
   private dpr = 1;
   private frame = 0;
   lost = false;
@@ -127,7 +151,7 @@ export class InkRenderer {
     const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
     const a = gl.getAttribLocation(p, 'p'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
-    for (const k of ['uRes', 'uOrigin', 'uScale', 'uReach', 'uA', 'uASize', 'uAFocal', 'uAHas', 'uASeed', 'uAProg', 'uAStr', 'uB', 'uBSize', 'uBFocal', 'uBHas', 'uBSeed', 'uBProg', 'uBStr', 'uNoise']) this.loc[k] = gl.getUniformLocation(p, k);
+    for (const k of ['uRes', 'uOrigin', 'uScale', 'uReach', 'uA', 'uASize', 'uAFocal', 'uAHas', 'uASeed', 'uAProg', 'uAStr', 'uB', 'uBSize', 'uBFocal', 'uBHas', 'uBSeed', 'uBProg', 'uBStr', 'uNoise', 'uSafe', 'uSafeN', 'uSafeFloor', 'uFeather']) this.loc[k] = gl.getUniformLocation(p, k);
     gl.uniform1i(this.loc.uA, 0); gl.uniform1i(this.loc.uB, 1); gl.uniform1i(this.loc.uNoise, 2);
     this.makeNoise();
     // textures are re-created after a context loss; images are re-uploaded from their sources
@@ -203,6 +227,14 @@ export class InkRenderer {
     gl.uniform2f(this.loc.uOrigin, this.state.origin[0] * w, this.state.origin[1] * h);
     gl.uniform1f(this.loc.uScale, this.state.scale);
     gl.uniform1f(this.loc.uReach, this.state.reach);
+    const k = w / Math.max(1, this.canvas.clientWidth);
+    const rects = new Float32Array(32);
+    const n = Math.min(8, this.safe.length);
+    for (let i = 0; i < n; i++) { const [x, y, rw, rh] = this.safe[i]; rects.set([x * k, y * k, rw * k, rh * k], i * 4); }
+    gl.uniform4fv(this.loc.uSafe, rects);
+    gl.uniform1f(this.loc.uSafeN, n);
+    gl.uniform1f(this.loc.uSafeFloor, this.safeFloor);
+    gl.uniform1f(this.loc.uFeather, 70 * k);
     (['A', 'B'] as const).forEach((K, i) => {
       const l = this.layers[i];
       gl.activeTexture(i === 0 ? gl.TEXTURE0 : gl.TEXTURE1);

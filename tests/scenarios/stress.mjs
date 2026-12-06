@@ -1,5 +1,6 @@
 import { seed, seedDraft, seedContact } from './seed.mjs';
-export default async ({ page, shot, wait, BASE }) => {
+export default async (api) => { const { page, shot, wait, BASE } = api;
+  if (process.env.ONLY === 'interruptions') return interruptions(api);
   const residue = () => page.evaluate(() => ({
     ghosts: document.querySelectorAll('.stage-ghost').length, echoes: document.querySelectorAll('.ask-echo').length,
     title: document.querySelector('.place-title-inner, .folio-title')?.textContent, mode: document.getElementById('journey').dataset.mode,
@@ -33,3 +34,21 @@ export default async ({ page, shot, wait, BASE }) => {
   await shot('change-after');
   console.error('after change', JSON.stringify(await page.evaluate(() => { const d = JSON.parse(localStorage.getItem('site2.trip.v1')); return { dest: d.destination, acts: d.activities.length, origin: d.origin, dates: [d.startDate, d.endDate], notice: document.querySelector('.notice')?.textContent }; })));
 };
+// d) interruptions with known expectations: each line prints what the screen and the URL say
+export async function interruptions({ page, wait, BASE }) {
+  const st = () => page.evaluate(() => ({ url: location.search, mode: document.getElementById('journey').dataset.mode, title: document.querySelector('.place-title-inner, .folio-title')?.textContent, ghosts: document.querySelectorAll('.stage-ghost, .ask-echo').length, cards: document.querySelectorAll('.branch').length, revealed: !!document.querySelector('.place.is-revealed'), stray: [...document.querySelectorAll('.branch, .place-head, .qpanel, .folio')].filter((n) => getComputedStyle(n).opacity !== '1' && !n.closest('.stage-ghost')).length }));
+  await page.goto(BASE + '/', { waitUntil: 'networkidle' });
+  await page.evaluate(() => { localStorage.clear(); sessionStorage.clear(); });
+  await page.reload({ waitUntil: 'networkidle' });
+  await page.click('#ask-input'); await page.keyboard.type('Japan'); await page.keyboard.press('Enter');
+  await wait(300); await page.goBack(); await wait(150); await page.goForward(); await wait(2500);
+  console.error('back+forward mid-reveal  ', JSON.stringify(await st()), 'expect ?d=japan place Japan, 3 cards revealed, no stray');
+  await page.click('.place-build'); await page.click('.place-build', { timeout: 500 }).catch(() => {}); await page.click('.place-build', { timeout: 500 }).catch(() => {});
+  await wait(1500);
+  console.error('triple Build my trip     ', JSON.stringify(await st()), 'expect one builder step (q=experiences or origin)');
+  await page.goBack(); await wait(80); await page.goBack(); await wait(80); await page.goForward(); await wait(2500);
+  console.error('back,back,forward in build', JSON.stringify(await st()), 'expect ?d=japan place');
+  await page.click('#ask-input').catch(() => {});
+  await page.setViewportSize({ width: 390, height: 844 }); await wait(400); await page.setViewportSize({ width: 1440, height: 900 }); await wait(800);
+  console.error('resize narrow and back    ', JSON.stringify(await st()), 'expect place unchanged');
+}

@@ -39,6 +39,8 @@
   /* motion */
   --ease-ink: cubic-bezier(0.22, 0.61, 0.36, 1);
   --ease-move: cubic-bezier(0.65, 0, 0.35, 1);
+  /* level 3 of the motion grammar (src/journey/motion.ts): feedback in about one tenth of a second */
+  --t-feedback: 140ms;
 
   /* paper grain: static fractal noise, multiplied into the ground */
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .3 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");

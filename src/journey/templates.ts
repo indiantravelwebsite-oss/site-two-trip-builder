@@ -31,10 +31,10 @@ export type Actions = {
   toggle(id: string): void;
   openDetail(id: string, from: HTMLElement): void;
   openAll(from: HTMLElement): void;
-  build(): void;
+  build(e?: Event): void;
   changePlace(): void;
   next(e: Event): void;
-  back(): void;
+  back(e?: Event): void;
   edit(step: StepId): void;
   draft(patch: Partial<Draft>): void;
   contact(patch: Partial<Contact>): void;
@@ -46,6 +46,9 @@ export type Actions = {
 };
 
 /* ---------------- helpers ---------------- */
+
+/** A catalogue photograph that fails leaves its paper plate (hatched, in CSS), never a broken-image box. */
+const broken = (e: Event) => (e.target as HTMLElement).classList.add('is-broken');
 
 const plural = (n: number, one: string, many = one + 's') => `${n} ${n === 1 ? one : many}`;
 const fmt = new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
@@ -76,10 +79,14 @@ export function partyText(adults: number, kids: number) {
   return [plural(adults, 'adult'), kids ? plural(kids, 'child', 'children') : null].filter(Boolean).join(', ');
 }
 
+/**
+ * Add / remove. Selected reads three ways: filled ink with a tick, the words "In your trip", and
+ * aria-pressed. The state changes in the same frame as the press (a local re-render, no scene).
+ */
 function pickButton(c: Ctx, x: Experience, compact = false) {
   const on = c.draft.activities.includes(x.id);
   return html`<button type="button" class="pick ${on ? 'is-on' : ''} ${compact ? 'pick--compact' : ''}" aria-pressed=${on ? 'true' : 'false'}
-    aria-label=${`${on ? 'Remove' : 'Add'} ${x.title} ${on ? 'from' : 'to'} your trip`} @click=${() => c.a.toggle(x.id)}>
+    aria-label=${`${x.title}: ${on ? 'in your trip. Press to remove' : 'add to your trip'}`} @click=${() => c.a.toggle(x.id)}>
     <span class="pick-mark" aria-hidden="true"></span><span class="pick-label">${on ? 'In your trip' : 'Add to trip'}</span>
   </button>`;
 }
@@ -105,12 +112,13 @@ export function placeView(c: Ctx): TemplateResult | typeof nothing {
   const three = featured(c);
   const count = c.draft.activities.length;
   const total = Array.isArray(c.exps) ? c.exps.length : p.experienceCount;
+  const sub = [p.country !== p.name ? p.country : null, p.tag].filter(Boolean).join(' · ');
   return html`
-    <div class="place" data-count=${three.length}>
+    <div class="place" data-count=${three.length} data-photo-kind=${p.image ? p.image.kind : 'none'}>
       <svg class="paths" aria-hidden="true" focusable="false"></svg>
       <header class="place-head">
         <h2 class="place-title serif" tabindex="-1" id="place-title"><span class="place-title-inner" data-flip-id="place-title">${p.name}</span></h2>
-        <p class="place-sub">${[p.country !== p.name ? p.country : null, p.tag].filter(Boolean).join(' · ')}</p>
+        ${sub ? html`<p class="place-sub">${sub}</p>` : nothing}
       </header>
       ${c.exps === 'loading' || c.exps === null
         ? html`<p class="place-status" role="status"><span class="dots" aria-hidden="true"></span>Gathering experiences in ${p.name}…</p>`
@@ -121,30 +129,33 @@ export function placeView(c: Ctx): TemplateResult | typeof nothing {
             : html`
         <ul class="branches" aria-label=${`${three.length} of ${plural(total, 'experience')} in ${p.name}`}>
           ${repeat(three, (x) => x.id, (x, i) => html`
-            <li class="branch b${i}" data-id=${x.id}>
+            <li class="branch b${i} ${c.draft.activities.includes(x.id) ? 'is-on' : ''}" data-id=${x.id}>
               <button type="button" class="branch-open" aria-haspopup="dialog" @click=${(e: Event) => c.a.openDetail(x.id, e.currentTarget as HTMLElement)}>
                 <span class="branch-img" data-flip-id=${'exp-' + x.id}>
-                  <img alt="" loading="eager" decoding="async" width="240" height="180" src=${experienceImage(x.image, 240, 180)} srcset=${`${experienceImage(x.image, 240, 180)} 240w, ${experienceImage(x.image, 480, 360)} 480w`} sizes="(max-width: 900px) 96px, 15vw" />
+                  <img alt="" loading="eager" decoding="async" width="300" height="225" @error=${broken} src=${experienceImage(x.image, 300, 225)} srcset=${`${experienceImage(x.image, 300, 225)} 300w, ${experienceImage(x.image, 600, 450)} 600w`} sizes="(max-width: 900px) 104px, 300px" />
                 </span>
                 <span class="branch-text">
                   <span class="branch-title serif">${x.title}</span>
-                  <span class="branch-loc">${x.location ?? x.subtitle ?? x.entry ?? ''}</span>
-                  <span class="branch-more">Details</span>
+                  ${x.location ?? x.subtitle ?? x.entry ? html`<span class="branch-loc">${x.location ?? x.subtitle ?? x.entry}</span>` : nothing}
                 </span>
               </button>
-              ${pickButton(c, x, true)}
+              <div class="branch-foot">${pickButton(c, x, true)}<span class="branch-more" aria-hidden="true">Details</span></div>
             </li>`)}
         </ul>`}
       <div class="place-actions">
-        ${total > 3 || (Array.isArray(c.exps) && c.exps.length > 3)
-          ? html`<button type="button" class="btn--text place-more" aria-haspopup="dialog" @click=${(e: Event) => c.a.openAll(e.currentTarget as HTMLElement)}>See all ${plural(total, 'experience')}</button>`
-          : nothing}
-        <button type="button" class="btn place-build" @click=${c.a.build}>
-          Build my trip${count ? html` <span class="badge">${plural(count, 'experience')}</span>` : nothing} <span class="arrow" aria-hidden="true">→</span>
-        </button>
-        <button type="button" class="btn--text place-change" @click=${c.a.changePlace}>Choose another place</button>
+        <div class="place-actions-inner">
+          <button type="button" class="btn btn--primary place-build" @click=${c.a.build}>
+            <span>Build my trip</span>${count ? html`<span class="badge" aria-label=${`, with ${plural(count, 'experience')}`}>${count}</span>` : nothing}<span class="arrow" aria-hidden="true">→</span>
+          </button>
+          <span class="place-secondary">
+            ${total > 3 || (Array.isArray(c.exps) && c.exps.length > 3)
+              ? html`<button type="button" class="btn--text place-more" aria-haspopup="dialog" @click=${(e: Event) => c.a.openAll(e.currentTarget as HTMLElement)}>See all ${plural(total, 'experience')}</button>`
+              : nothing}
+            <button type="button" class="btn--text place-change" @click=${c.a.changePlace}>Choose another place</button>
+          </span>
+        </div>
       </div>
-      ${p.image ? html`<p class="place-credit"><span>${p.image.place}</span>${p.image.credit ? html` · Photograph by ${p.image.credit}` : nothing}</p>` : nothing}
+      ${p.image ? html`<p class="place-credit"><span>${p.image.place}</span>${p.image.credit ? html` · Photograph by ${p.image.credit}` : nothing}<span class="place-credit-wait" aria-hidden="true"> · photograph loading…</span></p>` : nothing}
     </div>`;
 }
 
@@ -160,7 +171,7 @@ export function experienceList(c: Ctx, opts: { heading?: string } = {}) {
       ${repeat(c.exps, (x) => x.id, (x) => html`
         <li class="xrow ${c.draft.activities.includes(x.id) ? 'is-on' : ''}" data-id=${x.id}>
           <button type="button" class="xrow-open" aria-haspopup="dialog" @click=${(e: Event) => c.a.openDetail(x.id, e.currentTarget as HTMLElement)}>
-            <img class="xrow-img" alt="" loading="lazy" decoding="async" width="88" height="66" src=${experienceImage(x.image, 88, 66)} srcset=${experienceSrcset(x.image, 88, 66)} sizes="88px" />
+            <img class="xrow-img" alt="" loading="lazy" decoding="async" width="88" height="66" @error=${broken} src=${experienceImage(x.image, 88, 66)} srcset=${experienceSrcset(x.image, 88, 66)} sizes="88px" />
             <span class="xrow-text">
               <span class="xrow-title serif">${x.title}</span>
               <span class="xrow-meta">${[x.location, x.entry].filter(Boolean).join(' · ') || x.subtitle || ''}</span>
@@ -176,18 +187,18 @@ export function detailView(c: Ctx, id: string) {
   if (!x) return html`<p>This experience is no longer listed.</p>`;
   return html`
     <figure class="detail-fig">
-      <img alt="" decoding="async" width="720" height="480" src=${experienceImage(x.image, 720, 480)} srcset=${`${experienceImage(x.image, 480, 320)} 480w, ${experienceImage(x.image, 720, 480)} 720w, ${experienceImage(x.image, 1000, 667)} 1000w`} sizes="(max-width: 760px) 100vw, 480px" />
+      <img alt="" decoding="async" width="720" height="480" @error=${broken} src=${experienceImage(x.image, 720, 480)} srcset=${`${experienceImage(x.image, 480, 320)} 480w, ${experienceImage(x.image, 720, 480)} 720w, ${experienceImage(x.image, 1000, 667)} 1000w`} sizes="(max-width: 760px) 100vw, 480px" />
     </figure>
-    <p class="eyebrow detail-where">${[c.place?.name, x.location].filter(Boolean).join(' · ')}</p>
+    <p class="eyebrow detail-where">${c.place?.name ?? ''}</p>
     <h2 class="detail-title serif" id="sheet-title" tabindex="-1">${x.title}</h2>
-    ${x.subtitle ? html`<p class="detail-sub">${x.subtitle}</p>` : nothing}
+    <div class="detail-actions">${pickButton(c, x)}</div>
+    ${x.location || x.subtitle ? html`<p class="detail-sub">${x.location ?? x.subtitle}</p>` : nothing}
     <p class="detail-intro">${x.intro}</p>
     ${x.doList.length ? html`<h3 class="eyebrow detail-h">What you’d do</h3><ul class="detail-do">${x.doList.map((t) => html`<li>${t}</li>`)}</ul>` : nothing}
     <dl class="detail-facts">
       ${x.entry ? html`<div><dt>Entry</dt><dd>${x.entry}</dd></div>` : nothing}
       ${x.price ? html`<div><dt>Listed price</dt><dd>${new Intl.NumberFormat('en-IN', { style: 'currency', currency: x.price.currency, maximumFractionDigits: 0 }).format(x.price.amount)} <span class="muted">from the catalogue; your planner confirms costs</span></dd></div>` : nothing}
-    </dl>
-    <div class="detail-actions">${pickButton(c, x)}</div>`;
+    </dl>`;
 }
 
 /* ---------------- builder ---------------- */
@@ -364,68 +375,93 @@ export function questionView(c: Ctx) {
 
 /* ---------------- folio ---------------- */
 
-type Row = { step: StepId; label: string; filled: boolean; body: TemplateResult | string };
+type RowState = 'done' | 'now' | 'later';
+type Row = { step: StepId; label: string; state: RowState; value: TemplateResult | string | null; sig: string };
 
-function rows(c: Ctx): Row[] {
+/**
+ * The brief's rows, each with a state: answered (full weight, editable), being answered now (accent mark,
+ * showing the answer live as it is given), or still to come (folded into one quiet line). What the
+ * visitor chose is shown, never inferred: the passport line repeats their answer, the visa line says only
+ * whether they hold one.
+ */
+function rows(c: Ctx, mode: 'aside' | 'sheet' | 'review' | 'done'): Row[] {
   const { draft: dr, contact: ct, place: p } = c;
   const xs = chosen(c);
   const n = nights(dr.startDate, dr.endDate);
-  return [
+  const now = mode === 'aside' || mode === 'sheet' ? (c.view.step === 'place' ? null : c.view.step) : null;
+  const datesOk = !!dr.startDate && !!dr.endDate && dr.endDate >= dr.startDate;
+  const travelParts = [dr.flightClass ? labelOf(FLIGHT_CLASSES, dr.flightClass) : '', dr.airline ? (dr.airline === 'Any' ? 'no airline preference' : `preferably ${labelOf(AIRLINES, dr.airline)}`) : ''].filter(Boolean);
+  const list: Omit<Row, 'state'>[] = [
     {
-      step: 'experiences', label: 'Experiences', filled: xs.length > 0 || !!dr.done.experiences,
-      body: xs.length
-        ? html`<ul class="inserts">${repeat(xs, (x) => x.id, (x) => html`<li class="insert"><span class="insert-img" data-flip-id=${'exp-' + x.id}><img alt="" width="72" height="54" decoding="sync" src=${experienceImage(x.image, 240, 180)} /></span><span class="insert-title">${x.title}</span></li>`)}</ul>`
-        : dr.done.experiences ? 'None chosen: your planner will suggest some.' : '',
+      step: 'experiences', label: 'Experiences',
+      value: xs.length
+        ? html`<ul class="inserts">${repeat(xs, (x) => x.id, (x) => html`<li class="insert"><span class="insert-img" data-flip-id=${'exp-' + x.id}><img alt="" width="72" height="54" decoding="async" @error=${broken} src=${experienceImage(x.image, 240, 180)} /></span><span class="insert-title">${x.title}</span></li>`)}</ul>`
+        : dr.done.experiences ? 'None chosen: your planner will suggest some.' : null,
+      sig: xs.map((x) => x.id).join(),
     },
     {
-      step: 'origin', label: 'Route', filled: !!dr.done.origin && !!dr.origin,
-      body: html`<span class="route"><span>${dr.origin.split(',')[0]}</span><svg class="route-mark" viewBox="0 0 120 24" aria-hidden="true"><path d="M3 19 C 35 2, 85 2, 117 19" /><circle cx="3" cy="19" r="2.5" /><circle cx="117" cy="19" r="2.5" /></svg><span>${p?.name ?? ''}</span></span>`,
+      step: 'origin', label: 'Route',
+      value: dr.origin.trim() ? html`<span class="route"><span>${dr.origin.split(',')[0]}</span><svg class="route-mark" viewBox="0 0 120 24" aria-hidden="true"><path d="M3 19 C 35 2, 85 2, 117 19" /><circle cx="3" cy="19" r="2.5" /><circle cx="117" cy="19" r="2.5" /></svg><span>${p?.name ?? ''}</span></span>` : null,
+      sig: dr.origin.trim(),
     },
     {
-      step: 'dates', label: 'Dates', filled: !!dr.done.dates && !!dr.startDate && !!dr.endDate,
-      body: html`<span class="span-text">${dateSpan(dr.startDate, dr.endDate)}</span><span class="span-bar" style=${`--n:${Math.min(1, (n + 1) / 21)}`} aria-hidden="true"></span><span class="muted">${plural(n, 'night')}</span>`,
+      step: 'dates', label: 'Dates',
+      value: datesOk ? html`<span class="span-text">${dateSpan(dr.startDate, dr.endDate)}</span><span class="span-meta"><span class="span-bar" style=${`--n:${Math.min(1, (n + 1) / 21)}`} aria-hidden="true"></span><span class="muted">${plural(n, 'night')}</span></span>` : null,
+      sig: datesOk ? `${dr.startDate}/${dr.endDate}` : '',
     },
-    { step: 'party', label: 'Travellers', filled: !!dr.done.party, body: partyText(dr.adults, dr.kids) },
+    { step: 'party', label: 'Travellers', value: partyText(dr.adults, dr.kids), sig: `${dr.adults}/${dr.kids}` },
     {
-      step: 'travel', label: 'Flights & stay', filled: !!dr.done.travel,
-      body: html`<span class="annot">${labelOf(FLIGHT_CLASSES, dr.flightClass)}${dr.airline === 'Any' ? ', no airline preference' : `, preferably ${labelOf(AIRLINES, dr.airline)}`}</span><span class="annot">${labelOf(HOTELS, dr.hotel)} hotels</span>`,
-    },
-    {
-      step: 'papers', label: 'Passport & visa', filled: !!dr.done.papers,
-      body: html`<span class="annot">${passportText(dr)}</span>
-        <span class="annot">${dr.visa === 'Available' ? `Visa for ${p?.name ?? 'the trip'} already held` : `No visa held yet: your planner will advise what ${p?.name ?? 'the destination'} requires`}</span>`,
+      step: 'travel', label: 'Flights & stay',
+      value: travelParts.length || dr.hotel ? html`${travelParts.length ? html`<span class="annot">${travelParts.join(', ')}</span>` : nothing}${dr.hotel ? html`<span class="annot">${labelOf(HOTELS, dr.hotel)} hotels</span>` : nothing}` : null,
+      sig: `${dr.flightClass}/${dr.airline}/${dr.hotel}`,
     },
     {
-      step: 'contact', label: 'Prepared for', filled: !!dr.done.contact,
-      body: html`<span class="annot">${ct.name}</span><span class="annot muted">${ct.email} · ${ct.phoneCode} ${ct.phone}</span>`,
+      step: 'papers', label: 'Passport & visa',
+      value: dr.nationality || dr.visa ? html`${dr.nationality ? html`<span class="annot">${passportText(dr)}</span>` : nothing}${dr.visa ? html`<span class="annot">${dr.visa === 'Available' ? `Holds a visa for ${p?.name ?? 'the trip'}` : `No visa held yet; the planner advises on ${p?.name ?? 'the destination'}`}</span>` : nothing}` : null,
+      sig: `${dr.nationality}/${dr.visa}`,
+    },
+    {
+      step: 'contact', label: 'Prepared for',
+      value: ct.name.trim() || ct.email.trim() ? html`<span class="annot">${ct.name}</span><span class="annot muted">${[ct.email, ct.phone ? `${ct.phoneCode} ${ct.phone}` : ''].filter(Boolean).join(' · ')}</span>` : null,
+      sig: `${ct.name}/${ct.email}/${ct.phone}`,
     },
   ];
+  return list.map((r) => {
+    const isDone = !!dr.done[r.step] && (r.step === 'experiences' || r.value !== null);
+    const state: RowState = r.step === now ? 'now' : isDone ? 'done' : 'later';
+    return { ...r, state, sig: state === 'later' ? '' : r.sig };
+  });
 }
 
 export function folioView(c: Ctx, opts: { mode: 'aside' | 'sheet' | 'review' | 'done' }) {
   const p = c.place;
   const editable = opts.mode !== 'done';
-  const all = rows(c);
+  const all = rows(c, opts.mode);
+  const shown = all.filter((r) => r.state !== 'later');
+  const later = all.filter((r) => r.state === 'later');
+  const answered = all.filter((r) => r.state === 'done').length;
   return html`
-    <article class="folio folio--${opts.mode}" aria-labelledby=${opts.mode === 'sheet' ? 'sheet-title' : 'folio-title-' + opts.mode}>
+    <article class="folio folio--${opts.mode}" aria-labelledby=${opts.mode === 'sheet' ? 'sheet-title' : 'folio-title-' + opts.mode} data-progress=${answered}>
       <header class="folio-head">
         <p class="eyebrow folio-kicker">Trip brief <span aria-hidden="true">·</span> ${opts.mode === 'done' ? 'sent' : 'draft'}</p>
         <h2 class="folio-title serif" id=${opts.mode === 'sheet' ? 'sheet-title' : 'folio-title-' + opts.mode} tabindex="-1" data-flip-id=${opts.mode === 'sheet' ? nothing : 'place-title'}>${p?.name ?? 'Somewhere new'}</h2>
         <p class="folio-sub">${p ? [p.country !== p.name ? p.country : null, p.image?.place].filter(Boolean).join(' · ') : 'Choose a destination to begin'}
           ${editable && p ? html` <button type="button" class="edit" @click=${() => c.a.edit('place')} aria-label="Change destination">Change</button>` : nothing}</p>
-        ${p?.image ? html`<div class="folio-band" aria-hidden="true" style=${`background-image:url("${bandUrl(p)}");background-position:${p.image.focal[0] * 100}% ${p.image.focal[1] * 100}%`}></div>` : html`<div class="folio-band folio-band--plain" aria-hidden="true"></div>`}
+        ${p?.image ? html`<div class="folio-band" aria-hidden="true" style=${`background-image:url("${bandUrl(p)}");background-position:${p.image.focal[0] * 100}% ${p.image.focal[1] * 100}%`}></div>` : html`<div class="folio-band folio-band--plain" aria-hidden="true"><span class="serif">${p?.tag ?? ''}</span></div>`}
       </header>
       <dl class="folio-rows">
-        ${all.map((r) => html`<div class="frow ${r.filled ? 'is-filled' : 'is-pending'}" data-row=${r.step}>
-          <dt class="frow-label">${r.label}</dt>
-          <dd class="frow-body">${r.filled ? r.body : html`<span class="pending" aria-label="Not answered yet"></span>`}</dd>
-          ${editable && r.filled && opts.mode !== 'sheet' ? html`<dd class="frow-edit"><button type="button" class="edit" @click=${() => c.a.edit(r.step)}>Edit<span class="visually-hidden"> ${r.label.toLowerCase()}</span></button></dd>` : nothing}
+        ${repeat(shown, (r) => r.step, (r) => html`<div class="frow is-${r.state}" data-row=${r.step} data-state=${r.state + (r.value === null ? '-empty' : '')} data-sig=${r.sig}>
+          <dt class="frow-label">${r.state === 'now' ? html`<span class="frow-now" aria-hidden="true"></span>` : nothing}${r.label}${r.state === 'now' ? html`<span class="visually-hidden"> (answering now)</span>` : nothing}</dt>
+          <dd class="frow-body">${r.value ?? html`<span class="frow-wait">${r.state === 'now' ? 'Your answer appears here' : ''}</span>`}</dd>
+          ${editable && r.state === 'done' && opts.mode !== 'sheet' ? html`<dd class="frow-edit"><button type="button" class="edit" @click=${() => c.a.edit(r.step)}>Edit<span class="visually-hidden"> ${r.label.toLowerCase()}</span></button></dd>` : nothing}
         </div>`)}
       </dl>
+      ${later.length ? html`<p class="folio-later"><span class="folio-later-label">Still to come</span> ${later.map((r) => r.label).join(' · ')}</p>` : nothing}
+      ${opts.mode === 'done' ? html`<p class="folio-mark" aria-hidden="true">Received for review</p>` : nothing}
       <footer class="folio-foot">
         ${opts.mode === 'done'
-          ? html`<p>Received for review. A planner prices the trip with you; nothing has been booked or charged.</p>`
-          : html`<p>A request for a tailored plan, not a booking. A planner reviews it, prices it with you, and only then is anything arranged.</p>`}
+          ? html`<p>Received for review. Nothing has been booked or charged.</p>`
+          : html`<p>A request for a tailored plan, not a booking.</p>`}
       </footer>
     </article>`;
 }
@@ -437,15 +473,23 @@ function bandUrl(p: Place) {
   return `/img/${img.src}/w${w}.webp`;
 }
 
-/** Compact, expandable summary for narrow screens. */
+/** Compact, expandable summary for narrow screens; it changes with each answer. */
 export function folioBar(c: Ctx) {
   const xs = chosen(c);
   const answered = QUESTION_STEPS.filter((s) => c.draft.done[s.id]).length;
-  return html`<button type="button" class="folio-bar" aria-haspopup="dialog" @click=${(e: Event) => c.a.openFolio(e.currentTarget as HTMLElement)}>
+  const dr = c.draft;
+  // the live answers, not only confirmed ones: choosing Mumbai changes this line at once
+  const meta = [
+    xs.length ? plural(xs.length, 'experience') : null,
+    dr.origin.trim() ? `from ${dr.origin.split(',')[0]}` : null,
+    dr.startDate && dr.endDate && dr.endDate >= dr.startDate ? dateSpan(dr.startDate, dr.endDate) : null,
+    `${answered} of ${QUESTION_STEPS.length} answered`,
+  ].filter(Boolean).join(' · ');
+  return html`<button type="button" class="folio-bar" aria-haspopup="dialog" data-sig=${meta} @click=${(e: Event) => c.a.openFolio(e.currentTarget as HTMLElement)}>
     <span class="folio-bar-title serif" data-flip-id="place-title">${c.place?.name ?? 'Your trip'}</span>
-    ${xs.length ? html`<span class="folio-bar-thumbs" aria-hidden="true">${xs.slice(0, 3).map((x) => html`<span class="bar-thumb" data-flip-id=${'exp-' + x.id}><img alt="" width="34" height="34" src=${experienceImage(x.image, 240, 180)} /></span>`)}</span>` : nothing}
-    <span class="folio-bar-meta">${[xs.length ? plural(xs.length, 'experience') : null, c.draft.startDate && c.draft.endDate && c.draft.done.dates ? dateSpan(c.draft.startDate, c.draft.endDate) : null, `${answered} of ${QUESTION_STEPS.length} answered`].filter(Boolean).join(' · ')}</span>
-    <span class="folio-bar-open">View brief</span>
+    ${xs.length ? html`<span class="folio-bar-thumbs" aria-hidden="true">${xs.slice(0, 3).map((x) => html`<span class="bar-thumb" data-flip-id=${'exp-' + x.id}><img alt="" width="34" height="34" @error=${broken} src=${experienceImage(x.image, 240, 180)} /></span>`)}</span>` : nothing}
+    <span class="folio-bar-meta">${meta}</span>
+    <span class="folio-bar-open">Your brief</span>
   </button>`;
 }
 

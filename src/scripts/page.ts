@@ -1,81 +1,115 @@
 /**
- * Lower-page behaviour. Native scroll; IntersectionObserver triggers a few one-shot entrances.
- * - Atlas: hovering or focusing a name previews that place in the panel (image + place detail + accent).
+ * Lower-page behaviour. Native scroll, nothing hidden waiting for a scroll position.
+ * - Atlas: one destination is featured; choosing a name (click, tap, Enter or Space) features it. The
+ *   feature's own link starts the journey there. On narrow screens the feature opens beneath the chosen
+ *   name. Without script every name is a plain link into the journey.
  * - How it works: the small folio gains detail as the section is read (three states, no pinning).
+ * Entrances are CSS scroll-driven where supported and never start from invisible, so a direct jump to an
+ * anchor always lands on readable content.
  */
 import gsap from 'gsap';
 
-type AtlasEntry = { name: string; place: string | null; alt: string; tag: string | null; count: number; best: string | null; img: { src: string; srcset: string } | null; credit: string | null };
+type AtlasEntry = { name: string; place: string | null; alt: string; line: string; count: number; best: string | null; img: { src: string; srcset: string } | null };
 
 export function initPage() {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   initAtlas(reduced);
   initHow(reduced);
-  initEntrances(reduced);
 }
 
 function initAtlas(reduced: boolean) {
   const data = JSON.parse(document.getElementById('atlas-data')?.textContent ?? '{}') as Record<string, AtlasEntry>;
-  const fig = document.querySelector<HTMLElement>('.atlas-fig');
-  const list = document.querySelector<HTMLElement>('.atlas-list');
-  if (!fig || !list) return;
-  let current = fig.dataset.current ?? '';
-  let pending = 0;
-  const mark = (slug: string) => list.querySelectorAll('.atlas-row').forEach((r) => r.classList.toggle('is-active', (r as HTMLElement).dataset.slug === slug));
-  mark(current);
+  const feature = document.getElementById('atlas-feature');
+  const stage = document.querySelector<HTMLElement>('.atlas-stage');
+  const index = document.querySelector<HTMLElement>('.atlas-index');
+  if (!feature || !stage || !index) return;
+  const fig = feature.querySelector<HTMLElement>('.atlas-fig')!;
+  const narrow = matchMedia('(max-width: 900px)');
+  let current = feature.dataset.slug ?? '';
+  let token = 0;
 
-  const show = (slug: string) => {
-    if (slug === current || !data[slug]) return;
+  const picks = [...index.querySelectorAll<HTMLAnchorElement>('.atlas-pick')];
+  // enhanced: each name is a toggle that features the place; the feature's link opens the journey
+  for (const a of picks) {
+    a.setAttribute('role', 'button');
+    a.setAttribute('aria-pressed', String(a.dataset.slug === current));
+    a.removeAttribute('aria-current');
+  }
+
+  const place = () => {
+    // the feature sits beside the index on wide screens and opens under the chosen name on narrow ones
+    const row = index.querySelector<HTMLElement>(`.atlas-row[data-slug="${current}"]`);
+    if (narrow.matches && row) { if (feature.parentElement !== row) row.append(feature); }
+    else if (feature.parentElement !== stage) stage.append(feature);
+  };
+
+  const show = (slug: string, from?: HTMLElement) => {
+    if (!data[slug]) return;
+    let d = data[slug];
+    const same = slug === current;
     current = slug;
-    mark(slug);
-    const d = data[slug];
-    const token = ++pending;
+    feature.dataset.slug = slug;
+    for (const a of picks) a.setAttribute('aria-pressed', String(a.dataset.slug === slug));
+    place();
+    if (same) return;
+    const my = ++token;
     const apply = () => {
-      if (token !== pending) return;
+      if (my !== token) return; // a later choice already won
       const old = fig.querySelector<HTMLElement>('.atlas-img, .atlas-type');
       let next: HTMLElement;
       if (d.img) {
         const im = new Image();
-        im.className = 'atlas-img';
-        im.alt = d.alt;
-        im.sizes = '30vw';
-        im.srcset = d.img.srcset;
-        im.src = d.img.src;
-        im.width = 560; im.height = 700;
+        im.className = 'atlas-img'; im.alt = d.alt; im.sizes = '(max-width: 900px) 92vw, 40vw';
+        im.srcset = d.img.srcset; im.src = d.img.src; im.width = 800; im.height = 600; im.decoding = 'async';
         next = im;
       } else {
         next = document.createElement('div');
         next.className = 'atlas-type';
-        next.innerHTML = `<span class="serif"></span>`;
-        next.firstElementChild!.textContent = d.tag ?? d.name;
+        next.innerHTML = '<span class="serif"></span>';
+        next.firstElementChild!.textContent = d.name;
       }
-      fig.prepend(next);
-      const cap = fig.querySelector('.atlas-cap')!;
-      cap.querySelector('.atlas-cap-place')!.textContent = d.place ?? d.tag ?? '';
-      cap.querySelector('.atlas-cap-name')!.textContent = d.name;
-      cap.querySelector('.atlas-cap-meta')!.textContent = `${d.count} experience${d.count === 1 ? '' : 's'}${d.best ? ` · Best time: ${d.best}` : ''}`;
+      fig.dataset.kind = d.img ? 'photo' : 'type';
+      fig.append(next);
+      feature.querySelector('.atlas-cap-place')!.textContent = d.place ?? '';
+      feature.querySelector('.atlas-cap-name')!.textContent = d.name;
+      feature.querySelector('.atlas-cap-line')!.textContent = d.line;
+      feature.querySelector('.atlas-cap-meta')!.textContent = `${d.count} experience${d.count === 1 ? '' : 's'}${d.best ? ` · Best time: ${d.best}` : ''}`;
+      const go = feature.querySelector<HTMLAnchorElement>('.atlas-go')!;
+      go.href = `/?d=${slug}#journey`;
+      go.querySelector('.atlas-go-name')!.textContent = d.name;
       if (reduced) { old?.remove(); return; }
-      gsap.fromTo(next, { autoAlpha: 0, scale: 1.03 }, { autoAlpha: 1, scale: 1, duration: 0.6, ease: 'power2.out', onComplete: () => old?.remove() });
-      gsap.fromTo(cap.children, { autoAlpha: 0, y: 6 }, { autoAlpha: 1, y: 0, duration: 0.45, stagger: 0.04, ease: 'power2.out' });
+      gsap.fromTo(next, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.28, ease: 'power1.out', onComplete: () => old?.remove() });
+      gsap.fromTo(feature.querySelectorAll('.atlas-cap > *'), { autoAlpha: 0.2, y: 4 }, { autoAlpha: 1, y: 0, duration: 0.24, stagger: 0.025, ease: 'power2.out' });
     };
-    // swap only once the new image has decoded, so the panel never flashes empty
+    // the caption and selection change at once; the picture swaps when decoded, so it never flashes empty
+    feature.querySelector('.atlas-cap-name')!.textContent = d.name;
     if (d.img) {
-      const pre = new Image(); pre.sizes = '30vw'; pre.srcset = d.img.srcset; pre.src = d.img.src;
-      (pre.decode ? pre.decode() : Promise.resolve()).then(apply, apply);
+      const pre = new Image(); pre.sizes = '(max-width: 900px) 92vw, 40vw'; pre.srcset = d.img.srcset; pre.src = d.img.src;
+      // a photograph that cannot load gives way to the type-only state rather than a broken image
+      (pre.decode ? pre.decode() : Promise.resolve()).then(apply, () => { d = { ...d, img: null }; apply(); });
     } else apply();
+    if (narrow.matches && from) requestAnimationFrame(() => from.scrollIntoView({ block: 'nearest', behavior: reduced ? 'auto' : 'smooth' }));
   };
 
-  let hoverTimer = 0;
-  list.addEventListener('pointerover', (e) => {
-    const row = (e.target as HTMLElement).closest<HTMLElement>('.atlas-row');
-    if (!row || e.pointerType === 'touch') return;
-    clearTimeout(hoverTimer);
-    hoverTimer = window.setTimeout(() => show(row.dataset.slug!), 60);
+  index.addEventListener('click', (e) => {
+    const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('.atlas-pick');
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    show(a.dataset.slug!, a);
   });
-  list.addEventListener('focusin', (e) => {
-    const row = (e.target as HTMLElement).closest<HTMLElement>('.atlas-row');
-    if (row) show(row.dataset.slug!);
+  index.addEventListener('keydown', (e) => {
+    const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('.atlas-pick');
+    if (!a) return;
+    if (e.key === ' ') { e.preventDefault(); show(a.dataset.slug!, a); }
+    // arrows move along the index, as in a list
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      const i = picks.indexOf(a) + (e.key === 'ArrowDown' ? 1 : -1);
+      picks[Math.max(0, Math.min(picks.length - 1, i))]?.focus();
+    }
   });
+  narrow.addEventListener('change', place);
+  place();
 }
 
 function initHow(reduced: boolean) {
@@ -90,22 +124,6 @@ function initHow(reduced: boolean) {
       const n = Number((en.target as HTMLElement).dataset.beat) + 1;
       if (n > Number(folio.dataset.stage)) folio.dataset.stage = String(n);
     }
-  }, { rootMargin: '0px 0px -35% 0px', threshold: 0.6 });
+  }, { rootMargin: '0px 0px -30% 0px', threshold: 0.5 });
   beats.forEach((b) => io.observe(b));
-}
-
-function initEntrances(reduced: boolean) {
-  if (reduced) return;
-  const targets = document.querySelectorAll<HTMLElement>('.sec-h, .begin-card, .faq-list details, .closing-h');
-  const io = new IntersectionObserver((entries, obs) => {
-    for (const en of entries) {
-      if (!en.isIntersecting) continue;
-      obs.unobserve(en.target);
-      gsap.fromTo(en.target, { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.9, ease: 'power3.out' });
-    }
-  }, { rootMargin: '0px 0px -8% 0px' });
-  targets.forEach((t) => {
-    // only animate what starts below the fold, so nothing visible ever blinks
-    if (t.getBoundingClientRect().top > innerHeight) { gsap.set(t, { autoAlpha: 0 }); io.observe(t); }
-  });
 }

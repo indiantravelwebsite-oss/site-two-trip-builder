@@ -6,7 +6,8 @@ It runs on Astro 7 and Cloudflare Workers. It reads the travel-dreams catalogue 
 
 - `docs/01-findings.md`: the data contract, imagery, integration path, and the gaps between design and schema.
 - `docs/02-implementation.md`: the ink study and choice, motion, entry points, data mapping, what was tested, and the limitations.
-- `docs/evidence/`: journey videos (desktop and phone) and labelled key frames.
+- `docs/03-seamless-journey.md`: the seamless-journey pass: audit, decisions, motion map, measurements, remaining limits.
+- `docs/evidence/`: journey videos (desktop and phone) and labelled key frames; `docs/evidence/review/` holds the before/after boards and recordings for the seamless-journey pass.
 
 ## Run
 
@@ -50,6 +51,9 @@ node tests/shoot.mjs <scenario> [desktop|wide|laptop|tablet|phone] [reduced]
 - **Other browsers:** add `BROWSER=firefox|webkit`.
 - **Video:** add `VIDEO=1`, then `node tests/frames.mjs <video> <start> <count> <step> <out.jpg>` tiles frames for inspection.
 - **Load metrics and transition smoothness:** `node tests/perf.mjs`. The phone profile is an emulation, not a device.
+- **Before/after evidence:** `LABEL=before|after node tests/shoot.mjs matrix <viewport> [reduced]`, then `node tests/compare-boards.mjs`.
+- **Input responsiveness (lab):** `CPU=4 [VP=phone] node tests/perf-interact.mjs`. **Contrast over the photographs:** `node tests/contrast.mjs desktop|phone`.
+- **Recordings with the pointer drawn:** `VIDEO=1 node tests/shoot.mjs record desktop|phone`.
 - **The renderer study:** `node tests/study-ink.mjs`.
 - **Type check:** `npx astro check`.
 

@@ -10,3 +10,7 @@ dist/
 artifacts/tmp/
 artifacts/video/
 artifacts/shots/
+artifacts/compare/
+artifacts/perf/
+artifacts/tmp/
+artifacts/tmp-*.log
