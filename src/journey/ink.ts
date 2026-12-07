@@ -18,7 +18,7 @@ import type { Place } from '../lib/catalogue';
  * How much of the photograph shows. The shader compresses each photograph's tonal range and thins the wash
  * under type (text-safe zones), so these can stay visible without dark patches behind small text.
  */
-export const STRENGTH = { place: 0.4, build: 0.16, review: 0.1, done: 0.12 } as const;
+export const STRENGTH = { place: 0.4, build: 0.12, review: 0.08, done: 0.1 } as const;
 
 export class Ink {
   private gl: InkRenderer | null = null;
@@ -140,7 +140,7 @@ export class Ink {
 
   /** Soften (or restore) the settled wash, e.g. as the folio backdrop. */
   strength(target: number, duration = 0.9) {
-    if (!this.gl) { gsap.to(this.still, { opacity: target / STRENGTH.place * 0.9, duration: this.reduced ? 0.2 : duration, ease: 'power2.inOut' }); return; }
+    if (!this.gl) { gsap.to(this.still, { opacity: target / STRENGTH.place * 0.5, duration: this.reduced ? 0.2 : duration, ease: 'power2.inOut' }); return; }
     const r = this.gl; const i = r.current;
     this.tweens.push(gsap.to(r.state.str, { [i]: target, duration: this.reduced ? 0.01 : duration, ease: 'power2.inOut', onUpdate: () => r.draw() }));
   }
@@ -165,6 +165,8 @@ export class Ink {
     el.style.backgroundImage = `url("${url}")`;
     el.style.backgroundPosition = `${img.focal[0] * 100}% ${img.focal[1] * 100}%`;
     el.hidden = false;
-    gsap.fromTo(el, { opacity: fade && !this.reduced ? 0 : el.style.opacity || 0 }, { opacity: (strength / STRENGTH.place) * 0.9, duration: this.reduced ? 0.25 : 1.1, ease: 'power2.out' });
+    // the static path has no text-safe zones in the image itself, so it stays lighter overall; the paper
+    // clearings behind type (CSS) do the rest, exactly as they do over the shader
+    gsap.fromTo(el, { opacity: fade && !this.reduced ? 0 : el.style.opacity || 0 }, { opacity: (strength / STRENGTH.place) * 0.5, duration: this.reduced ? 0.25 : 0.9, ease: 'power2.out' });
   }
 }

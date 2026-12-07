@@ -8,11 +8,12 @@ const BASE = process.env.BASE ?? 'http://127.0.0.1:4322';
 const vpName = process.argv[2] ?? 'desktop';
 const VP = { desktop: [1440, 900], laptop: [1280, 720], wide: [1920, 1080], phone: [390, 844], tablet: [820, 1180] }[vpName];
 const PLACES = (process.env.PLACES ?? 'japan,switzerland,dubai,india,morocco,united-states,turkey,new-zealand').split(',');
-const browser = await chromium.launch({ channel: 'chromium', args: ['--enable-gpu', '--use-angle=metal', '--ignore-gpu-blocklist'] });
+// NOWEBGL=1 measures the static (CSS) rendering path, which the shader's zones do not protect
+const browser = await chromium.launch({ channel: 'chromium', args: process.env.NOWEBGL ? ['--disable-webgl', '--disable-webgl2', '--disable-3d-apis'] : ['--enable-gpu', '--use-angle=metal', '--ignore-gpu-blocklist'] });
 const ctx = await browser.newContext({ viewport: { width: VP[0], height: VP[1] }, deviceScaleFactor: 1 });
 const page = await ctx.newPage();
 const lum = (r, g, b) => { const f = (c) => { c /= 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
-const SEL = ['.place-title-inner', '.place-sub', '.branch-title', '.branch-loc', '.branch-more', '.place-secondary .btn--text, .place-more, .place-change', '.place-credit'];
+const SEL = ['.place-title-inner', '.place-sub', '.branch-title', '.branch-loc', '.branch-more', '.place-secondary .btn--text, .place-more, .place-change', '.place-credit', '.place-credit span'];
 const rows = [];
 for (const slug of PLACES) {
   await page.goto(`${BASE}/?d=${slug}#journey`, { waitUntil: 'networkidle' });
@@ -51,5 +52,5 @@ for (const slug of PLACES) {
 const worst = new Map();
 for (const r of rows) { const k = `${r.place} ${r.sel}`; if (!worst.has(k) || worst.get(k).ratio > r.ratio) worst.set(k, r); }
 const fails = rows.filter((r) => r.ratio < r.need);
-console.log(JSON.stringify({ base: BASE, viewport: vpName, lines: rows.length, failing: fails.length, minRatio: Math.min(...rows.map((r) => r.ratio)), worstPerElement: [...worst.values()].sort((a, b) => a.ratio - b.ratio).slice(0, 12), failures: fails.slice(0, 20) }, null, 1));
+console.log(JSON.stringify({ base: BASE, viewport: vpName, webgl: !process.env.NOWEBGL, lines: rows.length, failing: fails.length, minRatio: Math.min(...rows.map((r) => r.ratio)), worstPerElement: [...worst.values()].sort((a, b) => a.ratio - b.ratio).slice(0, 12), failures: fails.slice(0, 20) }, null, 1));
 await browser.close();

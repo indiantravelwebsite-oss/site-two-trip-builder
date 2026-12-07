@@ -16,6 +16,7 @@ const feat = (await experiencesByIds(featured.ids)).sort((a, b) => featured.ids.
 // what the browser needs to run the journey: no descriptions, no catalogue internals
 const client = places.map(({ slug, name, country, label, tag, experienceCount, image }) => ({ slug, name, country, label, tag, experienceCount, image }));
 // cover is index-only; the journey does not need it
+const count = (n: number) => `${n} experience${n === 1 ? '' : 's'}`;
 const firstActive = bySlug.get('japan') ?? places.find((p) => p.image) ?? places[0];
 const credits = Object.values(photos as Record<string, { place: string; creator: string }>);
 // the atlas: A to Z by the name visitors know, grouped by letter
@@ -63,36 +64,45 @@ const frame = (url: string, native: [number, number], ratio: number) => {
         <div class="atlas-stage">
           <div class="atlas-feature" id="atlas-feature" role="region" aria-live="polite" aria-label="Chosen destination" data-slug={firstActive.slug}>
             <figure class="atlas-fig" data-kind={firstActive.image ? 'photo' : 'type'}>
-              {(() => { const t = featureImg(firstActive); return t ? <img class="atlas-img" src={t.src} srcset={t.srcset} sizes="(max-width: 900px) 92vw, 40vw" alt={firstActive.image?.alt ?? ''} width="800" height="600" decoding="async" loading="lazy" /> : <div class="atlas-type"><span class="serif">{firstActive.name}</span></div>; })()}
+              {(() => { const t = featureImg(firstActive); return t ? <img class="atlas-img" src={t.src} srcset={t.srcset} sizes="(max-width: 900px) 92vw, 40vw" alt={firstActive.image?.alt ?? ''} width="800" height="600" decoding="async" loading="lazy" /> : (
+                <div class="atlas-type">
+                  <p class="atlas-type-country">{firstActive.country}</p>
+                  <p class="atlas-type-name serif">{firstActive.name}</p>
+                  {firstActive.tag && <p class="atlas-type-tag serif">{firstActive.tag}</p>}
+                  <ul class="atlas-type-list">{firstActive.highlights.slice(0, 3).map((h) => <li>{h}</li>)}</ul>
+                </div>); })()}
             </figure>
             <div class="atlas-cap">
               <p class="atlas-cap-place">{firstActive.image?.place ?? firstActive.tag ?? firstActive.country}</p>
               <h3 class="atlas-cap-name serif">{firstActive.name}</h3>
               <p class="atlas-cap-line">{firstActive.highlights.slice(0, 3).join(' · ')}</p>
-              <p class="atlas-cap-meta">{firstActive.experienceCount} experiences{firstActive.bestTime ? ` · Best time: ${firstActive.bestTime}` : ''}</p>
+              <p class="atlas-cap-meta">{count(firstActive.experienceCount)}{firstActive.bestTime ? ` · Best time: ${firstActive.bestTime}` : ''}</p>
               <a class="btn atlas-go" href={`/?d=${firstActive.slug}#journey`} data-journey="place"><span>Plan a trip to <span class="atlas-go-name">{firstActive.name}</span></span> <span class="arrow" aria-hidden="true">→</span></a>
             </div>
           </div>
         </div>
         <nav class="atlas-index" aria-label="All destinations, A to Z">
+          <p class="atlas-rail" aria-label="Jump to a letter">{[...groups.keys()].map((l) => <a href={`#atlas-${l}`} data-letter={l}>{l}</a>)}</p>
+          <div class="atlas-scroll">
           {[...groups].map(([letter, list]) => (
-            <div class="atlas-group">
+            <div class="atlas-group" id={`atlas-${letter}`}>
               <p class="atlas-letter serif" aria-hidden="true">{letter}</p>
               <ul class="atlas-list" role="list">
                 {list.map((p) => (
                   <li class="atlas-row" data-slug={p.slug}>
                     <a class="atlas-pick" href={`/?d=${p.slug}#journey`} data-slug={p.slug} aria-controls="atlas-feature" aria-current={p.slug === firstActive.slug ? 'true' : undefined}>
                       <span class="atlas-name serif">{p.name}</span>
-                      <span class="atlas-meta">{p.country !== p.name ? p.country : `${p.experienceCount} experiences`}</span>
+                      <span class="atlas-meta">{p.country !== p.name ? p.country : count(p.experienceCount)}</span>
                     </a>
                   </li>
                 ))}
               </ul>
             </div>
           ))}
+          </div>
         </nav>
       </div>
-      <script type="application/json" id="atlas-data" set:html={JSON.stringify(Object.fromEntries(places.map((p) => [p.slug, { name: p.name, place: p.image?.place ?? p.tag ?? p.country, alt: p.image?.alt ?? '', line: p.highlights.slice(0, 3).join(' · '), count: p.experienceCount, best: p.bestTime, img: featureImg(p) }])))} />
+      <script type="application/json" id="atlas-data" set:html={JSON.stringify(Object.fromEntries(places.map((p) => [p.slug, { name: p.name, place: p.image?.place ?? p.tag ?? p.country, alt: p.image?.alt ?? '', line: p.highlights.slice(0, 3).join(' · '), count: p.experienceCount, best: p.bestTime, img: featureImg(p), country: p.country, tag: p.tag, highlights: p.highlights.slice(0, 3) }])))} />
     </section>
 
     <!-- 2. Begin with an experience -->

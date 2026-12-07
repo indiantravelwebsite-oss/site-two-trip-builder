@@ -8,6 +8,7 @@ import { DATABASE_URL } from 'astro:env/server';
 import destinationsSnapshot from '../data/destinations.snapshot.json';
 import activitiesSnapshot from '../data/activities.snapshot.json';
 import imageSizes from '../data/activity-image-sizes.json';
+import LINES from '../data/display-lines.json';
 import { placeImageFor, type PlaceImage } from './images';
 
 export type DestinationRow = {
@@ -48,6 +49,8 @@ export type Experience = {
   intro: string;
   doList: string[];
   location: string | null;
+  /** One short editorial line for the composition: curated (src/data/display-lines.json) or trimmed from the record */
+  line: string | null;
   price: { amount: number; currency: string } | null;
   image: string;
   imageSize: [number, number] | null;
@@ -189,6 +192,24 @@ export function splitName(name: string): { title: string; subtitle: string | nul
 
 const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
 
+/**
+ * A display line that fits beside a photograph: the curated line if there is one, otherwise the record's own
+ * subtitle or location, trimmed to a complete phrase (parentheticals and quotes dropped, never cut mid-word).
+ */
+function displayLine(id: string, subtitle: string | null, location: string | null): string | null {
+  const curated = (LINES as Record<string, string>)[id];
+  if (curated) return curated;
+  const tidy = (t: string) => t.replace(/\([^)]*\)/g, '').replace(/[“”"]/g, '').replace(/\s*\+\s*/g, ', ').replace(/\s+/g, ' ').replace(/[,:;\s]+$/, '').trim();
+  for (const c of [subtitle, location]) {
+    if (!c) continue;
+    const t = tidy(c);
+    if (t.length >= 8 && t.length <= 60) return cap(t);
+    const first = tidy(t.split(/[,:;—–]/)[0] ?? '');
+    if (first.length >= 8 && first.length <= 60) return cap(first);
+  }
+  return null;
+}
+
 export function toExperience(a: ActivityRow): Experience {
   const s = sections(a.description);
   const n = splitName(a.name);
@@ -203,6 +224,7 @@ export function toExperience(a: ActivityRow): Experience {
     intro: s.intro,
     doList: bullets(s.do).slice(0, 4),
     location: loc ? cap(loc.replace(/^Location:\s*/i, '').replace(/\.$/, '')) : null,
+    line: displayLine(a.id, n.subtitle, loc ? loc.replace(/^Location:\s*/i, '').replace(/\.$/, '') : null),
     price: Number.isFinite(amount) && amount > 0 ? { amount, currency: a.currency } : null,
     image: a.image_url,
     imageSize: SIZES[a.id] ?? null,

@@ -1,0 +1,145 @@
+{
+ "note": "Lab measurements on this workstation (Chromium 159 via Playwright); not field data, not a device. Interaction medians of three runs at 4x CPU; runs vary by about ±30 ms.",
+ "builds": {
+  "before": "2f812c2 production build",
+  "after": "continuity pass production build"
+ },
+ "interaction": {
+  "desktop-cpu4": {
+   "before2": {
+    "p75": 40,
+    "max": 80,
+    "acts": {
+     "type \"Japan\" (per key)": 56,
+     "Enter: destination scene": 24,
+     "add experience": 40,
+     "remove experience": 24,
+     "add experience again": 32,
+     "open detail": 32,
+     "Escape detail": 24,
+     "Build my trip: builder scene": 16,
+     "choose departure city": 64,
+     "Continue (step change)": 16,
+     "Continue (dates)": 24,
+     "stepper +": 32,
+     "Continue (party)": 16,
+     "choose cabin": 80,
+     "Back": 16
+    },
+    "revw": 117,
+    "r50": 2,
+    "bldw": 133,
+    "b50": 1
+   },
+   "after2": {
+    "p75": 48,
+    "max": 104,
+    "acts": {
+     "type \"Japan\" (per key)": 104,
+     "Enter: destination scene": 24,
+     "add experience": 80,
+     "remove experience": 40,
+     "add experience again": 48,
+     "open detail": 56,
+     "Escape detail": 24,
+     "Build my trip: builder scene": 24,
+     "choose departure city": 32,
+     "Continue (step change)": 32,
+     "Continue (dates)": 32,
+     "stepper +": 24,
+     "Continue (party)": 16,
+     "choose cabin": 24,
+     "Back": 16
+    },
+    "revw": 267,
+    "r50": 2,
+    "bldw": 217,
+    "b50": 1
+   }
+  },
+  "phone-cpu4": {
+   "before2": {
+    "p75": 48,
+    "max": 72,
+    "acts": {
+     "type \"Japan\" (per key)": 56,
+     "Enter: destination scene": 24,
+     "add experience": 48,
+     "remove experience": 40,
+     "add experience again": 48,
+     "open detail": 32,
+     "Escape detail": 24,
+     "Build my trip: builder scene": 40,
+     "choose departure city": 48,
+     "Continue (step change)": 40,
+     "Continue (dates)": 64,
+     "stepper +": 32,
+     "Continue (party)": 32,
+     "choose cabin": 40,
+     "Back": 32
+    },
+    "revw": 117,
+    "r50": 2,
+    "bldw": 100,
+    "b50": 1
+   },
+   "after2": {
+    "p75": 56,
+    "max": 80,
+    "acts": {
+     "type \"Japan\" (per key)": 64,
+     "Enter: destination scene": 24,
+     "add experience": 64,
+     "remove experience": 64,
+     "add experience again": 56,
+     "open detail": 48,
+     "Escape detail": 16,
+     "Build my trip: builder scene": 40,
+     "choose departure city": 40,
+     "Continue (step change)": 48,
+     "Continue (dates)": 56,
+     "stepper +": 32,
+     "Continue (party)": 32,
+     "choose cabin": 32,
+     "Back": 40
+    },
+    "revw": 183,
+    "r50": 2,
+    "bldw": 117,
+    "b50": 1
+   }
+  }
+ },
+ "contrastOverPhotographs": {
+  "before-nowebgl-desktop": {
+   "lines": 170,
+   "failing": 127,
+   "minRatio": 1.04
+  },
+  "before-nowebgl-phone": {
+   "lines": 143,
+   "failing": 121,
+   "minRatio": 1
+  },
+  "after-webgl-desktop": {
+   "lines": 175,
+   "failing": 0,
+   "minRatio": 7.06
+  },
+  "after-webgl-phone": {
+   "lines": 171,
+   "failing": 0,
+   "minRatio": 6.78
+  },
+  "after-nowebgl-desktop": {
+   "lines": 175,
+   "failing": 0,
+   "minRatio": 6.69
+  },
+  "after-nowebgl-phone": {
+   "lines": 171,
+   "failing": 0,
+   "minRatio": 5.25
+  }
+ }
+}

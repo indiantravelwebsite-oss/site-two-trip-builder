@@ -120,6 +120,16 @@ export class Journey {
       else if (this.view.presentation === 'dialog') { e.preventDefault(); this.close(); }
     });
     root.querySelector('.stage-close')?.addEventListener('click', () => this.close());
+    const typing = (on: boolean) => root.classList.toggle('is-typing', on && this.layout === 'narrow');
+    root.addEventListener('focusin', (e) => typing(!!(e.target as HTMLElement).matches?.('.stage-build input[type=text], .stage-build input[type=email], .stage-build input[type=tel], .stage-build input[type=date], .stage-build select')));
+    root.addEventListener('focusout', () => typing(false));
+    // when a software keyboard shrinks the visible area, keep the field being typed in on screen
+    const keepFieldVisible = () => {
+      const el = document.activeElement as HTMLElement | null;
+      if (!el?.matches?.('.stage-build input, .stage-build select') || this.layout !== 'narrow') return;
+      requestAnimationFrame(() => el.scrollIntoView({ block: 'center', behavior: 'instant' as ScrollBehavior }));
+    };
+    (window.visualViewport ?? window).addEventListener('resize', keepFieldVisible);
     addEventListener('popstate', () => this.fromUrl(true));
 
     this.fromUrl(false);
@@ -195,10 +205,52 @@ export class Journey {
     const on = this.draft.activities.includes(id);
     const x = this.exps.get(this.draft.destination ?? '');
     const title = Array.isArray(x) ? x.find((e) => e.id === id)?.title : '';
+    // where the choice goes is read before the repaint; the copy travels after it, so the press paints first
+    const from = this.root.querySelector<HTMLImageElement>(`.branch[data-id="${id}"] .branch-img img`);
+    const fromBox = from?.getBoundingClientRect() ?? null;
     this.setDraft({ activities: on ? this.draft.activities.filter((a) => a !== id) : [...this.draft.activities, id] });
     this.say(`${title} ${on ? 'removed from' : 'added to'} your trip. ${this.draft.activities.length} chosen.`);
     this.pulsePick(id, !on);
+    // the travelling copy starts after the press has painted (its target is measured then, not in this task)
+    if (from && fromBox && this.view.mode === 'place') void nextFrame().then(() => this.carry(from, fromBox, !on));
   };
+
+  /**
+   * The selection visibly goes somewhere: a small copy of the photograph travels from its card, down the
+   * fan, into "Build my trip" (the trip being assembled); removing sends it back. Decorative and
+   * pointer-transparent, so every control stays usable while it moves.
+   */
+  private carry(img: HTMLImageElement, box: DOMRect, adding: boolean) {
+    if (this.reduced.matches || !img.complete || !img.naturalWidth) return;
+    const target = this.placeHost.querySelector<HTMLElement>('.place-build');
+    if (!target) return;
+    const t = target.getBoundingClientRect();
+    const end = { x: t.left + Math.min(t.width - 40, 150), y: t.top + t.height / 2 };
+    const size = 44;
+    const ghost = document.createElement('img');
+    ghost.src = img.currentSrc; ghost.alt = ''; ghost.className = 'carry';
+    ghost.setAttribute('aria-hidden', 'true');
+    document.body.append(ghost);
+    // a small token lifts off the centre of the photograph (it never covers the card) and travels
+    const a = { x: box.left + box.width / 2 - size / 2, y: box.top + box.height / 2 - size / 2, s: 1 };
+    const b = { x: end.x - size / 2, y: end.y - size / 2, s: 0.55 };
+    const [p0, p1] = adding ? [a, b] : [b, a];
+    gsap.set(ghost, { x: p0.x, y: p0.y, scale: adding ? 0.6 : p0.s, opacity: 0 });
+    gsap.to(ghost, { opacity: 0.95, duration: 0.12, ease: 'power1.out' });
+    if (adding) gsap.to(ghost, { scale: 1, duration: 0.14, ease: 'power2.out' });
+    const d = 0.56;
+    // x and y on different eases trace a curve rather than a straight line
+    gsap.to(ghost, { x: p1.x, duration: d, ease: adding ? 'power1.inOut' : 'power2.out' });
+    gsap.to(ghost, { y: p1.y, duration: d, ease: adding ? 'power2.in' : 'power1.out' });
+    gsap.to(ghost, { scale: p1.s, duration: d - 0.14, delay: 0.14, ease: 'power2.inOut' });
+    gsap.to(ghost, { opacity: adding ? 0.15 : 0, duration: d - 0.12, delay: 0.12, ease: adding ? 'power3.in' : 'power2.in', onComplete: () => { ghost.remove(); if (adding) gsap.fromTo(target, { scale: 1.04 }, { scale: 1, duration: 0.24, ease: 'power2.out', clearProps: 'transform' }); } });
+  }
+
+  /** Each branch's path shows whether its experience is in the trip. */
+  private syncPaths() {
+    const on = new Set(this.draft.activities);
+    this.placeHost.querySelectorAll<SVGPathElement>('.paths [data-id]').forEach((p) => p.classList.toggle('is-on', on.has(p.dataset.id!)));
+  }
 
   /* --------------------------------------------------------------- render */
 
@@ -272,7 +324,7 @@ export class Journey {
     this.askEl.querySelector<HTMLElement>('.ask-resume')?.toggleAttribute('hidden', !(m === 'ask' && this.place));
     const resume = this.askEl.querySelector<HTMLAnchorElement>('.ask-resume a');
     if (resume && this.place) { resume.textContent = `Continue your trip brief for ${this.place.name}`; resume.href = urlFor('build', this.place.slug, firstOpenStep(this.draft, this.contact)); }
-    if (m === 'place') this.layoutPlace();
+    if (m === 'place') { this.layoutPlace(); this.syncPaths(); }
   }
 
   /**
@@ -286,7 +338,8 @@ export class Journey {
     if (!this.folioLag) this.folioLag = prev;
     this.paint();
     const t = ++this.liveToken;
-    requestAnimationFrame(() => { if (t !== this.liveToken || !this.folioLag) return; this.folioLag = null; this.paintBrief(); });
+    // after the control's own paint (a rAF alone would still run before that paint)
+    void nextFrame().then(() => { if (t !== this.liveToken || !this.folioLag) return; this.folioLag = null; this.paintBrief(); });
   }
 
   private paintBrief() {
@@ -421,44 +474,44 @@ export class Journey {
     const nameBox = { x: ib.x, y: nameTop + inner.offsetTop, w: ib.w, h: ib.h };
     const cardsTop = blockBottom + gapPath;
 
-    // three endpoints, balanced about the name: the outer two rise toward it when the name leaves room
+    // the fan: every branch leaves one source point under the name, mirrored about its axis. The outer
+    // endpoints sit higher and wider, the middle one lower; each endpoint leads straight down into its photo.
     const cw = n ? Math.max(...items.map((b) => b.offsetWidth)) : bw;
-    const spread = Math.min((W - 2 * mx - cw) / 2, Math.max(cw + 56, W * 0.3));
+    const spread = Math.min((W - 2 * mx - cw) / 2, Math.max(cw + 64, W * 0.3));
     const xs = n === 1 ? [W / 2] : n === 2 ? [W / 2 - spread * 0.62, W / 2 + spread * 0.62] : [W / 2 - spread, W / 2, W / 2 + spread];
+    const src = { x: W / 2, y: blockBottom + 12 };
+    const lead = 16;
+    const outerDrop = Math.round(Math.max(34, gapPath * 0.6));
     const pos: [number, number][] = xs.map((cx, i) => {
       const x = Math.round(cx - cw / 2);
-      const outer = n === 3 ? i !== 1 : true;
-      const overlapsName = x < nameBox.x + nameBox.w + 28 && x + cw > nameBox.x - 28;
-      const room = overlapsName ? cardsTop - (blockBottom + 26) : cardsTop - (nameBox.y + nameBox.h * 0.35);
-      const rise = outer && !rowMode ? Math.max(0, Math.min(ch * 0.42, room)) : 0;
-      return [x, Math.round(cardsTop - rise)];
+      const outer = n === 3 ? i !== 1 : n === 2;
+      // outer cards never rise above the source point, so no card can meet the name or its subtitle
+      return [x, Math.round(outer && !rowMode ? src.y + outerDrop + lead : cardsTop)];
     });
     items.forEach((b, i) => { const [x, y] = pos[i]; b.style.left = `${x}px`; b.style.top = `${y}px`; });
     const cardsBottom = n ? Math.max(...pos.map(([, y]) => y + ch)) : cardsTop + ch;
     if (status) { status.style.top = `${cardsTop}px`; }
     if (actions) actions.style.top = `${Math.round(Math.min(bottom - aH, cardsBottom + gapA))}px`;
 
-    // paths: from just outside the name (its block, including the line beneath it) to the top of each image
     const svg = this.placeHost.querySelector<SVGSVGElement>('.paths');
     if (svg) {
       svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
-      const cx = W / 2, cy = nameTop + blockH / 2;
-      const rx = Math.max(nameBox.w, head.querySelector<HTMLElement>('.place-sub')?.offsetWidth ?? 0) / 2 + 26, ry = blockH / 2 + 16;
       const d = items.map((b, i) => {
         const img = b.querySelector<HTMLElement>('.branch-img')!;
         const [x, y] = pos[i];
-        const e = { x: x + img.offsetLeft + img.offsetWidth / 2, y: y + img.offsetTop - 12 };
-        if (rowMode) e.x = x + img.offsetLeft + Math.min(img.offsetWidth / 2, 40);
-        const dx = e.x - cx, dy = e.y - cy;
-        const k = 1 / Math.sqrt((dx * dx) / (rx * rx) + (dy * dy) / (ry * ry));
-        const s = { x: cx + dx * k, y: cy + dy * k };
-        // leave the name sideways, arrive at the image from above: a branch, not a straight connector
-        const c1 = { x: s.x + (e.x - s.x) * 0.62, y: s.y + (e.y - s.y) * 0.08 };
-        const c2 = { x: e.x, y: e.y - (e.y - s.y) * 0.55 };
-        return { s, e, path: `M${s.x.toFixed(1)} ${s.y.toFixed(1)} C${c1.x.toFixed(1)} ${c1.y.toFixed(1)} ${c2.x.toFixed(1)} ${c2.y.toFixed(1)} ${e.x.toFixed(1)} ${e.y.toFixed(1)}` };
+        const ix = x + img.offsetLeft + (rowMode ? Math.min(img.offsetWidth / 2, 40) : img.offsetWidth / 2);
+        const e = { x: ix, y: y + img.offsetTop - lead };
+        // out from the source along the name's underside, then down to the endpoint: a branch, not a connector
+        const straight = Math.abs(e.x - src.x) < 2;
+        const path = straight
+          ? `M${src.x} ${src.y} L${e.x.toFixed(1)} ${e.y.toFixed(1)}`
+          : `M${src.x} ${src.y} C${(src.x + (e.x - src.x) * 0.3).toFixed(1)} ${(src.y + (e.y - src.y) * 0.35).toFixed(1)} ${(e.x - (e.x - src.x) * 0.08).toFixed(1)} ${(src.y + (e.y - src.y) * 0.12).toFixed(1)} ${e.x.toFixed(1)} ${e.y.toFixed(1)}`;
+        return { e, path, lead: `M${e.x.toFixed(1)} ${e.y.toFixed(1)} L${e.x.toFixed(1)} ${(e.y + lead - 4).toFixed(1)}`, id: b.dataset.id ?? '' };
       });
-      svg.innerHTML = d.map((p) => `<path class="path-halo" d="${p.path}"/><path class="path" d="${p.path}"/><circle class="path-dot" cx="${p.s.x.toFixed(1)}" cy="${p.s.y.toFixed(1)}" r="2.4"/><circle class="path-end" cx="${p.e.x.toFixed(1)}" cy="${p.e.y.toFixed(1)}" r="2.4"/>`).join('');
+      svg.innerHTML = d.map((p) => `<path class="path-halo" d="${p.path}"/><path class="path" data-id="${p.id}" d="${p.path}"/><path class="path path-lead" data-id="${p.id}" d="${p.lead}"/><circle class="path-end" data-id="${p.id}" cx="${p.e.x.toFixed(1)}" cy="${p.e.y.toFixed(1)}" r="2.6"/>`).join('')
+        + (d.length ? `<circle class="path-dot" cx="${src.x}" cy="${src.y}" r="3.2"/>` : '');
       this.preparePaths();
+      this.syncPaths();
     }
 
     // where type and controls sit: the photograph thins there
@@ -502,7 +555,7 @@ export class Journey {
     const q = this.buildHost.querySelector<HTMLElement>('.qpanel, .review-intro, .done');
     if (q) { const b = box(q, this.root); safe.push([b.x - 40, b.y - 30, b.w + 80, Math.max(b.h + 60, 400)]); }
     this.ink.setSafe(safe);
-    this.ink.origin = this.layout === 'wide' ? [0.78, 0.3] : [0.5, 0.12];
+    this.ink.origin = this.layout === 'wide' ? [0.9, 0.42] : [0.5, 0.04];
   }
 
   /* ------------------------------------------------------------- scenes */
@@ -658,21 +711,26 @@ export class Journey {
     this.layoutPlace(); // a no-op unless the experiences arrived after the scene's layout
     // cards stay hidden by CSS until this point, however late the experiences arrive
     place.classList.add('is-revealed');
-    const paths = this.placeHost.querySelectorAll<SVGPathElement>('.paths path');
-    const dots = this.placeHost.querySelectorAll<SVGElement>('.paths circle');
+    const paths = this.placeHost.querySelectorAll<SVGPathElement>('.paths path:not(.path-lead)');
+    const leads = this.placeHost.querySelectorAll<SVGPathElement>('.paths .path-lead');
+    const source = this.placeHost.querySelectorAll<SVGElement>('.paths .path-dot');
+    const dots = this.placeHost.querySelectorAll<SVGElement>('.paths .path-end');
     const spine = this.placeHost.querySelector<HTMLElement>('.branches');
     const own = !tl || !this.scene;
     const t = own ? gsap.timeline({ defaults: { ease: EASE_MOVE } }) : tl!;
     const t0 = own ? 0 : Math.max(at, tl!.time());
     if (this.reduced.matches) {
-      gsap.set(paths, { strokeDashoffset: 0 }); gsap.set(dots, { opacity: 1 }); if (spine) gsap.set(spine, { '--spine': 1 });
+      gsap.set([...paths, ...leads], { strokeDashoffset: 0 }); gsap.set([...source, ...dots], { opacity: 1 }); if (spine) gsap.set(spine, { '--spine': 1 });
       t.fromTo(branches, { autoAlpha: 0 }, { autoAlpha: 1, duration: T.fade, ease: 'none' }, t0);
       return;
     }
     gsap.set(branches, { autoAlpha: 0 });
     if (this.layout === 'narrow' && spine) t.fromTo(spine, { '--spine': 0 }, { '--spine': 1, duration: 0.55, ease: EASE_IN }, t0);
-    t.to(paths, { strokeDashoffset: 0, duration: 0.5, ease: 'power2.inOut', stagger: { each: 0.035 } }, t0);
-    t.to(dots, { opacity: 1, duration: 0.2, stagger: 0.03 }, t0 + 0.1);
+    // the source appears under the name, the branches grow outward from it, then each lead drops into its photo
+    t.to(source, { opacity: 1, duration: 0.16 }, t0);
+    t.to(paths, { strokeDashoffset: 0, duration: 0.46, ease: 'power2.out', stagger: { each: 0.03 } }, t0 + 0.04);
+    t.to(dots, { opacity: 1, duration: 0.14, stagger: 0.03 }, t0 + 0.42);
+    t.to(leads, { strokeDashoffset: 0, duration: 0.16, ease: 'power1.out', stagger: 0.03 }, t0 + 0.44);
     t.fromTo(branches, { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.42, ease: EASE_IN, stagger: PLACE_TIMES.cardStagger, clearProps: 'transform' }, t0 + (PLACE_TIMES.cards - PLACE_TIMES.paths));
   }
 
@@ -736,9 +794,10 @@ export class Journey {
 
   /** The composition rearranges into the builder: the name and chosen experiences travel into the folio. */
   goBuild(step?: StepId) {
-    const target = step ?? (this.draft.activities.length && this.draft.destination ? firstOpenStepAfterExperiences(this.draft, this.contact) : this.draft.destination ? 'experiences' : 'place');
-    if (this.draft.activities.length) this.draft.done.experiences = true;
-    if (this.draft.destination) this.draft.done.place = true;
+    // the place and its experiences were answered in the scene (choosing none is an answer too): the brief
+    // carries them, and the journey continues at the first new question; Edit experiences stays one click away
+    const target = step ?? (this.draft.destination ? firstOpenStepAfterExperiences(this.draft, this.contact) : 'place');
+    if (this.draft.destination) { this.draft.done.place = true; this.draft.done.experiences = true; }
     saveDraft(this.draft);
     const prev = this.view.mode;
     this.view = { ...this.view, mode: 'build', step: target, returnToReview: false };
@@ -761,8 +820,8 @@ export class Journey {
     this.layoutBuild();
     // the stage photograph retreats: it thins away from the question and lives on in the brief's image band
     if (this.place && this.ink.current !== this.place.slug) this.ink.show(this.place, STRENGTH.build);
-    else this.ink.strength(this.layout === 'wide' ? STRENGTH.build : STRENGTH.build * 0.6, reduced ? 0.01 : T.build);
-    this.ink.setReach(this.layout === 'wide' ? 0.36 : 0.3, reduced ? 0.01 : T.build);
+    else this.ink.strength(this.layout === 'wide' ? STRENGTH.build : STRENGTH.build * 0.5, reduced ? 0.01 : T.build);
+    this.ink.setReach(this.layout === 'wide' ? 0.26 : 0.2, reduced ? 0.01 : T.build);
     const tl = this.tl();
     const q = this.buildHost.querySelector<HTMLElement>('.qpanel');
     const paper = this.buildHost.querySelector<HTMLElement>('.folio-paper');
@@ -882,7 +941,8 @@ export class Journey {
     if (this.view.mode === 'build' && step === 'review') { this.toStep('contact'); return; }
     if (this.view.returnToReview) { this.view.returnToReview = false; this.toStep('review'); return; }
     const i = STEPS.findIndex((s) => s.id === step);
-    if (step === 'experiences' || (step === 'place' && this.place)) {
+    // the place and its experiences were answered in the scene, so Back from the first new question returns there
+    if (step === 'experiences' || (step === 'origin' && this.draft.done.experiences) || (step === 'place' && this.place)) {
       // back from the first questions returns to the destination composition
       const prev = this.view.mode;
       const prevPlace = this.place;
@@ -1095,9 +1155,9 @@ export class Journey {
         // a featured experience: its destination and the experience are chosen; the builder opens at experiences
         this.setDestination(slug);
         this.addActivityWhenKnown(slug, act);
-        this.draft.done.place = true; saveDraft(this.draft);
+        this.draft.done.place = true; this.draft.done.experiences = true; saveDraft(this.draft);
         const prev = this.view.mode;
-        this.view = { ...this.view, mode: 'build', step: 'experiences', returnToReview: false };
+        this.view = { ...this.view, mode: 'build', step: firstOpenStepAfterExperiences(this.draft, this.contact), returnToReview: false };
         this.push();
         this.ink.show(this.place!, STRENGTH.build);
         this.toBuildScene(prev === 'build' ? 'place' : prev);

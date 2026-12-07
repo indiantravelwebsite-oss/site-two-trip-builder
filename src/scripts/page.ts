@@ -9,7 +9,8 @@
  */
 import gsap from 'gsap';
 
-type AtlasEntry = { name: string; place: string | null; alt: string; line: string; count: number; best: string | null; img: { src: string; srcset: string } | null };
+type AtlasEntry = { name: string; place: string | null; alt: string; line: string; count: number; best: string | null; img: { src: string; srcset: string } | null; country: string; tag: string | null; highlights: string[] };
+const count = (n: number) => `${n} experience${n === 1 ? '' : 's'}`;
 
 export function initPage() {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -63,17 +64,22 @@ function initAtlas(reduced: boolean) {
         im.srcset = d.img.srcset; im.src = d.img.src; im.width = 800; im.height = 600; im.decoding = 'async';
         next = im;
       } else {
+        // a type-led feature built from the place's own information; never another place's photograph
         next = document.createElement('div');
         next.className = 'atlas-type';
-        next.innerHTML = '<span class="serif"></span>';
-        next.firstElementChild!.textContent = d.name;
+        const el = (tag: string, cls: string, text: string) => { const n = document.createElement(tag); n.className = cls; n.textContent = text; return n; };
+        next.append(el('p', 'atlas-type-country', d.country), el('p', 'atlas-type-name serif', d.name));
+        if (d.tag) next.append(el('p', 'atlas-type-tag serif', d.tag));
+        const ul = document.createElement('ul'); ul.className = 'atlas-type-list';
+        d.highlights.forEach((h) => ul.append(el('li', '', h)));
+        next.append(ul);
       }
       fig.dataset.kind = d.img ? 'photo' : 'type';
       fig.append(next);
       feature.querySelector('.atlas-cap-place')!.textContent = d.place ?? '';
       feature.querySelector('.atlas-cap-name')!.textContent = d.name;
       feature.querySelector('.atlas-cap-line')!.textContent = d.line;
-      feature.querySelector('.atlas-cap-meta')!.textContent = `${d.count} experience${d.count === 1 ? '' : 's'}${d.best ? ` · Best time: ${d.best}` : ''}`;
+      feature.querySelector('.atlas-cap-meta')!.textContent = `${count(d.count)}${d.best ? ` · Best time: ${d.best}` : ''}`;
       const go = feature.querySelector<HTMLAnchorElement>('.atlas-go')!;
       go.href = `/?d=${slug}#journey`;
       go.querySelector('.atlas-go-name')!.textContent = d.name;
@@ -107,6 +113,17 @@ function initAtlas(reduced: boolean) {
       const i = picks.indexOf(a) + (e.key === 'ArrowDown' ? 1 : -1);
       picks[Math.max(0, Math.min(picks.length - 1, i))]?.focus();
     }
+  });
+  const scroller = index.querySelector<HTMLElement>('.atlas-scroll');
+  index.querySelector('.atlas-rail')?.addEventListener('click', (e) => {
+    const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[data-letter]');
+    const group = a && index.querySelector<HTMLElement>(`#atlas-${a.dataset.letter}`);
+    if (!a || !group || !scroller) return;
+    e.preventDefault();
+    const bounded = scroller.scrollHeight > scroller.clientHeight + 4;
+    if (bounded) scroller.scrollTo({ top: group.offsetTop, behavior: reduced ? 'auto' : 'smooth' });
+    else group.scrollIntoView({ block: 'start', behavior: reduced ? 'auto' : 'smooth' });
+    group.querySelector<HTMLElement>('.atlas-pick')?.focus({ preventScroll: true });
   });
   narrow.addEventListener('change', place);
   place();

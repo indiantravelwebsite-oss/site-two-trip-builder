@@ -118,6 +118,7 @@ export class InkRenderer {
   /** text-safe rectangles in CSS px relative to the canvas: [x, y, w, h] */
   safe: [number, number, number, number][] = [];
   safeFloor = 0.16;
+  private cssScale = 1;
   private dpr = 1;
   private frame = 0;
   lost = false;
@@ -177,7 +178,9 @@ export class InkRenderer {
     if (!this.gl) return;
     // the wash is soft: render below device resolution and let the compositor scale it
     this.dpr = Math.min(window.devicePixelRatio || 1, 1.5) * (window.innerWidth < 700 ? 0.85 : 0.75);
-    const w = Math.max(1, Math.round(this.canvas.clientWidth * this.dpr)), h = Math.max(1, Math.round(this.canvas.clientHeight * this.dpr));
+    const cw = this.canvas.clientWidth;
+    const w = Math.max(1, Math.round(cw * this.dpr)), h = Math.max(1, Math.round(this.canvas.clientHeight * this.dpr));
+    this.cssScale = w / Math.max(1, cw);
     if (this.canvas.width !== w || this.canvas.height !== h) { this.canvas.width = w; this.canvas.height = h; }
     this.gl.viewport(0, 0, w, h);
   }
@@ -227,7 +230,8 @@ export class InkRenderer {
     gl.uniform2f(this.loc.uOrigin, this.state.origin[0] * w, this.state.origin[1] * h);
     gl.uniform1f(this.loc.uScale, this.state.scale);
     gl.uniform1f(this.loc.uReach, this.state.reach);
-    const k = w / Math.max(1, this.canvas.clientWidth);
+    // CSS px -> canvas px, measured in resize(): reading clientWidth here would force a layout every frame
+    const k = this.cssScale;
     const rects = new Float32Array(32);
     const n = Math.min(8, this.safe.length);
     for (let i = 0; i < n; i++) { const [x, y, rw, rh] = this.safe[i]; rects.set([x * k, y * k, rw * k, rh * k], i * 4); }

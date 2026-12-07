@@ -7,7 +7,7 @@ import { seed, seedDraft, seedContact } from './seed.mjs';
 export default async ({ page, wait, BASE, vpName, ctx }) => {
   const label = process.env.LABEL ?? 'after';
   const reduced = process.argv[4] === 'reduced';
-  const dir = `artifacts/compare/${label}/${vpName}${reduced ? '-reduced' : ''}`;
+  const dir = `artifacts/compare/${label}/${vpName}${reduced ? '-reduced' : ''}${process.env.NOWEBGL ? '-nowebgl' : ''}`;
   mkdirSync(dir, { recursive: true });
   const snap = async (name, opts = {}) => { try { await page.screenshot({ path: `${dir}/${name}.jpg`, quality: 70, ...opts }); } catch (e) { console.error('shot failed', name, e.message); } };
   const step = async (name, fn) => { try { await fn(); } catch (e) { console.error('STEP FAILED', name, e.message.split('\n')[0]); await snap('x-fail-' + name); } };
@@ -48,7 +48,10 @@ export default async ({ page, wait, BASE, vpName, ctx }) => {
       await page.keyboard.press('Escape'); await wait(600);
       console.error('focus after Escape:', await page.evaluate(() => document.activeElement?.className));
     });
-    await step('select', async () => { await page.locator('.branch .pick').first().click(); await wait(500); await snap('09-experience-selected'); });
+    await step('select', async () => {
+      await page.locator('.branch .pick').first().click(); await wait(120); await snap('09a-selecting-in-flight'); await wait(500); await snap('09-experience-selected');
+      await page.locator('.branch .pick').nth(2).click(); await wait(650); await snap('09b-two-selected');
+    });
     await step('seeall', async () => {
       const more = page.locator('.place-more'); if (await more.count()) { await more.click(); await wait(700); await snap('10-see-all'); await page.keyboard.press('Escape'); await wait(600); }
     });
@@ -78,6 +81,11 @@ export default async ({ page, wait, BASE, vpName, ctx }) => {
       await cont(); await wait(900); await snap('24-q-contact');
     });
     if (vpName === 'phone') await step('brief-sheet', async () => { await page.click('.folio-bar'); await wait(700); await snap('25-phone-brief-open'); await page.keyboard.press('Escape'); await wait(600); });
+    if (vpName === 'phone') await step('keyboard-contact', async () => {
+      // software keyboard emulation over a text question: the visual viewport shrinks while a field has focus
+      await page.click('#c-name'); await page.setViewportSize({ width: 390, height: 470 }); await wait(500); await snap('24b-phone-keyboard-contact');
+      await page.setViewportSize({ width: 390, height: 844 }); await wait(300);
+    });
     await step('contact', async () => {
       await page.fill('#c-name', 'Matrix Test'); await page.fill('#c-email', 'not-an-email'); await page.fill('#c-phone', '98765 43210'); await cont(); await wait(400); await snap('26-contact-error');
       await page.fill('#c-email', `site2-matrix-${vpName}@example.com`); await cont(); await wait(1500); await snap('27-review');
@@ -152,6 +160,12 @@ export default async ({ page, wait, BASE, vpName, ctx }) => {
       await fresh('/?d=japan#journey'); await wait(5000); await snap('70-image-failure-place');
       await page.locator('.branch .pick').first().click().catch(() => {}); await page.click('.place-build'); await wait(1800); await snap('71-image-failure-builder');
       await page.unroute(/\/img\/|res\.cloudinary\.com/);
+    });
+    await step('late-image', async () => {
+      // the place photograph arrives 3 s late: the composition must not wait for it, nor look broken meanwhile
+      await page.route(/\/img\//, async (r) => { await new Promise((res) => setTimeout(res, 3000)); await r.continue(); });
+      await fresh('/?d=switzerland#journey'); await wait(1500); await snap('70c-late-image-waiting'); await wait(4000); await snap('70d-late-image-arrived');
+      await page.unroute(/\/img\//);
     });
     await step('resume', async () => {
       await seed(page, BASE, seedDraft({ done: { place: true, experiences: true, origin: true, dates: true } }), seedContact('matrix-resume@example.com'));
